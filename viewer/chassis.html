@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VehPhys · Chassis and road contact</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1170px;padding:3vw;background:#f0f5f4;color:#102e41;font:16px/1.52 system-ui}a{color:#086e67}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{margin:8px 0 24px}section{background:white;border-radius:18px;padding:clamp(14px,2.4vw,30px);margin:18px 0}h1{font-size:clamp(30px,4.3vw,48px);letter-spacing:-.04em;line-height:1.13;margin:18px 0 6px}h2{font-size:21px;margin:0}p{margin:9px 0;color:#405e6b}small{font-weight:650;letter-spacing:.09em;color:#17736c}button,select{background:white;color:#153954;font:inherit;border-radius:9px;border:1px solid #b0c9cc;padding:8px;max-width:100%;min-width:0;cursor:pointer}button{background:#075d59;color:white;padding:8px 20px}input{width:100%;accent-color:#0b7d73}.grid{display:grid;grid-template-columns:1fr 1.3fr;gap:2vw;margin:24px 0 8px}.grid>*{min-width:0}.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}.strip div{background:#f0f6f6;border-radius:10px;padding:12px;font-size:14px}.strip strong{display:block;font-size:clamp(17px,2vw,24px);font-variant-numeric:tabular-nums}svg{width:100%;display:block}code{display:block;overflow-wrap:anywhere;white-space:pre-wrap;padding:12px;border-radius:10px;background:#eff5f5}output{font-weight:600;font-variant-numeric:tabular-nums}footer{padding:8px 0 24px}.alert{border-left:4px solid #d16930;padding-left:15px}#legend{font-size:13px;font-weight:650} @media(max-width:740px){.grid{grid-template-columns:1fr}.strip{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><img src="viewer/vehphys.svg" width="170" alt="VehPhys"><a href="index.html">Offline workspace</a></header>
+<small>W04 · SPATIAL VEHICLE DYNAMICS</small><h1>Chassis and road contact</h1>
+<p>Six body degrees of freedom and four rotating wheels. The replay uses a 0.5 ms integration step with samples every 5 ms. All parameters are synthetic.</p>
+<section>
+<div class="row"><select id="trial" aria-label="Maneuver"></select><select id="signal" aria-label="Response"><option value="loads">Normal loads · N</option><option value="spin">Wheel speeds · rad/s</option><option value="roll_deg">Roll · deg</option><option value="pitch_deg">Pitch · deg</option><option value="yaw_rate">Yaw rate · rad/s</option><option value="speed">Speed · m/s</option></select></div>
+<div class="strip"><div>Speed · m/s<strong id="speed"></strong></div><div>Yaw rate · rad/s<strong id="yaw_rate"></strong></div><div>Roll · deg<strong id="roll_deg"></strong></div><div>Pitch · deg<strong id="pitch_deg"></strong></div></div>
+<div class="grid"><div><h2>Wheel loads</h2>
+<svg viewBox="0 0 420 304" aria-label="Top view with normal force at each wheel">
+<defs><linearGradient id="body" x2="1" y2="0"><stop stop-color="#078980"/><stop offset=".48" stop-color="#9df6da"/><stop offset="1" stop-color="#19b9a2"/></linearGradient></defs>
+<text x="210" y="16" text-anchor="middle" fill="#4a6b75" font-size="12">FRONT ↑</text>
+<path d="M164 55 Q167 29 190 29 H230 Q253 29 256 55 L261 238 Q261 273 242 276 H178 Q159 273 159 238Z" fill="url(#body)" stroke="#157a71" stroke-width="2"/>
+<path d="M169 88 Q210 74 251 88 L245 215 Q210 235 175 215Z" fill="#102e41"/>
+<path d="M170 88 Q210 77 250 88 L238 115 H182Z" fill="#476c80"/>
+<rect x="179" y="114" width="62" height="83" rx="9" fill="#58dfc1"/><rect x="184" y="121" width="52" height="60" rx="6" fill="#193d51"/>
+<path d="M170 54 L190 43 M230 43 L250 54" stroke="white" stroke-width="6"/>
+<path d="M170 259 L195 265 M225 265 L250 259" stroke="#ef674f" stroke-width="7"/><g id="wheels"></g></svg>
+</div><div><h2>Response over time</h2><p id="legend"></p><svg viewBox="0 0 500 258" id="plot" aria-label="Time series"></svg><output id="event"></output></div></div>
+<div class="row"><button id="play">Play</button><output id="clock"></output></div>
+<input id="cursor" type="range" min="0" max="80" value="45" aria-label="Time sample">
+<p id="conditions"></p><p class="alert">At −275 N·m per wheel on split friction, the solver rejected the interval from 0.340 to 0.345 s. The accepted trajectory above uses −190 N·m for split braking. Do not extrapolate through wheel lock or loss of contact.</p>
+</section>
+<section><div class="row"><h2>State and input reference</h2><select id="model" aria-label="Model"></select></div>
+<p>34 model IDs. The A05 configuration changes the number of axle groups. Control order is left then right, from the first axle to the last.</p>
+<select id="fleet" aria-label="A05 layout"><option value="">Port · force commands</option></select>
+<p id="size"></p><small>STATES</small><code id="states"></code><small>INPUTS</small><code id="inputs"></code><p id="limit"></p></section>
+<footer><a href="docs/toolkit.md">Equations and limits</a> · <a href="docs/backlog.csv">Development priorities</a> · <a href="audit.html">Evidence</a></footer>
+<script>
+const data=__CHASSIS__, $=id=>document.getElementById(id),colors=['#008276','#b94816','#334fba','#873c9e'],labels=['FL','FR','RL','RR'];
+data.trials.forEach((r,i)=>$('trial').add(new Option(r.name,i)));$('trial').value='1';
+let timer;
+function draw(){
+ const i=+$('trial').value,n=+$('cursor').value,r=data.trials[i].trace,a=r[n],k=$('signal').value;
+ ['speed','yaw_rate','roll_deg','pitch_deg'].forEach(f=>$(f).textContent=a[f].toFixed(f==='yaw_rate'?5:3));
+ $('clock').textContent=a.time.toFixed(3)+' / 0.400 s';
+ $('event').textContent=a.active?'Tire force limited by friction':'Within the friction limit';
+ $('conditions').textContent=['Level road, no input.','Front steering step of 0.035 rad.','Left friction coefficient 0.16, right 0.87.','14 mm smooth bump on the left wheel path.','Front steering 0.028 rad, braking torque −140 N·m per wheel.'][i];
+ $('wheels').innerHTML=a.loads.map((f,j)=>{
+  const x=j%2?253:151,y=j<2?77:225,tx=j%2?338:82,w=Math.min(114,f/50);
+  return '<rect x="'+x+'" y="'+(y-19)+'" rx="5" width="16" height="38" fill="#142937"/><g fill="'+colors[j]+'"><text x="'+tx+'" y="'+y+'" text-anchor="middle" font-size="16" font-weight="650">'+labels[j]+' '+Math.round(f)+' N</text><rect x="'+(tx-57)+'" y="'+(y+10)+'" rx="3" width="'+w+'" height="6"/></g>'
+ }).join('');
+ const series=Array.isArray(a[k])?labels.map((l,j)=>r.map(z=>z[k][j])):[r.map(z=>z[k])];
+ const lo=Math.min(...series.flat()),hi=Math.max(...series.flat()),pad=Math.max(.0001,.08*(hi-lo));
+ const X=t=>76+t*5,Y=v=>208-184*(v-lo+pad)/(hi-lo+2*pad);
+ $('legend').innerHTML=series.map((v,j)=>'<span style="color:'+colors[j]+'">'+(series.length===1?$('signal').selectedOptions[0].text:labels[j])+' '+v[n].toFixed(3)+'</span>').join(' · ');
+ let h='';
+ for(let j=0;j<5;j++){let y=24+46*j,v=hi+pad-j*(hi-lo+2*pad)/4;
+ h+='<path d="M76 '+y+' H476" stroke="#d3e2e0"/><text x="68" y="'+(y+5)+'" text-anchor="end" font-size="13">'+Number(v.toPrecision(4))+'</text><text x="'+X(20*j)+'" y="231" text-anchor="middle">'+(j/10).toFixed(1)+'</text>'}
+ series.forEach((v,j)=>{h+='<polyline fill="none" stroke="'+colors[j]+'" stroke-width="2.5" points="'+v.map((z,t)=>X(t)+','+Y(z)).join(' ')+'"/>'});
+ $('plot').innerHTML=h+'<path d="M'+X(n)+' 19 V210" stroke="#112d40" stroke-dasharray="4 3"/><text x="280" y="254" text-anchor="middle">Time (s)</text>';
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+$('play').onclick=()=>{if(timer)return stop();if(+$('cursor').value===80)$('cursor').value=0;$('play').textContent='Pause';timer=setInterval(()=>{$('cursor').value=+$('cursor').value+1;draw();if(+$('cursor').value>=80)stop()},40)};
+['cursor','signal','trial'].forEach(k=>$(k).oninput=()=>{stop();draw()});
+Object.keys(data.layouts).sort().forEach(k=>$('model').add(new Option(k+' · '+data.scope[k].model,k)));
+Object.keys(data.variants).forEach(k=>$('fleet').add(new Option(k+' · torque commands',k)));
+function layout(){
+ const id=$('model').value,variant=$('fleet').value;
+ $('fleet').hidden=id!=='A05';
+ const m=(id==='A05'&&variant)?data.variants[variant]:data.layouts[id];
+ $('size').textContent=m.states.length+' states · '+m.inputs.length+' inputs';
+ $('states').textContent=m.states.join('   ');$('inputs').textContent=m.inputs.join('   ')||'No control input';
+ $('limit').textContent=data.scope[id].scope_and_limit
+}
+$('model').value='W04';$('model').onchange=$('fleet').onchange=layout;layout();draw()
+</script></body></html>

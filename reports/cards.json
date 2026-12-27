@@ -1,0 +1,2058 @@
+{
+  "G01": {
+    "id": "G01",
+    "group": "几何与运动学",
+    "name": "Dubins / Reeds–Shepp",
+    "dof": "路径几何",
+    "states": "平面位置、航向与行驶方向",
+    "inputs": "曲率段、弧长",
+    "boundary": "泊车搜索，瞬时换向与曲率跳变需重定时",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R06",
+      "R07"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "G02": {
+    "id": "G02",
+    "group": "几何与运动学",
+    "name": "笛卡尔质点",
+    "dof": "平移 2",
+    "states": "X Y VX VY",
+    "inputs": "世界系 ax ay",
+    "boundary": "预测与碰撞筛查，缺车体姿态和轮胎",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R01",
+      "R113",
+      "R32"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "预测点",
+    "state_si": [
+      [
+        "X",
+        "m"
+      ],
+      [
+        "Y",
+        "m"
+      ],
+      [
+        "VX",
+        "m/s"
+      ],
+      [
+        "VY",
+        "m/s"
+      ]
+    ],
+    "input_si": [
+      [
+        "AX",
+        "m/s²"
+      ],
+      [
+        "AY",
+        "m/s²"
+      ]
+    ]
+  },
+  "G03": {
+    "id": "G03",
+    "group": "几何与运动学",
+    "name": "航向质点 / unicycle",
+    "dof": "运动学",
+    "states": "X Y ψ v",
+    "inputs": "a r",
+    "boundary": "多智能体行为，静止时也能给出非零横摆",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R06",
+      "R40"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "预测点",
+    "state_si": [
+      [
+        "X",
+        "m"
+      ],
+      [
+        "Y",
+        "m"
+      ],
+      [
+        "psi",
+        "rad"
+      ],
+      [
+        "v",
+        "m/s"
+      ]
+    ],
+    "input_si": [
+      [
+        "a",
+        "m/s²"
+      ],
+      [
+        "r",
+        "rad/s"
+      ]
+    ]
+  },
+  "G04": {
+    "id": "G04",
+    "group": "几何与运动学",
+    "name": "CV / CA / CTRV / CTRA",
+    "dof": "预测假设",
+    "states": "位置、速度，按型加速度、航向与转率",
+    "inputs": "常量假设或过程噪声",
+    "boundary": "轨迹滤波基线，不能解释转向因果",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R01",
+      "R06"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "预测点",
+    "state_si": [
+      [
+        "X",
+        "m"
+      ],
+      [
+        "Y",
+        "m"
+      ],
+      [
+        "psi",
+        "rad"
+      ],
+      [
+        "v",
+        "m/s"
+      ],
+      [
+        "a",
+        "m/s²"
+      ],
+      [
+        "r",
+        "rad/s"
+      ]
+    ],
+    "input_si": []
+  },
+  "G05": {
+    "id": "G05",
+    "group": "几何与运动学",
+    "name": "带附着约束质点 / g-g-v",
+    "dof": "平移或包络",
+    "states": "s v 或平面质点",
+    "inputs": "切向、法向加速度",
+    "boundary": "赛道速度规划，包络依赖车速与标定",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R05",
+      "R119",
+      "R47"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "K01": {
+    "id": "K01",
+    "group": "几何与运动学",
+    "name": "后轴运动学单轨",
+    "dof": "无侧滑",
+    "states": "Xr Yr ψ vR",
+    "inputs": "aR δ",
+    "boundary": "泊车与倒车，允许瞬时改变转角",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R02",
+      "R06",
+      "R124"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "后轴中心",
+    "state_si": [
+      [
+        "Xr",
+        "m"
+      ],
+      [
+        "Yr",
+        "m"
+      ],
+      [
+        "psi",
+        "rad"
+      ],
+      [
+        "vR",
+        "m/s"
+      ]
+    ],
+    "input_si": [
+      [
+        "aR",
+        "m/s²"
+      ],
+      [
+        "delta",
+        "rad"
+      ]
+    ]
+  },
+  "K02": {
+    "id": "K02",
+    "group": "几何与运动学",
+    "name": "质心运动学单轨",
+    "dof": "无侧滑",
+    "states": "Xc Yc ψ Vc",
+    "inputs": "aC δ",
+    "boundary": "对齐质心定位，速度方向与车头有夹角",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R02",
+      "R03",
+      "R126"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "质心",
+    "state_si": [
+      [
+        "Xc",
+        "m"
+      ],
+      [
+        "Yc",
+        "m"
+      ],
+      [
+        "psi",
+        "rad"
+      ],
+      [
+        "V",
+        "m/s"
+      ]
+    ],
+    "input_si": [
+      [
+        "aC",
+        "m/s²"
+      ],
+      [
+        "delta",
+        "rad"
+      ]
+    ]
+  },
+  "K03": {
+    "id": "K03",
+    "group": "几何与运动学",
+    "name": "后轴带转角状态单轨",
+    "dof": "无侧滑",
+    "states": "Xr Yr ψ vR δ",
+    "inputs": "aR δ̇",
+    "boundary": "首版泊车与轨迹层，仍需约束转角、附着",
+    "grad": "分段",
+    "priority": "首版",
+    "refs": [
+      "R02",
+      "R03",
+      "R124",
+      "R39"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "后轴中心",
+    "state_si": [
+      [
+        "Xr",
+        "m"
+      ],
+      [
+        "Yr",
+        "m"
+      ],
+      [
+        "psi",
+        "rad"
+      ],
+      [
+        "vR",
+        "m/s"
+      ],
+      [
+        "delta",
+        "rad"
+      ]
+    ],
+    "input_si": [
+      [
+        "aR",
+        "m/s²"
+      ],
+      [
+        "delta_rate",
+        "rad/s"
+      ]
+    ]
+  },
+  "K04": {
+    "id": "K04",
+    "group": "几何与运动学",
+    "name": "曲率与加加速度扩展",
+    "dof": "运动学",
+    "states": "Xr Yr ψ vR aR κ",
+    "inputs": "jR κ̇",
+    "boundary": "可执行轨迹生成，曲率率上限依赖转角",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R03",
+      "R42"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "后轴中心",
+    "state_si": [
+      [
+        "Xr",
+        "m"
+      ],
+      [
+        "Yr",
+        "m"
+      ],
+      [
+        "psi",
+        "rad"
+      ],
+      [
+        "vR",
+        "m/s"
+      ],
+      [
+        "aR",
+        "m/s²"
+      ],
+      [
+        "curvature",
+        "1/m"
+      ]
+    ],
+    "input_si": [
+      [
+        "jerk",
+        "m/s³"
+      ],
+      [
+        "curvature_rate",
+        "1/(m·s)"
+      ]
+    ]
+  },
+  "K05": {
+    "id": "K05",
+    "group": "几何与运动学",
+    "name": "双轨 Ackermann 几何",
+    "dof": "理想纯滚动",
+    "states": "后轴位姿、车速、转角",
+    "inputs": "等效角或齿条位移",
+    "boundary": "低速扫掠与轮速，转向几何误差需单独测",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R06",
+      "R22"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "K06": {
+    "id": "K06",
+    "group": "几何与运动学",
+    "name": "前后轴转向单轨",
+    "dof": "无侧滑",
+    "states": "位姿、车速、前后轴角",
+    "inputs": "前后角速率、纵向输入",
+    "boundary": "蟹行和小转弯，不能用单一前轮角替代",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R13",
+      "R14"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "质心",
+    "state_si": [
+      [
+        "Xc",
+        "m"
+      ],
+      [
+        "Yc",
+        "m"
+      ],
+      [
+        "psi",
+        "rad"
+      ],
+      [
+        "vx",
+        "m/s"
+      ],
+      [
+        "df",
+        "rad"
+      ],
+      [
+        "dr",
+        "rad"
+      ]
+    ],
+    "input_si": [
+      [
+        "dvx",
+        "m/s²"
+      ],
+      [
+        "df_rate",
+        "rad/s"
+      ],
+      [
+        "dr_rate",
+        "rad/s"
+      ]
+    ]
+  },
+  "K07": {
+    "id": "K07",
+    "group": "几何与运动学",
+    "name": "带一阶响应和纯时延的单轨",
+    "dof": "执行器增广",
+    "states": "基础状态、实转角、实加速度、指令队列",
+    "inputs": "延迟的目标角与加速度",
+    "boundary": "接口仿真，固定延迟索引对时延不可导",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R127",
+      "R46"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "L01": {
+    "id": "L01",
+    "group": "纵向、操稳与车轮",
+    "name": "纵向阻力模型",
+    "dof": "纵向 1",
+    "states": "s vx",
+    "inputs": "轮端合力、坡度、风",
+    "boundary": "跟驰与滑行，无横向附着分配",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R01",
+      "R30"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "路径纵向",
+    "state_si": [
+      [
+        "s",
+        "m"
+      ],
+      [
+        "vx",
+        "m/s"
+      ]
+    ],
+    "input_si": [
+      [
+        "force",
+        "N"
+      ],
+      [
+        "grade_angle",
+        "rad"
+      ],
+      [
+        "wind_along",
+        "m/s"
+      ]
+    ]
+  },
+  "L02": {
+    "id": "L02",
+    "group": "纵向、操稳与车轮",
+    "name": "单轮制动 / 牵引",
+    "dof": "纵移 1 + 轮转 1",
+    "states": "vx ω",
+    "inputs": "驱动和制动力矩、Fz",
+    "boundary": "ABS 与牵引控制，静止锁止需事件",
+    "grad": "事件",
+    "priority": "扩展",
+    "refs": [
+      "R23",
+      "R24"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "单轮等效质量",
+    "state_si": [
+      [
+        "vx",
+        "m/s"
+      ],
+      [
+        "omega",
+        "rad/s"
+      ]
+    ],
+    "input_si": [
+      [
+        "net_torque",
+        "N·m"
+      ]
+    ]
+  },
+  "L03": {
+    "id": "L03",
+    "group": "纵向、操稳与车轮",
+    "name": "动力总成与能量流",
+    "dof": "可变",
+    "states": "车速、轴速、挡位、SOC、温度子集",
+    "inputs": "踏板或需求扭矩",
+    "boundary": "电耗与再生制动，倒推循环与前向因果模型分开",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R30",
+      "R48"
+    ],
+    "stage": "外接",
+    "minimum": "M0"
+  },
+  "D01": {
+    "id": "D01",
+    "group": "纵向、操稳与车轮",
+    "name": "定速线性单轨",
+    "dof": "侧移 + 横摆",
+    "states": "vy r，vx 外给",
+    "inputs": "δ",
+    "boundary": "线性控制和解析基准，限正向小侧偏",
+    "grad": "光滑",
+    "priority": "首版",
+    "refs": [
+      "R01",
+      "R02",
+      "R37"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "质心",
+    "state_si": [
+      [
+        "vy",
+        "m/s"
+      ],
+      [
+        "r",
+        "rad/s"
+      ]
+    ],
+    "input_si": [
+      [
+        "delta",
+        "rad"
+      ],
+      [
+        "U",
+        "m/s"
+      ]
+    ]
+  },
+  "D02": {
+    "id": "D02",
+    "group": "纵向、操稳与车轮",
+    "name": "路径误差线性 / LPV 单轨",
+    "dof": "侧移 + 横摆及误差",
+    "states": "ey eψ vy r",
+    "inputs": "δ、路径曲率、调度车速",
+    "boundary": "车道保持与 LQR，受线性化点与投影域限制",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R02",
+      "R09"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "质心",
+    "state_si": [
+      [
+        "ey",
+        "m"
+      ],
+      [
+        "epsi",
+        "rad"
+      ],
+      [
+        "vy",
+        "m/s"
+      ],
+      [
+        "r",
+        "rad/s"
+      ]
+    ],
+    "input_si": [
+      [
+        "delta",
+        "rad"
+      ],
+      [
+        "U",
+        "m/s"
+      ],
+      [
+        "road_curvature",
+        "1/m"
+      ]
+    ]
+  },
+  "D03": {
+    "id": "D03",
+    "group": "纵向、操稳与车轮",
+    "name": "非线性动力学单轨",
+    "dof": "平面 3",
+    "states": "Xc Yc ψ vx vy r",
+    "inputs": "δ Fxf Fxr",
+    "boundary": "轨迹跟踪与轮胎学习，不能分辨左右轮",
+    "grad": "分段",
+    "priority": "首版",
+    "refs": [
+      "R01",
+      "R02",
+      "R33",
+      "R49"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "质心",
+    "state_si": [
+      [
+        "Xc",
+        "m"
+      ],
+      [
+        "Yc",
+        "m"
+      ],
+      [
+        "psi",
+        "rad"
+      ],
+      [
+        "vx",
+        "m/s"
+      ],
+      [
+        "vy",
+        "m/s"
+      ],
+      [
+        "r",
+        "rad/s"
+      ]
+    ],
+    "input_si": [
+      [
+        "delta",
+        "rad"
+      ],
+      [
+        "fx_front",
+        "N"
+      ],
+      [
+        "fx_rear",
+        "N"
+      ]
+    ]
+  },
+  "D04": {
+    "id": "D04",
+    "group": "纵向、操稳与车轮",
+    "name": "速率与侧偏角单轨",
+    "dof": "平面 3 的另一表征",
+    "states": "Xc Yc ψ V β r",
+    "inputs": "δ、轮胎力或扭矩适配",
+    "boundary": "漂移与可观测性分析，零速不可逆",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R37",
+      "R55"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "质心",
+    "state_si": [
+      [
+        "Xc",
+        "m"
+      ],
+      [
+        "Yc",
+        "m"
+      ],
+      [
+        "psi",
+        "rad"
+      ],
+      [
+        "V",
+        "m/s"
+      ],
+      [
+        "beta",
+        "rad"
+      ],
+      [
+        "r",
+        "rad/s"
+      ]
+    ],
+    "input_si": [
+      [
+        "delta",
+        "rad"
+      ],
+      [
+        "fx_front",
+        "N"
+      ],
+      [
+        "fx_rear",
+        "N"
+      ]
+    ]
+  },
+  "D05": {
+    "id": "D05",
+    "group": "纵向、操稳与车轮",
+    "name": "前后轮旋转单轨",
+    "dof": "平面 3 + 轮转 2",
+    "states": "D03 加 ωf ωr",
+    "inputs": "δ Tf Tr",
+    "boundary": "驱动漂移，左右轮被合并",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R124",
+      "R23",
+      "R51"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "质心",
+    "state_si": [
+      [
+        "Xc",
+        "m"
+      ],
+      [
+        "Yc",
+        "m"
+      ],
+      [
+        "psi",
+        "rad"
+      ],
+      [
+        "vx",
+        "m/s"
+      ],
+      [
+        "vy",
+        "m/s"
+      ],
+      [
+        "r",
+        "rad/s"
+      ],
+      [
+        "wf",
+        "rad/s"
+      ],
+      [
+        "wr",
+        "rad/s"
+      ]
+    ],
+    "input_si": [
+      [
+        "delta",
+        "rad"
+      ],
+      [
+        "Tf",
+        "N·m"
+      ],
+      [
+        "Tr",
+        "N·m"
+      ]
+    ]
+  },
+  "D06": {
+    "id": "D06",
+    "group": "纵向、操稳与车轮",
+    "name": "低速稳定离散单轨",
+    "dof": "指定离散模型",
+    "states": "位姿、vx vy r",
+    "inputs": "δ、加速指令",
+    "boundary": "启停的低速候选，稳定条件要按原式重审",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R04"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "D07": {
+    "id": "D07",
+    "group": "纵向、操稳与车轮",
+    "name": "运动学与动力学混合",
+    "dof": "模式依赖",
+    "states": "含侧速、横摆率、转角与模式",
+    "inputs": "加速度、转角速率",
+    "boundary": "全速区候选，切换要处理隐状态",
+    "grad": "事件",
+    "priority": "扩展",
+    "refs": [
+      "R39",
+      "R61"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "D08": {
+    "id": "D08",
+    "group": "纵向、操稳与车轮",
+    "name": "含侧倾的单轨",
+    "dof": "平面 3 + 侧倾 1",
+    "states": "D03 加 φ p",
+    "inputs": "转角、纵向输入、抗侧倾力矩",
+    "boundary": "横向载荷转移分析，无独立簧下轮跳",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R12",
+      "R14"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "W01": {
+    "id": "W01",
+    "group": "纵向、操稳与车轮",
+    "name": "双轨独立轮力",
+    "dof": "平面 3",
+    "states": "Xc Yc ψ vx vy r",
+    "inputs": "各轮转角和纵向力",
+    "boundary": "横摆力矩分配，不能测试锁止",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R13",
+      "R23"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "质心",
+    "state_si": [
+      [
+        "Xc",
+        "m"
+      ],
+      [
+        "Yc",
+        "m"
+      ],
+      [
+        "psi",
+        "rad"
+      ],
+      [
+        "vx",
+        "m/s"
+      ],
+      [
+        "vy",
+        "m/s"
+      ],
+      [
+        "r",
+        "rad/s"
+      ]
+    ],
+    "input_si": [
+      [
+        "dFL",
+        "rad"
+      ],
+      [
+        "dFR",
+        "rad"
+      ],
+      [
+        "dRL",
+        "rad"
+      ],
+      [
+        "dRR",
+        "rad"
+      ],
+      [
+        "FxFL",
+        "N"
+      ],
+      [
+        "FxFR",
+        "N"
+      ],
+      [
+        "FxRL",
+        "N"
+      ],
+      [
+        "FxRR",
+        "N"
+      ]
+    ]
+  },
+  "W02": {
+    "id": "W02",
+    "group": "纵向、操稳与车轮",
+    "name": "双轨四轮旋转",
+    "dof": "平面 3 + 轮转 4",
+    "states": "Xc Yc ψ vx vy r ω[4]",
+    "inputs": "δ[4] Tnet[4]",
+    "boundary": "左右分离附着和扭矩分配，首版无静摩擦锁止",
+    "grad": "分段",
+    "priority": "首版",
+    "refs": [
+      "R10",
+      "R13",
+      "R23",
+      "R33"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "质心",
+    "state_si": [
+      [
+        "Xc",
+        "m"
+      ],
+      [
+        "Yc",
+        "m"
+      ],
+      [
+        "psi",
+        "rad"
+      ],
+      [
+        "vx",
+        "m/s"
+      ],
+      [
+        "vy",
+        "m/s"
+      ],
+      [
+        "r",
+        "rad/s"
+      ],
+      [
+        "wFL",
+        "rad/s"
+      ],
+      [
+        "wFR",
+        "rad/s"
+      ],
+      [
+        "wRL",
+        "rad/s"
+      ],
+      [
+        "wRR",
+        "rad/s"
+      ]
+    ],
+    "input_si": [
+      [
+        "dFL",
+        "rad"
+      ],
+      [
+        "dFR",
+        "rad"
+      ],
+      [
+        "dRL",
+        "rad"
+      ],
+      [
+        "dRR",
+        "rad"
+      ],
+      [
+        "TFL",
+        "N·m"
+      ],
+      [
+        "TFR",
+        "N·m"
+      ],
+      [
+        "TRL",
+        "N·m"
+      ],
+      [
+        "TRR",
+        "N·m"
+      ]
+    ]
+  },
+  "W03": {
+    "id": "W03",
+    "group": "纵向、操稳与车轮",
+    "name": "带侧倾双轨",
+    "dof": "平面 3 + 侧倾 1 + 轮转 4",
+    "states": "W02 加 φ p",
+    "inputs": "四轮转角、力矩、主动侧倾力矩",
+    "boundary": "侧倾耦合操稳，离地后需切换",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R12",
+      "R13"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "W04": {
+    "id": "W04",
+    "group": "纵向、操稳与车轮",
+    "name": "簧上六自由度加四轮转动",
+    "dof": "车身 6 + 轮转 4",
+    "states": "位姿、体速度、角速度、轮速",
+    "inputs": "轮端输入、等效支撑元件",
+    "boundary": "一种 10 DOF 定义，无独立簧下跳动",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R10",
+      "R12",
+      "R33"
+    ],
+    "stage": "外接",
+    "minimum": "M0"
+  },
+  "W05": {
+    "id": "W05",
+    "group": "纵向、操稳与车轮",
+    "name": "独驱独转底盘与执行器",
+    "dof": "W02 增广",
+    "states": "轮速、转角、驱动和转向状态",
+    "inputs": "每轮转角目标、驱动与制动指令",
+    "boundary": "线控底盘与失效注入，需饱和和速率约束",
+    "grad": "事件",
+    "priority": "扩展",
+    "refs": [
+      "R13",
+      "R46"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "V01": {
+    "id": "V01",
+    "group": "垂向、路面与多体",
+    "name": "四分之一车",
+    "dof": "簧上 + 簧下 2",
+    "states": "zs zu 与导数",
+    "inputs": "路高、悬架力",
+    "boundary": "舒适性和轮跳，缺俯仰、侧倾",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R11",
+      "R12",
+      "R122"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "静平衡扰动",
+    "state_si": [
+      [
+        "zs",
+        "m"
+      ],
+      [
+        "zu",
+        "m"
+      ],
+      [
+        "vs",
+        "m/s"
+      ],
+      [
+        "vu",
+        "m/s"
+      ]
+    ],
+    "input_si": [
+      [
+        "zr",
+        "m"
+      ],
+      [
+        "active_force",
+        "N"
+      ]
+    ]
+  },
+  "V02": {
+    "id": "V02",
+    "group": "垂向、路面与多体",
+    "name": "纵向半车",
+    "dof": "起伏、俯仰 + 前后轮跳 2",
+    "states": "4 个位移及速度",
+    "inputs": "前后路高、悬架力",
+    "boundary": "制动点头与前后相位，无左右差",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R11",
+      "R118",
+      "R12"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "静平衡扰动",
+    "state_si": [
+      [
+        "z",
+        "m"
+      ],
+      [
+        "pitch",
+        "rad"
+      ],
+      [
+        "zf",
+        "m"
+      ],
+      [
+        "zr",
+        "m"
+      ],
+      [
+        "vz",
+        "m/s"
+      ],
+      [
+        "pitch_rate",
+        "rad/s"
+      ],
+      [
+        "vf",
+        "m/s"
+      ],
+      [
+        "vr",
+        "m/s"
+      ]
+    ],
+    "input_si": [
+      [
+        "road_front",
+        "m"
+      ],
+      [
+        "road_rear",
+        "m"
+      ]
+    ]
+  },
+  "V03": {
+    "id": "V03",
+    "group": "垂向、路面与多体",
+    "name": "横向半车",
+    "dof": "起伏、侧倾 + 左右轮跳 2",
+    "states": "4 个位移及速度",
+    "inputs": "左右路高、悬架力",
+    "boundary": "侧倾和不平路，无前后差",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R11",
+      "R12",
+      "R122"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "静平衡扰动",
+    "state_si": [
+      [
+        "z",
+        "m"
+      ],
+      [
+        "roll",
+        "rad"
+      ],
+      [
+        "zl",
+        "m"
+      ],
+      [
+        "zr",
+        "m"
+      ],
+      [
+        "vz",
+        "m/s"
+      ],
+      [
+        "roll_rate",
+        "rad/s"
+      ],
+      [
+        "vl",
+        "m/s"
+      ],
+      [
+        "vr",
+        "m/s"
+      ]
+    ],
+    "input_si": [
+      [
+        "road_left",
+        "m"
+      ],
+      [
+        "road_right",
+        "m"
+      ]
+    ]
+  },
+  "V04": {
+    "id": "V04",
+    "group": "垂向、路面与多体",
+    "name": "垂向整车",
+    "dof": "起伏、侧倾、俯仰 + 轮跳 4",
+    "states": "7 个位移及速度",
+    "inputs": "四轮路高、可控阻尼",
+    "boundary": "舒适性与轮荷，不能单独模拟转弯",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R11"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "静平衡扰动",
+    "state_si": [
+      [
+        "z",
+        "m"
+      ],
+      [
+        "roll",
+        "rad"
+      ],
+      [
+        "pitch",
+        "rad"
+      ],
+      [
+        "zFL",
+        "m"
+      ],
+      [
+        "zFR",
+        "m"
+      ],
+      [
+        "zRL",
+        "m"
+      ],
+      [
+        "zRR",
+        "m"
+      ],
+      [
+        "vz",
+        "m/s"
+      ],
+      [
+        "p",
+        "rad/s"
+      ],
+      [
+        "q",
+        "rad/s"
+      ],
+      [
+        "vFL",
+        "m/s"
+      ],
+      [
+        "vFR",
+        "m/s"
+      ],
+      [
+        "vRL",
+        "m/s"
+      ],
+      [
+        "vRR",
+        "m/s"
+      ]
+    ],
+    "input_si": [
+      [
+        "roadFL",
+        "m"
+      ],
+      [
+        "roadFR",
+        "m"
+      ],
+      [
+        "roadRL",
+        "m"
+      ],
+      [
+        "roadRR",
+        "m"
+      ]
+    ]
+  },
+  "V05": {
+    "id": "V05",
+    "group": "垂向、路面与多体",
+    "name": "操稳平顺耦合整车",
+    "dof": "车身 6 + 轮跳 4 + 轮转 4",
+    "states": "车身位姿与速度、簧下位移速度、轮速",
+    "inputs": "路形、转角、轮端力矩、悬架",
+    "boundary": "轮荷转移和姿态，校核离地与行程",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R10",
+      "R12"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "V06": {
+    "id": "V06",
+    "group": "垂向、路面与多体",
+    "name": "路面约束非平面车",
+    "dof": "依接触约束",
+    "states": "路面坐标、相对姿态、切向速度",
+    "inputs": "车轮输入、路面导数",
+    "boundary": "坡顶、横坡、赛道，需检查法向约束",
+    "grad": "隐式",
+    "priority": "扩展",
+    "refs": [
+      "R08",
+      "R38"
+    ],
+    "stage": "外接",
+    "minimum": "M0"
+  },
+  "V07": {
+    "id": "V07",
+    "group": "垂向、路面与多体",
+    "name": "三维刚体与六分量力",
+    "dof": "自由体 6",
+    "states": "位置、四元数、线速度、角速度",
+    "inputs": "合力与合力矩",
+    "boundary": "底盘内核，须另装接地和轮胎",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R10",
+      "R29"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "V08": {
+    "id": "V08",
+    "group": "垂向、路面与多体",
+    "name": "LFDM 降阶系列",
+    "dof": "11 / 18 / 24，依原实现",
+    "states": "按版本读取状态表",
+    "inputs": "转向、驱动、制动",
+    "boundary": "高速批仿对照，梯度按接口逐项核验",
+    "grad": "外部",
+    "priority": "外接",
+    "refs": [
+      "R34",
+      "R35"
+    ],
+    "stage": "外接",
+    "minimum": "M0"
+  },
+  "V09": {
+    "id": "V09",
+    "group": "垂向、路面与多体",
+    "name": "约束多体与柔性多体",
+    "dof": "拓扑确定",
+    "states": "q v、内部态和代数约束",
+    "inputs": "铰链、衬套、接触、驱动",
+    "boundary": "悬架运动学、整车试验，标定和求解成本高",
+    "grad": "外部",
+    "priority": "外接",
+    "refs": [
+      "R116",
+      "R29",
+      "R31",
+      "R36",
+      "R48"
+    ],
+    "stage": "外接",
+    "minimum": "M0"
+  },
+  "V10": {
+    "id": "V10",
+    "group": "垂向、路面与多体",
+    "name": "柔性胎与可变形地面耦合",
+    "dof": "场与接触",
+    "states": "网格、土壤或颗粒、车体",
+    "inputs": "扭矩与地形工况",
+    "boundary": "越野沉陷与高频冲击，适合作离线参照",
+    "grad": "外部",
+    "priority": "外接",
+    "refs": [
+      "R23",
+      "R28"
+    ],
+    "stage": "外接",
+    "minimum": "M0"
+  },
+  "A01": {
+    "id": "A01",
+    "group": "重型、铰接、两轮与特种车辆",
+    "name": "单挂运动学",
+    "dof": "牵引车与 1 个铰角",
+    "states": "牵引车位姿、速度、转角、铰角",
+    "inputs": "牵引车转向与驱动",
+    "boundary": "半挂泊车，需标明铰点在轴上还是偏置",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R124",
+      "R15",
+      "R16"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "后轴中心",
+    "state_si": [
+      [
+        "Xr",
+        "m"
+      ],
+      [
+        "Yr",
+        "m"
+      ],
+      [
+        "psi",
+        "rad"
+      ],
+      [
+        "vR",
+        "m/s"
+      ],
+      [
+        "delta",
+        "rad"
+      ],
+      [
+        "gamma",
+        "rad"
+      ]
+    ],
+    "input_si": [
+      [
+        "aR",
+        "m/s²"
+      ],
+      [
+        "delta_rate",
+        "rad/s"
+      ]
+    ]
+  },
+  "A02": {
+    "id": "A02",
+    "group": "重型、铰接、两轮与特种车辆",
+    "name": "多挂与主动挂车转向",
+    "dof": "N 个铰接约束",
+    "states": "基车状态、各铰角、各转角",
+    "inputs": "各单元转向、牵引车速度",
+    "boundary": "列车倒车和扫掠包络，检查折叠与自交",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R15",
+      "R16",
+      "R18"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "A03": {
+    "id": "A03",
+    "group": "重型、铰接、两轮与特种车辆",
+    "name": "牵引半挂动力学",
+    "dof": "多车体平面 + 铰接",
+    "states": "车体速度、横摆率、铰角等独立量",
+    "inputs": "方向、驱动及分轴制动力",
+    "boundary": "高速摆振与折叠，需铰接反力和载荷",
+    "grad": "隐式",
+    "priority": "扩展",
+    "refs": [
+      "R17",
+      "R18"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "A04": {
+    "id": "A04",
+    "group": "重型、铰接、两轮与特种车辆",
+    "name": "含侧倾的重型列车",
+    "dof": "多体侧倾及俯仰可选",
+    "states": "车体和悬架状态、铰接态",
+    "inputs": "分轴制动、转角、路面",
+    "boundary": "后向放大与侧翻趋势，载荷和轮荷是关键",
+    "grad": "隐式",
+    "priority": "扩展",
+    "refs": [
+      "R17",
+      "R18"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "A05": {
+    "id": "A05",
+    "group": "重型、铰接、两轮与特种车辆",
+    "name": "多轴刚性卡车 / 客车",
+    "dof": "平面或带侧倾 + n 轴",
+    "states": "车身状态、各轴轮速与转角",
+    "inputs": "各轴转向和驱制动力矩",
+    "boundary": "轴组与双胎共存，等效轴会丢失磨滑",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R14",
+      "R29"
+    ],
+    "stage": "外接",
+    "minimum": "M0"
+  },
+  "A06": {
+    "id": "A06",
+    "group": "重型、铰接、两轮与特种车辆",
+    "name": "车架铰接转向工程车",
+    "dof": "前后车架与转向关节",
+    "states": "两刚体速度、关节角与角速率",
+    "inputs": "关节力矩或液压目标、轮端力矩",
+    "boundary": "铲运与低速大转角，不能套用被动挂车",
+    "grad": "隐式",
+    "priority": "研究",
+    "refs": [
+      "R16",
+      "R29"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "B01": {
+    "id": "B01",
+    "group": "重型、铰接、两轮与特种车辆",
+    "name": "三轮车",
+    "dof": "三接触点",
+    "states": "平面运动、轮速，可增侧倾",
+    "inputs": "单轮或双轮转向、轮矩",
+    "boundary": "正三轮和倒三轮需分别校核支撑多边形",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R13",
+      "R22"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "B02": {
+    "id": "B02",
+    "group": "重型、铰接、两轮与特种车辆",
+    "name": "Whipple 自行车",
+    "dof": "定速侧倾与转向 2",
+    "states": "φ δ φ̇ δ̇",
+    "inputs": "侧倾和转向力矩",
+    "boundary": "直立附近平衡与特征值，限小扰动",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R114",
+      "R117",
+      "R19"
+    ],
+    "stage": "部件",
+    "minimum": "M0"
+  },
+  "B03": {
+    "id": "B03",
+    "group": "重型、铰接、两轮与特种车辆",
+    "name": "摩托车及骑手",
+    "dof": "单辙多体",
+    "states": "侧偏、横摆、侧倾、转向及骑手状态",
+    "inputs": "转向力矩、油门、制动、身体动作",
+    "boundary": "倾斜转弯、摆振和编织模态，需外倾效应",
+    "grad": "隐式",
+    "priority": "研究",
+    "refs": [
+      "R19",
+      "R20"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "B04": {
+    "id": "B04",
+    "group": "重型、铰接、两轮与特种车辆",
+    "name": "差速轮式底盘",
+    "dof": "理想纯滚动",
+    "states": "X Y ψ，可加轮速",
+    "inputs": "左右轮速",
+    "boundary": "低速机器人基线，不描述多轮横向擦滑",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R06",
+      "R21"
+    ],
+    "stage": "方程",
+    "minimum": "M2",
+    "reference": "驱动轴中点",
+    "state_si": [
+      [
+        "X",
+        "m"
+      ],
+      [
+        "Y",
+        "m"
+      ],
+      [
+        "psi",
+        "rad"
+      ]
+    ],
+    "input_si": [
+      [
+        "v_left",
+        "m/s"
+      ],
+      [
+        "v_right",
+        "m/s"
+      ]
+    ]
+  },
+  "B05": {
+    "id": "B05",
+    "group": "重型、铰接、两轮与特种车辆",
+    "name": "滑移转向等效瞬心",
+    "dof": "运动学加滑移参数",
+    "states": "位姿、可时变瞬心",
+    "inputs": "左右侧速度",
+    "boundary": "多轮与履带低速，参数受地面影响",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R21"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "B06": {
+    "id": "B06",
+    "group": "重型、铰接、两轮与特种车辆",
+    "name": "履带及软土动力学",
+    "dof": "等效接触或履带链节",
+    "states": "车体、履带速度、地形记忆",
+    "inputs": "两侧驱动与张紧",
+    "boundary": "转向阻力与沉陷，依赖独立土壤试验",
+    "grad": "外部",
+    "priority": "外接",
+    "refs": [
+      "R21",
+      "R28",
+      "R29"
+    ],
+    "stage": "外接",
+    "minimum": "M0"
+  },
+  "T01": {
+    "id": "T01",
+    "group": "轮胎与接触部件",
+    "name": "线性侧偏刚度",
+    "dof": "代数",
+    "states": "无内部态",
+    "inputs": "α、轴或轮刚度",
+    "boundary": "小侧偏基准，无饱和，必须声明轮或轴",
+    "grad": "光滑",
+    "priority": "首版",
+    "refs": [
+      "R01",
+      "R02",
+      "R33"
+    ],
+    "stage": "部件",
+    "minimum": "M0"
+  },
+  "T02": {
+    "id": "T02",
+    "group": "轮胎与接触部件",
+    "name": "摩擦圆 / 椭圆限幅",
+    "dof": "约束",
+    "states": "无内部态",
+    "inputs": "候选力、μ、Fz",
+    "boundary": "检查合力或投影，不能独立预测滑移力",
+    "grad": "分段",
+    "priority": "首版",
+    "refs": [
+      "R23",
+      "R24"
+    ],
+    "stage": "部件",
+    "minimum": "M0"
+  },
+  "T03": {
+    "id": "T03",
+    "group": "轮胎与接触部件",
+    "name": "刷子 / Fiala",
+    "dof": "准静态",
+    "states": "无内部态",
+    "inputs": "侧偏、轮荷、摩擦，可附纵滑",
+    "boundary": "解释粘着与滑动，联合滑移取决于版本",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R121",
+      "R23",
+      "R25"
+    ],
+    "stage": "部件",
+    "minimum": "M0"
+  },
+  "T04": {
+    "id": "T04",
+    "group": "轮胎与接触部件",
+    "name": "Dugoff",
+    "dof": "准静态",
+    "states": "无内部态",
+    "inputs": "纵滑、侧偏、轮荷、刚度与摩擦",
+    "boundary": "简化联合滑移，需统一滑移率定义",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R120",
+      "R24"
+    ],
+    "stage": "部件",
+    "minimum": "M0"
+  },
+  "T05": {
+    "id": "T05",
+    "group": "轮胎与接触部件",
+    "name": "简化魔术公式",
+    "dof": "准静态",
+    "states": "无内部态",
+    "inputs": "滑移与 B C D E 系数",
+    "boundary": "首版曲线拟合，搭配 T02，不等价于完整 MF",
+    "grad": "光滑",
+    "priority": "首版",
+    "refs": [
+      "R23",
+      "R33"
+    ],
+    "stage": "部件",
+    "minimum": "M0"
+  },
+  "T06": {
+    "id": "T06",
+    "group": "轮胎与接触部件",
+    "name": "完整系列 MF / PAC",
+    "dof": "版本相关",
+    "states": "稳态代数，可加松弛状态",
+    "inputs": "滑移、外倾、轮荷等，按版本",
+    "boundary": "联合滑移与回正力矩，系数及版本须匹配",
+    "grad": "外部",
+    "priority": "外接",
+    "refs": [
+      "R115",
+      "R23",
+      "R27"
+    ],
+    "stage": "外接",
+    "minimum": "M0"
+  },
+  "T07": {
+    "id": "T07",
+    "group": "轮胎与接触部件",
+    "name": "TMeasy / TMsimple",
+    "dof": "版本相关",
+    "states": "滑移或变形状态视实现",
+    "inputs": "速度、轮荷、参数曲线",
+    "boundary": "操稳参考，基础版能力按版本核对",
+    "grad": "外部",
+    "priority": "外接",
+    "refs": [
+      "R116",
+      "R23"
+    ],
+    "stage": "外接",
+    "minimum": "M0"
+  },
+  "T08": {
+    "id": "T08",
+    "group": "轮胎与接触部件",
+    "name": "一阶松弛长度",
+    "dof": "每方向增广",
+    "states": "有效滑移或轮胎力",
+    "inputs": "稳态目标、速度、松弛长度",
+    "boundary": "瞬态相位，零速冻结与起步需定义",
+    "grad": "分段",
+    "priority": "扩展",
+    "refs": [
+      "R123",
+      "R23",
+      "R27"
+    ],
+    "stage": "部件",
+    "minimum": "M0"
+  },
+  "T09": {
+    "id": "T09",
+    "group": "轮胎与接触部件",
+    "name": "LuGre / 动态刷子",
+    "dof": "内部摩擦态",
+    "states": "刷毛形变或分布态",
+    "inputs": "相对速度、载荷与摩擦参数",
+    "boundary": "预滑与粘滑，低速刚性与初态敏感",
+    "grad": "隐式",
+    "priority": "研究",
+    "refs": [
+      "R25",
+      "R26"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "T10": {
+    "id": "T10",
+    "group": "轮胎与接触部件",
+    "name": "刚性环 / 包络接触",
+    "dof": "带束与接地印迹",
+    "states": "环姿态、速度等",
+    "inputs": "路形与轮辋运动",
+    "boundary": "短波激励和障碍，检查频带及参数来源",
+    "grad": "外部",
+    "priority": "外接",
+    "refs": [
+      "R23",
+      "R27"
+    ],
+    "stage": "外接",
+    "minimum": "M0"
+  },
+  "T11": {
+    "id": "T11",
+    "group": "轮胎与接触部件",
+    "name": "刚性几何接触 / 柔性有限元胎",
+    "dof": "接触约束或场",
+    "states": "碰撞体或节点状态",
+    "inputs": "几何、材料、路面",
+    "boundary": "接触和胎体变形，不能直接继承操稳力曲线",
+    "grad": "外部",
+    "priority": "外接",
+    "refs": [
+      "R116",
+      "R23",
+      "R28"
+    ],
+    "stage": "外接",
+    "minimum": "M0"
+  },
+  "N01": {
+    "id": "N01",
+    "group": "学习增强与代理",
+    "name": "可辨识物理参数层",
+    "dof": "继承物理骨架",
+    "states": "物理态，可含历史编码",
+    "inputs": "动作、状态历史和先验",
+    "boundary": "从质量或刚度等少数参数开始，检查相关性",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R49",
+      "R50"
+    ],
+    "stage": "实验",
+    "minimum": "M0"
+  },
+  "N02": {
+    "id": "N02",
+    "group": "学习增强与代理",
+    "name": "GP 残差",
+    "dof": "继承骨架",
+    "states": "物理态和后验",
+    "inputs": "工况及动作",
+    "boundary": "小样本残差与不确定性，检验区间覆盖",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R52"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "N03": {
+    "id": "N03",
+    "group": "学习增强与代理",
+    "name": "神经轮胎力 / 神经 ODE",
+    "dof": "局部部件",
+    "states": "轮胎内部潜态可选",
+    "inputs": "滑移、轮荷、外倾与路况",
+    "boundary": "非线性轮胎，需力界、耗散和域外检测",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R51"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "N04": {
+    "id": "N04",
+    "group": "学习增强与代理",
+    "name": "整车离散残差 / 流映射",
+    "dof": "离散",
+    "states": "物理态、历史或记忆",
+    "inputs": "状态、动作及步长",
+    "boundary": "校正预测误差，禁止未经检验跨步长复用",
+    "grad": "光滑",
+    "priority": "扩展",
+    "refs": [
+      "R54"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "N05": {
+    "id": "N05",
+    "group": "学习增强与代理",
+    "name": "Koopman / 升维 LPV",
+    "dof": "隐空间",
+    "states": "可观测量和学习特征",
+    "inputs": "动作与调度量",
+    "boundary": "局部线性预测，检验长时漂移和可控性",
+    "grad": "光滑",
+    "priority": "研究",
+    "refs": [
+      "R53"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "N06": {
+    "id": "N06",
+    "group": "学习增强与代理",
+    "name": "序列黑箱与概率集成",
+    "dof": "时序代理",
+    "states": "历史、循环隐态或注意力上下文",
+    "inputs": "动作、观测和环境",
+    "boundary": "误差下界对照与多模态预测，干预外推需验证",
+    "grad": "分段",
+    "priority": "研究",
+    "refs": [
+      "R49",
+      "R54",
+      "R58"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  },
+  "N07": {
+    "id": "N07",
+    "group": "学习增强与代理",
+    "name": "物理自车与条件潜世界",
+    "dof": "混合生成",
+    "states": "自车物理态、环境潜态和不确定性",
+    "inputs": "自车动作、上下文与随机种子",
+    "boundary": "闭环反事实，避免两个模块重复更新自车",
+    "grad": "分段",
+    "priority": "研究",
+    "refs": [
+      "R57",
+      "R58"
+    ],
+    "stage": "设计",
+    "minimum": "M0"
+  }
+}

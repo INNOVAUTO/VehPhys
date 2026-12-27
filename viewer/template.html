@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VehPhys · Vehicle dynamics design and verification</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f7;--paper:#fff;--ink:#132941;--muted:#52677b;--line:#d6dfe6;--accent:#006c65;--tint:#e6f4ef;--grid:#e1e7ee;--a:#46526d;--b:#bd550c;--c:#037268;--d:#6842be}
+@media(prefers-color-scheme:dark){:root{--bg:#111a23;--paper:#1a2837;--ink:#edf4fc;--muted:#afc2d6;--line:#394c61;--accent:#65e3c6;--tint:#193f3b;--grid:#34465a;--a:#a7b9d7;--b:#ffad6e;--c:#3de1bc;--d:#bb9eff}}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--line);background:var(--paper)}main,header>div{width:min(1220px,94%);margin:auto}main{padding:26px 0 48px}
+.brand{display:flex;gap:10px;align-items:center;padding:17px 0 11px}.brand strong{font-size:21px;letter-spacing:-.4px}.brand small{margin-left:auto}
+small,.note,footer,.sub{color:var(--muted);font-size:13px}footer{border-top:1px solid var(--line);padding-top:15px;margin-top:24px}
+nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}nav{gap:22px}
+button,input,select{color:inherit;font:inherit;background:var(--paper);border:1px solid var(--line);padding:8px 12px;border-radius:7px;max-width:100%;min-width:0}button,select,input[type=range]{cursor:pointer}button:hover{border-color:var(--accent)}button[aria-pressed=true],button.chosen{background:var(--tint);border-color:var(--accent);color:var(--accent)}nav button{border:0;background:none;padding:8px 1px 12px;border-radius:0;border-bottom:3px solid transparent}nav button[aria-pressed=true]{font-weight:650;background:none}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(21px,2.2vw,30px);letter-spacing:-.5px;line-height:1.4}h2{font-size:18px}h3{font-size:16px}p{margin:7px 0 14px}b,strong,h1,h2,h3{font-weight:650}
+abbr,.tag,.kicker{font:600 12px/1.6 Consolas,monospace;letter-spacing:1.1px;color:var(--accent)}.kicker{margin-bottom:5px}
+.box{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:21px;min-width:0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 325px;gap:15px}.controls{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:20px 0 15px}
+label{display:grid;color:var(--muted);font-size:13px;gap:4px;min-width:0}select,input{font-size:14px;color:var(--ink)}.controls label{flex:1 1 140px}
+a{color:var(--accent);text-underline-offset:3px}hr{margin:18px 0;border:0;border-top:1px solid var(--line)}
+.num{font:600 21px/1.3 Consolas,monospace}.between{justify-content:space-between}svg{display:block;max-width:100%;font:12px "Segoe UI","Microsoft YaHei",sans-serif}input[type=range]{width:100%;padding:0;accent-color:var(--accent)}#plot{width:100%;height:330px;touch-action:pan-y}.legend{display:grid;gap:7px;margin-top:12px}.legend button{display:grid;grid-template-columns:1fr auto;gap:3px;text-align:left;width:100%;align-items:center;line-height:1.4;padding:12px}.legend small{grid-column:span 2}.series{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%}
+.pill{background:var(--tint);color:var(--accent);font-size:12px;font-weight:600;border-radius:5px;padding:3px 8px}.soft{background:var(--tint);padding:12px 14px;border-radius:8px;overflow-wrap:anywhere}
+details{margin-top:14px}summary{cursor:pointer;color:var(--accent)}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{color:var(--muted);font-size:13px}code{font-size:14px;overflow-wrap:anywhere}.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.list{display:grid;gap:5px;max-height:580px;overflow:auto;padding:2px 6px 4px 2px;align-content:start}.list button{text-align:left;display:grid;grid-template-columns:45px auto max-content;align-items:center;gap:6px}.list button b{font-family:Consolas,monospace}dl{margin:10px 0 0}dt{font-size:12px;color:var(--muted);margin-top:10px}dd{margin:1px 0 5px;overflow-wrap:anywhere}.layers{display:grid;gap:5px}.layers button{padding:13px 15px;display:grid;text-align:left;grid-template-columns:32px 1fr auto;align-items:center}.layers .down{text-align:center;color:var(--muted);line-height:1}.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}.flow b{border:1px solid var(--line);border-radius:6px;padding:6px 10px}.tiny{font-size:12px}section[hidden]{display:none}
+@media(max-width:850px){.split,.cols{grid-template-columns:1fr}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}.list{max-height:300px}.brand small{display:none}.controls{gap:10px}.box{padding:14px}nav{gap:14px}.layers small{display:none}}
+@media(max-width:510px){nav{justify-content:space-between;gap:3px}nav button{font-size:13px}.brand span{font-size:13px}#plot{height:265px}.legend{grid-template-columns:1fr}.num{font-size:18px}main{padding-top:16px}.controls label{flex-basis:120px}.controls select{width:100%}th,td{font-size:12px;padding:6px 2px}.list button{font-size:13px}.box{padding:12px}.soft{font-size:13px}}
+</style></head>
+<body><div class="vpbrand" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:9px 14px;margin:0 0 20px;background:#fafdfe;color:#102e41;border-radius:16px;border:1px solid #d4e5e7;font:13px system-ui"><img width="169" height="45" alt="VehPhys" src="viewer/vehphys.svg"></div>
+<header><div>
+<div class="brand"><svg width="36" height="31" aria-hidden="true"><path d="M3 5L13 26H19L31 5M7 5L16 21L25 5" stroke="var(--accent)" stroke-width="2.6" fill="none"/><path d="M0 14H33" stroke="var(--b)" stroke-width="2.5" stroke-dasharray="4 3"/></svg><strong>VehPhys</strong><span>Vehicle dynamics research prototype</span><small>v0.1  /  Synthetic benchmarks and design review</small></div>
+<nav aria-label="Research views"><button data-view="compare" aria-pressed="true">Response comparison</button><button data-view="models">Model catalog</button><button data-view="scenes">Scenario selection</button><button data-view="design">Architecture and evidence</button></nav>
+</div></header>
+<main>
+<section id="compare">
+<div class="kicker">01 / STEERING RESPONSE</div>
+<h1>At the same steering angle, how does yaw response vary?</h1>
+<p class="sub">Synthetic passenger car · 2 s open-loop steering · 20 ms sample interval · Each point uses Python batched integration</p>
+<div class="controls">
+<label>Initial speed (m/s)<select id="speed"><option>5</option><option>15</option><option selected>25</option></select></label>
+<label>Steering angle<select id="angle"><option value="0.02">0.02 rad  /  1.15°</option><option value="0.04" selected>0.04 rad  /  2.29°</option></select></label>
+<label>Friction coefficient μ<select id="mu"><option>0.35</option><option>0.9</option></select></label>
+</div>
+<div class="split">
+<div class="box">
+<div class="row between"><h2>Yaw rate  <small>rad/s</small></h2><span id="when" class="num" aria-live="polite"></span></div>
+<svg id="plot" role="img" aria-label="Yaw rate for four models under identical inputs"></svg>
+<label>Time (s)<input id="time" type="range" min="0" max="100" value="100" step="1"></label>
+<p id="callout" class="soft" aria-live="polite"></p>
+<small>Steering is set at the start. K03 and D01 hold longitudinal speed constant. D03 uses zero applied longitudinal force and W02 uses zero wheel torques. Their speeds may vary. Different assumptions preclude ranking accuracy. </small>
+</div>
+<div class="box"><h2>Model outputs  <small>rad/s</small></h2><small>Select a model to highlight its curve</small><div class="legend" id="legend"></div><hr><div id="legendmore"></div></div>
+</div>
+<details class="box" open><summary>Numerical counterexample  ·  Similar yaw rates, different tire states</summary>
+<p class="sub">W02, 5 m/s, Steering angle 0.02 rad, μ = 0.9. Evaluate the equations independently over 0.4 s. Count substeps with any RK4 stage at saturation. </p>
+<table><thead><tr><th>Step (ms)</th><th>Saturated / Total</th><th>Peak |κ|</th><th>Front left rad/s</th><th>Yaw rad/s</th></tr></thead><tbody id="sweep"></tbody></table>
+<p class="note">The W02 comparison uses 1 ms substeps. Convergence applies only to these parameters. Set control interval and integration step separately. </p></details>
+</section>
+<section id="models" hidden>
+<div class="kicker">02 / MODEL REGISTRY</div><h1>Models, representations and components</h1>
+<div class="controls">
+<label>Search by name, ID or quantity<input type="search" id="search" placeholder="e.g.  W02, wheel speed, trailer"></label>
+<label>Category<select id="group"></select></label><label>Status<select id="status"></select></label>
+<label>Differentiation<select id="grad"></select></label>
+</div>
+<div class="cols"><div class="box"><div id="count" class="sub"></div><div class="list" id="items"></div></div><div class="box" id="detail" aria-live="polite"></div></div>
+</section>
+<section id="scenes" hidden>
+<div class="kicker">03 / OPERATING CONDITIONS</div><h1>Match models to test requirements</h1>
+<div class="controls"><label>Environment<select id="family"></select></label><label style="flex-grow:2">Task<select id="case"></select></label></div>
+<div class="cols"><div id="demand" class="box"></div><div class="box"><h2>Capability gaps in four original baselines</h2><p class="sub">Compare scenario requirements. Matches indicate design coverage, calibration and validation are required. </p><div id="gaps"></div></div></div>
+</section>
+<section id="design" hidden><div class="kicker">04 / SYSTEM DESIGN</div>
+<h1>From operating conditions to physical states</h1><p class="sub">Select a layer to inspect interfaces, implementation and prerequisites. </p>
+<div class="cols"><div class="layers" id="layers"></div><div class="box" id="layer" aria-live="polite"></div></div>
+<div class="box" style="margin-top:15px"><h2>Independent checks and limitations</h2><div id="checks"></div></div>
+</section>
+<footer>VehPhys  /  Research design · Synthetic parameters are uncalibrated. Model links lead to original sources. Results apply only to the stated numerical experiments. </footer>
+</main>
+<script id="records" type="application/json">__RECORDS__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), db=JSON.parse($("records").textContent);
+const {e,sc,audit,catalog,sweep}=db, rows=catalog.entries, row=id=>rows.find(x=>x.id===id);
+const ids=["K03","D01","D03","W02"], names=["Kinematic","Linear single-track","Dynamic single-track","Four wheel speeds"], colors=["var(--a)","var(--b)","var(--c)","var(--d)"];
+const select=(id,arr,all)=>$(id).replaceChildren(...(all?[new Option(all,"")]:[]),...Array.from(new Set(arr),s=>new Option(s,s)));
+function nav(id){
+ document.querySelectorAll("main>section").forEach(n=>n.hidden=n.id!==id);
+ document.querySelectorAll("nav button").forEach(n=>n.setAttribute("aria-pressed",n.dataset.view===id));
+ if(id==="compare")draw()
+}
+document.querySelectorAll("nav button").forEach(n=>n.onclick=()=>nav(n.dataset.view));
+let selected=3, model="D03";
+const source=refs=>[...new Set(refs)].map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+catalog.references[k].url+'">'+k+" "+catalog.references[k].title+"</a>").join("  ");
+const pairs=values=>"<dl>"+Object.entries(values).map(([k,v])=>"<dt>"+k+"</dt><dd>"+v+"</dd>").join("")+"</dl>";
+function groupOptions(id,key,label){select(id,rows.map(x=>x[key]),label)}
+function openModel(id){
+ model=id;
+ ["search","group","status","grad"].forEach(k=>$(k).value="");
+ nav("models");filter();
+ $("items").querySelector(".chosen")?.scrollIntoView({block:"nearest"})
+}
+function modelLinks(el){el.querySelectorAll("[data-model]").forEach(b=>b.onclick=()=>openModel(b.dataset.model))}
+function refButton(id){return '<button data-model="'+id+'">'+id+' '+row(id).name+'</button>'}
+function draw(){
+ const data=e.tracks.find(x=>x.speed===+$("speed").value && x.angle===+$("angle").value && x.mu===+$("mu").value);
+ const t=+$("time").value;
+ const svg=$("plot"),w=svg.clientWidth,h=svg.clientHeight;
+ if(!w||!h)return;
+ const vmax=Math.max(...ids.flatMap(k=>data.models[k].yaw_rate))*1.08, top=Math.ceil(vmax*100)/100;
+ const X=j=>48+(w-66)*j/100,Y=y=>h-34-(h-55)*y/top;
+ let g="";
+ for(let j=0;j<=4;j++){
+   const v=top*j/4, y=Y(v);
+   g+='<path stroke="var(--grid)" d="M48 '+y+' H'+(w-18)+'"/><text fill="var(--muted)" x="40" text-anchor="end" y="'+(y+4)+'">'+v.toFixed(3)+'</text>';
+   g+='<text x="'+X(j*25)+'" y="'+(h-11)+'" fill="var(--muted)" text-anchor="middle">'+(j*.5).toFixed(1)+'</text>'
+ }
+ const order=[0,1,2,3].filter(j=>j!==selected).concat([selected]);
+ for(const i of order){
+   const points=data.models[ids[i]].yaw_rate.map((v,j)=>X(j)+","+Y(v)).join(" ");
+   g+='<polyline fill="none" stroke="'+colors[i]+'" stroke-dasharray="'+["6 4","2 3","","9 3"][i]+'" stroke-width="'+(i===selected?3.3:1.8)+'" points="'+points+'"/>'
+ }
+ g+='<path stroke="var(--muted)" stroke-dasharray="3 3" d="M'+X(t)+' 12 V'+(h-34)+'"/>';
+ for(const i of order)g+='<circle cx="'+X(t)+'" cy="'+Y(data.models[ids[i]].yaw_rate[t])+'" r="'+(i===selected?5:3.5)+'" fill="'+colors[i]+'" stroke="var(--paper)"/>';
+ svg.innerHTML=g;$("when").textContent=(t*.02).toFixed(2)+" s";
+ const val=i=>data.models[ids[i]].yaw_rate[t];
+ $("legend").innerHTML=ids.map((id,i)=>{
+   const counts=data.models[id].saturation_steps;
+   return '<button aria-pressed="'+(i===selected)+'" data-n="'+i+'"><span><i class="series" style="background:'+colors[i]+'"></i>'+id+" "+names[i]+'</span><b class="num">'+val(i).toFixed(4)+'</b><small>'+(counts===null?"No friction limit":"Saturation in "+counts+" / 100 control intervals")+'</small></button>'
+ }).join("");
+ $("legend").querySelectorAll("button").forEach(b=>b.onclick=()=>{selected=+b.dataset.n;draw();$("legend").children[selected].focus({preventScroll:true})});
+ $("callout").textContent="K03  vs  W02 yaw rate difference  "+(val(0)-val(3)).toFixed(4)+" rad/s. D03  vs  W02  difference  "+(val(2)-val(3)).toFixed(5)+" rad/s. ";
+ const r=row(ids[selected]);$("legendmore").innerHTML='<small>Selected curve</small><p>'+r.boundary+'</p>'+refButton(r.id);
+ modelLinks($("legendmore"))
+}
+["speed","mu","angle","time"].forEach(k=>$(k).oninput=draw);
+$("plot").onclick=ev=>{$("time").value=Math.round((ev.clientX-$("plot").getBoundingClientRect().left-48)/($("plot").clientWidth-66)*100);draw()};
+new ResizeObserver(draw).observe($("plot"));
+$("sweep").innerHTML=sweep.map(z=>'<tr><td>'+z.h_ms+'</td><td>'+z.saturation_hits+' / '+z.substeps+'</td><td>'+z.max_abs_slip.toFixed(6)+'</td><td>'+z.w_fl.toFixed(4)+'</td><td>'+z.yaw_rate.toFixed(6)+'</td></tr>').join("");
+function filter(){
+ const query=$("search").value.trim().toLowerCase();
+ const exact=rows.find(x=>x.id.toLowerCase()===query);
+ const matches=rows.filter(x=>(!$("group").value||x.group===$("group").value)&&(!$("status").value||audit[x.id].status===$("status").value)&&(!$("grad").value||x.grad===$("grad").value)&&(exact?x.id===exact.id:[x.id,x.name,x.states,x.inputs,x.boundary,x.dof,audit[x.id].decision].join(" ").toLowerCase().includes(query)));
+ $("count").textContent=matches.length+" / "+rows.length+" items";
+ if(!matches.some(z=>z.id===model))model=matches[0]?.id;
+ $("items").innerHTML=matches.map(x=>'<button class="'+(x.id===model?"chosen":"")+'" aria-pressed="'+(x.id===model)+'" data-id="'+x.id+'"><b>'+x.id+'</b><span>'+x.name+'</span><small>'+audit[x.id].status+'</small></button>').join("");
+ $("items").querySelectorAll("button").forEach(b=>b.onclick=()=>{model=b.dataset.id;filter();$("items").querySelector(".chosen").focus({preventScroll:true})});
+ const r=row(model);
+ if(!r){$("detail").textContent="No matching entries. ";return}
+ const a=audit[model],v=e.local[model];
+ $("detail").innerHTML='<span class="pill">'+a.status+' · '+r.id+'</span><h2>'+r.name+'</h2>'+pairs({
+ "Model structure":r.dof,"State":r.states,"Input":r.inputs,"Limitations":r.boundary,
+ "Gradient computation (design)":r.grad,"Implementation":a.decision,"Evidence and limitations":a.check})+
+ (v?'<hr><h3>Reference implementation</h3>'+pairs({"State order":'<code>'+v.states+'</code>',"Input order":'<code>'+(v.inputs||"empty vector")+'</code>',"Normalized directional derivative error at one point (ε = 10⁻⁵)":v.errors[1].toExponential(2)}):"")+
+ '<hr><small>Sources</small><div class="tiny">'+source([...r.refs,...a.refs])+"</div>";
+}
+groupOptions("group","group","All categories");groupOptions("grad","grad","All strategies");
+select("status",Object.values(audit).map(a=>a.status),"All stages");
+["search","group","status","grad"].forEach(k=>$(k).oninput=filter);
+function scene(){
+ const s=sc.profiles.find(x=>x.id===$("case").value);
+ const cap=k=>sc.capabilities[k];
+ $("demand").innerHTML='<div class="kicker">'+s.id+' · '+s.group+'</div><h2>'+s.objective+'</h2>'+pairs({"Evidence":s.features.join(", "),"Required capabilities":s.requires.map(cap).join(", "),"Candidate components (integration required)":'<div class="row">'+s.candidate_components.map(refButton).join("")+'</div>',"Validation gap":s.checks.join(" / ")+"  "+s.test,"Sources":source(s.refs)});
+ modelLinks($("demand"));
+ $("gaps").innerHTML=Object.entries(sc.design_targets).map(([id,have])=>{
+  const need=s.requires.filter(x=>!have.includes(x));
+  return '<hr><div class="row between"><b>'+id+' · '+row(id).name+'</b><span class="pill">'+(need.length?"Missing "+need.length+" items":"Design match")+'</span></div><div class="sub">'+(need.length?need.map(cap).join(", "):"Verify conditions and parameter sources")+"</div>"
+ }).join("");
+}
+function family(){
+ const opts=sc.profiles.filter(s=>s.group===$("family").value);
+ $("case").replaceChildren(...opts.map(s=>new Option(s.id+" "+s.name,s.id)));
+ scene()
+}
+select("family",sc.profiles.map(s=>s.group));
+$("family").onchange=family;$("case").onchange=scene;
+const flows=[
+ ["Scenarios and tasks","scenarios.json","31 test requirements","Vehicle and operation","Capabilities and evidence","Scenario requirements can be checked. Calibration, payload events and multi-vehicle scheduling remain open. "],
+ ["Environment and contact","components.py","Terrain / tires / history","Wheel position, velocity, material","Forces, moments and masks","Bilinear terrain interpolation, tire functions and quasi-static soil stresses are available. Terrain evolution, icing and hydroplaning need validation. "],
+ ["Vehicle dynamics","core.py","Batched states and inputs","State x and control u","Derivatives and tire diagnostics","23 state layouts passed local gradient checks. Constrained spatial multibody dynamics, runtime switching and arbitrary topologies remain open. "],
+ ["Integration and sensitivity","step / rollout","ZOH · RK4","Step size, parameters and masks","Next state and A, B","Validity includes all RK stages and the endpoint. Smoothness at boundaries is not guaranteed, event derivatives remain open. "],
+ ["Algorithm interfaces","policy / world","Training and counterfactuals","Observations and policies","Actions and reproducible experiments","Cornering stiffness identification is available. The RL environment, end-to-end perception, latent dynamics and agent tools have limited scope. "],
+ ["Verification and release","reports","Analytical / external / measured","Model and scenario versions","Evidence, counterexamples and validity limits","Independent comparisons and synthetic regression are available. See the audit for road measurements. Mining, polar and planetary vehicles lack field validation. "]
+];
+function layer(i){
+ const d=flows[i];
+ $("layers").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
+ $("layer").innerHTML='<div class="kicker">0'+(i+1)+' / '+d[1]+'</div><h2>'+d[0]+'</h2><div class="flow"><b>'+d[3]+'</b>→<b>'+d[4]+'</b></div><p>'+d[5]+'</p><hr><small>Simulation loop</small><p>The controller reads observations, only the integrator updates the vehicle. Commit terrain changes after acceptance. Store initial conditions, applied controls and failure flags. </p>'
+}
+$("layers").innerHTML=flows.map((d,i)=>'<button><b>0'+(i+1)+'</b><span>'+d[0]+'</span><small>'+d[2]+'</small></button>').join('<span class="down">↓</span>');
+$("layers").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>layer(i));
+const exp=v=>v.toExponential(2);
+$("checks").innerHTML=pairs({
+ "CommonRoad 3.0.2":"K03 maximum state difference "+exp(e.cr.trajectory_max_abs.K03)+", A01 reached "+exp(e.cr.trajectory_max_abs.A01)+". Same equations, integrator and valid domain only. ",
+ "External discrepancy":"Linearization input "+e.cr.linearized_negative_limit_input.join(" / ")+" returned "+e.cr.linearized_observed.join(" / ")+", excluded from reference checks. ",
+ "VDSim 0.1.2":e.vds.D03_rhs_max_abs!==undefined?"D03 maximum derivative difference over nine trials "+exp(e.vds.D03_rhs_max_abs)+". Local wheel lacks backends directory. ":"Optional package unavailable",
+ "B02 / DTK":"Maximum derivative difference at five speeds "+exp(e.whipple.rhs_max_abs),
+ "CPU  vs  GPU":e.gpu.tested?e.gpu.device+", maximum short-step state and gradient difference for four models "+exp(Math.max(...Object.values(e.gpu.max_abs))):"Untested",
+ "Synthetic cornering stiffness identification":"Target 76,000 N/rad, estimate "+e.identification.fitted.toFixed(2)+" N/rad, held out 21 m/s. "
+});
+family();filter();layer(2);draw();
+</script></body></html>

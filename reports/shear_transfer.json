@@ -1,0 +1,694 @@
+[
+  {
+    "test": "Method 5_sn93_test1",
+    "train": [
+      "Method 4_sn93_test2",
+      "Method 2_sn93_test3",
+      "Method 3_sn93_test4"
+    ],
+    "pooled": [
+      43.18365222158176,
+      7.538535630354452,
+      1.0
+    ],
+    "flexible": [
+      47.1351646038147,
+      9.043396057432682,
+      0.7163949165893632
+    ],
+    "individual": [
+      [
+        43.61296794174704,
+        5.642135556214455,
+        1.0
+      ],
+      [
+        43.27134503944209,
+        8.592946981682347,
+        1.0
+      ],
+      [
+        43.68538182437283,
+        9.249858859411825,
+        1.0
+      ]
+    ],
+    "zero": {
+      "comparison": "Generalized exponential vs fitted exponential",
+      "unit": "kPa",
+      "baseline_rmse": 14.104909494049679,
+      "candidate_rmse": 13.958192085672684,
+      "reduction_percent": 1.0401868118252688,
+      "passed": false
+    },
+    "prefix": [
+      {
+        "mm": 5,
+        "bins": 35,
+        "adapted": [
+          46.417207626412036,
+          2.3721115178611427,
+          1.0
+        ],
+        "local": [
+          55.00100183867328,
+          3.1287791548826656,
+          1.0
+        ],
+        "comparisons": [
+          {
+            "comparison": "Pooled fit",
+            "unit": "kPa",
+            "baseline_rmse": 13.599081294139582,
+            "candidate_rmse": 4.938929350357308,
+            "reduction_percent": 63.68188965466585,
+            "passed": true
+          },
+          {
+            "comparison": "Prefix-only fit",
+            "unit": "kPa",
+            "baseline_rmse": 3.7744326208632977,
+            "candidate_rmse": 4.938929350357308,
+            "reduction_percent": -30.852232546349274,
+            "passed": false
+          }
+        ]
+      },
+      {
+        "mm": 10,
+        "bins": 30,
+        "adapted": [
+          50.535882113472866,
+          2.5990110903318655,
+          1.0
+        ],
+        "local": [
+          55.621333189632146,
+          3.160929054257119,
+          1.0
+        ],
+        "comparisons": [
+          {
+            "comparison": "Pooled fit",
+            "unit": "kPa",
+            "baseline_rmse": 11.2679342821659,
+            "candidate_rmse": 1.3134893564942933,
+            "reduction_percent": 88.34312196359546,
+            "passed": true
+          },
+          {
+            "comparison": "Prefix-only fit",
+            "unit": "kPa",
+            "baseline_rmse": 4.647411301458364,
+            "candidate_rmse": 1.3134893564942933,
+            "reduction_percent": 71.73718288970639,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "mm": 15,
+        "bins": 25,
+        "adapted": [
+          51.23864190617169,
+          2.690215453823321,
+          1.0
+        ],
+        "local": [
+          53.84395696521208,
+          2.9272893626519387,
+          1.0
+        ],
+        "comparisons": [
+          {
+            "comparison": "Pooled fit",
+            "unit": "kPa",
+            "baseline_rmse": 9.443739428518024,
+            "candidate_rmse": 1.07263638821879,
+            "reduction_percent": 88.64182566304548,
+            "passed": true
+          },
+          {
+            "comparison": "Prefix-only fit",
+            "unit": "kPa",
+            "baseline_rmse": 3.2912479763623828,
+            "candidate_rmse": 1.07263638821879,
+            "reduction_percent": 67.40943265525954,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "mm": 20,
+        "bins": 20,
+        "adapted": [
+          51.1149837783143,
+          2.712124828575959,
+          1.0
+        ],
+        "local": [
+          52.90647242516734,
+          2.7925867830267137,
+          1.0
+        ],
+        "comparisons": [
+          {
+            "comparison": "Pooled fit",
+            "unit": "kPa",
+            "baseline_rmse": 8.336544326851874,
+            "candidate_rmse": 1.053451330729315,
+            "reduction_percent": 87.3634531356576,
+            "passed": true
+          },
+          {
+            "comparison": "Prefix-only fit",
+            "unit": "kPa",
+            "baseline_rmse": 2.6458580780016643,
+            "candidate_rmse": 1.053451330729315,
+            "reduction_percent": 60.184888997335996,
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "test": "Method 4_sn93_test2",
+    "train": [
+      "Method 5_sn93_test1",
+      "Method 2_sn93_test3",
+      "Method 3_sn93_test4"
+    ],
+    "pooled": [
+      44.35238526729532,
+      5.19561944016768,
+      1.0
+    ],
+    "flexible": [
+      46.962448952447026,
+      5.659475355229785,
+      0.6857798447283031
+    ],
+    "individual": [
+      [
+        51.242872428712694,
+        2.5594413221633836,
+        1.0
+      ],
+      [
+        43.27134503944209,
+        8.592946981682347,
+        1.0
+      ],
+      [
+        43.68538182437283,
+        9.249858859411825,
+        1.0
+      ]
+    ],
+    "zero": {
+      "comparison": "Generalized exponential vs fitted exponential",
+      "unit": "kPa",
+      "baseline_rmse": 1.3821847446371742,
+      "candidate_rmse": 1.49350512534829,
+      "reduction_percent": -8.053943667301695,
+      "passed": false
+    },
+    "prefix": [
+      {
+        "mm": 5,
+        "bins": 35,
+        "adapted": [
+          44.23193906765053,
+          5.278663973413814,
+          1.0
+        ],
+        "local": [
+          36.21795219792693,
+          3.9214335639720614,
+          1.0
+        ],
+        "comparisons": [
+          {
+            "comparison": "Pooled fit",
+            "unit": "kPa",
+            "baseline_rmse": 1.4554649368989356,
+            "candidate_rmse": 1.2701126514666117,
+            "reduction_percent": 12.734919319131242,
+            "passed": true
+          },
+          {
+            "comparison": "Prefix-only fit",
+            "unit": "kPa",
+            "baseline_rmse": 6.063694926017267,
+            "candidate_rmse": 1.2701126514666117,
+            "reduction_percent": 79.05381674106019,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "mm": 10,
+        "bins": 30,
+        "adapted": [
+          43.77332207603954,
+          5.459105661059344,
+          1.0
+        ],
+        "local": [
+          40.21871444902895,
+          4.639205948392147,
+          1.0
+        ],
+        "comparisons": [
+          {
+            "comparison": "Pooled fit",
+            "unit": "kPa",
+            "baseline_rmse": 1.4111303073090955,
+            "candidate_rmse": 0.831835682712255,
+            "reduction_percent": 41.05181651873849,
+            "passed": true
+          },
+          {
+            "comparison": "Prefix-only fit",
+            "unit": "kPa",
+            "baseline_rmse": 2.939563553081878,
+            "candidate_rmse": 0.831835682712255,
+            "reduction_percent": 71.70206842984744,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "mm": 15,
+        "bins": 25,
+        "adapted": [
+          43.145247561148416,
+          5.438452240478485,
+          1.0
+        ],
+        "local": [
+          40.90831809740007,
+          4.797749344743539,
+          1.0
+        ],
+        "comparisons": [
+          {
+            "comparison": "Pooled fit",
+            "unit": "kPa",
+            "baseline_rmse": 1.11046825750453,
+            "candidate_rmse": 0.7932287195378226,
+            "reduction_percent": 28.56808700499152,
+            "passed": true
+          },
+          {
+            "comparison": "Prefix-only fit",
+            "unit": "kPa",
+            "baseline_rmse": 2.5885303844194243,
+            "candidate_rmse": 0.7932287195378226,
+            "reduction_percent": 69.35602053148261,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "mm": 20,
+        "bins": 20,
+        "adapted": [
+          42.974774420791185,
+          5.4229864996487995,
+          1.0
+        ],
+        "local": [
+          41.72713401073565,
+          5.019456561553704,
+          1.0
+        ],
+        "comparisons": [
+          {
+            "comparison": "Pooled fit",
+            "unit": "kPa",
+            "baseline_rmse": 0.672946669606851,
+            "candidate_rmse": 0.9645789755252455,
+            "reduction_percent": -43.33661478535468,
+            "passed": false
+          },
+          {
+            "comparison": "Prefix-only fit",
+            "unit": "kPa",
+            "baseline_rmse": 2.0838901502876013,
+            "candidate_rmse": 0.9645789755252455,
+            "reduction_percent": 53.71258051235943,
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "test": "Method 2_sn93_test3",
+    "train": [
+      "Method 5_sn93_test1",
+      "Method 4_sn93_test2",
+      "Method 3_sn93_test4"
+    ],
+    "pooled": [
+      44.90755518189139,
+      4.611219771667546,
+      1.0
+    ],
+    "flexible": [
+      46.045796603090025,
+      4.6729906874902944,
+      0.7766157416596007
+    ],
+    "individual": [
+      [
+        51.242872428712694,
+        2.5594413221633836,
+        1.0
+      ],
+      [
+        43.61296794174704,
+        5.642135556214455,
+        1.0
+      ],
+      [
+        43.68538182437283,
+        9.249858859411825,
+        1.0
+      ]
+    ],
+    "zero": {
+      "comparison": "Generalized exponential vs fitted exponential",
+      "unit": "kPa",
+      "baseline_rmse": 6.458036213721689,
+      "candidate_rmse": 6.181631635603209,
+      "reduction_percent": 4.2800097269691735,
+      "passed": false
+    },
+    "prefix": [
+      {
+        "mm": 5,
+        "bins": 35,
+        "adapted": [
+          44.151530853147385,
+          6.673080017653455,
+          1.0
+        ],
+        "local": [
+          19.1473796597685,
+          1.4942307765177394,
+          1.0
+        ],
+        "comparisons": [
+          {
+            "comparison": "Pooled fit",
+            "unit": "kPa",
+            "baseline_rmse": 6.577899179170066,
+            "candidate_rmse": 3.4150304643699108,
+            "reduction_percent": 48.083265319965186,
+            "passed": true
+          },
+          {
+            "comparison": "Prefix-only fit",
+            "unit": "kPa",
+            "baseline_rmse": 19.24128358649272,
+            "candidate_rmse": 3.4150304643699108,
+            "reduction_percent": 82.25154549061766,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "mm": 10,
+        "bins": 30,
+        "adapted": [
+          43.36910177151159,
+          7.714992758658096,
+          1.0
+        ],
+        "local": [
+          30.02859965486351,
+          3.900482032472977,
+          1.0
+        ],
+        "comparisons": [
+          {
+            "comparison": "Pooled fit",
+            "unit": "kPa",
+            "baseline_rmse": 5.711034299133715,
+            "candidate_rmse": 1.7151196206398758,
+            "reduction_percent": 69.96831868265902,
+            "passed": true
+          },
+          {
+            "comparison": "Prefix-only fit",
+            "unit": "kPa",
+            "baseline_rmse": 10.28010869984179,
+            "candidate_rmse": 1.7151196206398758,
+            "reduction_percent": 83.3161334114466,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "mm": 15,
+        "bins": 25,
+        "adapted": [
+          42.69854230667771,
+          7.945918736313903,
+          1.0
+        ],
+        "local": [
+          35.26621419905049,
+          5.383682665911727,
+          1.0
+        ],
+        "comparisons": [
+          {
+            "comparison": "Pooled fit",
+            "unit": "kPa",
+            "baseline_rmse": 4.524122927118549,
+            "candidate_rmse": 1.224750617069298,
+            "reduction_percent": 72.9284407873207,
+            "passed": true
+          },
+          {
+            "comparison": "Prefix-only fit",
+            "unit": "kPa",
+            "baseline_rmse": 6.376424575352789,
+            "candidate_rmse": 1.224750617069298,
+            "reduction_percent": 80.79251777236719,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "mm": 20,
+        "bins": 20,
+        "adapted": [
+          42.30571948755099,
+          7.932583256278422,
+          1.0
+        ],
+        "local": [
+          38.31365803939388,
+          6.413192239980028,
+          1.0
+        ],
+        "comparisons": [
+          {
+            "comparison": "Pooled fit",
+            "unit": "kPa",
+            "baseline_rmse": 3.4411407644702754,
+            "candidate_rmse": 1.339407410370817,
+            "reduction_percent": 61.076645739105544,
+            "passed": true
+          },
+          {
+            "comparison": "Prefix-only fit",
+            "unit": "kPa",
+            "baseline_rmse": 4.306464055351775,
+            "candidate_rmse": 1.339407410370817,
+            "reduction_percent": 68.89774550175812,
+            "passed": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "test": "Method 3_sn93_test4",
+    "train": [
+      "Method 5_sn93_test1",
+      "Method 4_sn93_test2",
+      "Method 2_sn93_test3"
+    ],
+    "pooled": [
+      44.94731647066921,
+      4.5433954695790195,
+      1.0
+    ],
+    "flexible": [
+      45.91910763199489,
+      4.577776629346627,
+      0.7937230437651661
+    ],
+    "individual": [
+      [
+        51.242872428712694,
+        2.5594413221633836,
+        1.0
+      ],
+      [
+        43.61296794174704,
+        5.642135556214455,
+        1.0
+      ],
+      [
+        43.27134503944209,
+        8.592946981682347,
+        1.0
+      ]
+    ],
+    "zero": {
+      "comparison": "Generalized exponential vs fitted exponential",
+      "unit": "kPa",
+      "baseline_rmse": 7.012415114215447,
+      "candidate_rmse": 6.744795573397317,
+      "reduction_percent": 3.816367634534588,
+      "passed": false
+    },
+    "prefix": [
+      {
+        "mm": 5,
+        "bins": 35,
+        "adapted": [
+          44.29913773639214,
+          6.692162146563078,
+          1.0
+        ],
+        "local": [
+          22.40730363307456,
+          2.2703815876782065,
+          1.0
+        ],
+        "comparisons": [
+          {
+            "comparison": "Pooled fit",
+            "unit": "kPa",
+            "baseline_rmse": 7.2229632682556,
+            "candidate_rmse": 4.025959139030919,
+            "reduction_percent": 44.261669490626964,
+            "passed": true
+          },
+          {
+            "comparison": "Prefix-only fit",
+            "unit": "kPa",
+            "baseline_rmse": 16.039833471276253,
+            "candidate_rmse": 4.025959139030919,
+            "reduction_percent": 74.90024353282402,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "mm": 10,
+        "bins": 30,
+        "adapted": [
+          43.34662848347132,
+          7.9488868143868645,
+          1.0
+        ],
+        "local": [
+          28.987316550003914,
+          3.768857713399154,
+          1.0
+        ],
+        "comparisons": [
+          {
+            "comparison": "Pooled fit",
+            "unit": "kPa",
+            "baseline_rmse": 6.290723992603019,
+            "candidate_rmse": 2.0010603076907887,
+            "reduction_percent": 68.1903019422924,
+            "passed": true
+          },
+          {
+            "comparison": "Prefix-only fit",
+            "unit": "kPa",
+            "baseline_rmse": 11.13129102213751,
+            "candidate_rmse": 2.0010603076907887,
+            "reduction_percent": 82.0231067204051,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "mm": 15,
+        "bins": 25,
+        "adapted": [
+          42.59813280900398,
+          8.283144923464116,
+          1.0
+        ],
+        "local": [
+          34.057693074167865,
+          5.250616718364646,
+          1.0
+        ],
+        "comparisons": [
+          {
+            "comparison": "Pooled fit",
+            "unit": "kPa",
+            "baseline_rmse": 4.925798887411965,
+            "candidate_rmse": 1.4635080650326486,
+            "reduction_percent": 70.28891965580061,
+            "passed": true
+          },
+          {
+            "comparison": "Prefix-only fit",
+            "unit": "kPa",
+            "baseline_rmse": 7.461243169815155,
+            "candidate_rmse": 1.4635080650326486,
+            "reduction_percent": 80.38519812685712,
+            "passed": true
+          }
+        ]
+      },
+      {
+        "mm": 20,
+        "bins": 20,
+        "adapted": [
+          42.135749265912764,
+          8.285718613376984,
+          1.0
+        ],
+        "local": [
+          37.32477102053482,
+          6.3821867740724905,
+          1.0
+        ],
+        "comparisons": [
+          {
+            "comparison": "Pooled fit",
+            "unit": "kPa",
+            "baseline_rmse": 3.5980990604216525,
+            "candidate_rmse": 1.6583774614894569,
+            "reduction_percent": 53.90962189642673,
+            "passed": true
+          },
+          {
+            "comparison": "Prefix-only fit",
+            "unit": "kPa",
+            "baseline_rmse": 5.304004655105569,
+            "candidate_rmse": 1.6583774614894569,
+            "reduction_percent": 68.73348404977128,
+            "passed": true
+          }
+        ]
+      }
+    ]
+  }
+]

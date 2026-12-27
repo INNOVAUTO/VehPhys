@@ -1,0 +1,186 @@
+{
+  "schema_version": "0.1-draft",
+  "status": "design_example_only",
+  "model_id": "D03",
+  "revision": 2,
+  "scenario_contract": {
+    "catalog": "../scenarios.json",
+    "capabilities": ["flat", "force_limit", "pose"],
+    "gravity_source": "earth_local_constant",
+    "contact": "axle_uniform",
+    "reject_if": ["lateral_surface_contrast", "deformable_surface", "nonflat_surface", "gravity_mismatch", "unknown_surface"]
+  },
+  "variant": "static_load_linear_ellipse",
+  "topology": {
+    "body_ids": [
+      "ego"
+    ],
+    "axles": [
+      "front",
+      "rear"
+    ],
+    "contact_resolution": "axle",
+    "steered": [
+      "front"
+    ],
+    "motion": [
+      "longitudinal",
+      "lateral",
+      "yaw"
+    ]
+  },
+  "conventions": {
+    "units": "SI",
+    "world": "local_ENU",
+    "body": "FLU",
+    "pose_origin": "center_of_mass",
+    "yaw": "unwrapped_ccw",
+    "positive_steering": "left",
+    "sample_hold": "ZOH"
+  },
+  "equations": {
+    "form": "explicit_ode",
+    "nx": 6,
+    "nz": 0,
+    "nu": 3,
+    "position": "center_of_mass",
+    "tires": [
+      "T01",
+      "T02"
+    ],
+    "force_projection": "radial_per_axle",
+    "normal_load": "static_flat",
+    "dofs": 3
+  },
+  "state": [
+    [
+      "x_c",
+      "m",
+      "world"
+    ],
+    [
+      "y_c",
+      "m",
+      "world"
+    ],
+    [
+      "yaw",
+      "rad",
+      "world"
+    ],
+    [
+      "vx",
+      "m/s",
+      "body"
+    ],
+    [
+      "vy",
+      "m/s",
+      "body"
+    ],
+    [
+      "yaw_rate",
+      "rad/s",
+      "body"
+    ]
+  ],
+  "control": [
+    [
+      "delta_f",
+      "rad",
+      "front_wheel"
+    ],
+    [
+      "fx_front_request",
+      "N",
+      "front_wheel"
+    ],
+    [
+      "fx_rear_request",
+      "N",
+      "rear_wheel"
+    ]
+  ],
+  "context": [
+    [
+      "mu_front",
+      "1",
+      "front_contact"
+    ],
+    [
+      "mu_rear",
+      "1",
+      "rear_contact"
+    ]
+  ],
+  "parameter_source": "synthetic_unfitted",
+  "parameters_SI": {
+    "mass_kg": 1500,
+    "yaw_inertia_kg_m2": 2500,
+    "cg_to_front_m": 1.2,
+    "cg_to_rear_m": 1.6,
+    "cornering_stiffness_front_N_rad": 80000,
+    "cornering_stiffness_rear_N_rad": 80000,
+    "gravity_m_s2": 9.81
+  },
+  "integration": {
+    "method": "RK4",
+    "action_interval_s": 0.02,
+    "substeps": 4,
+    "evaluate_forces_at_stages": true
+  },
+  "guards": {
+    "numerical_min_forward_contact_speed_m_s": 1,
+    "invalid": "flag_stop_sample",
+    "minimum_mu": 0,
+    "calibrated_domain": null
+  },
+  "observables": [
+    "ax_body",
+    "ay_body",
+    "yaw_rate",
+    "axle_forces_applied",
+    "axle_force_demand_ratio",
+    "slip_angles",
+    "valid_mask",
+    "events"
+  ],
+  "unsupported": [
+    "reverse",
+    "wheel_speed",
+    "split_mu_left_right",
+    "roll",
+    "contact_loss",
+    "brake_lock"
+  ],
+  "derivative_target": {
+    "map": "discrete_step",
+    "wrt": [
+      "state",
+      "control",
+      "parameters"
+    ],
+    "regularity": "piecewise",
+    "boundaries": [
+      "friction_projection",
+      "invalid_speed",
+      "zero_mu"
+    ],
+    "validated": false
+  },
+  "checks": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C09"
+  ],
+  "references": [
+    "R02",
+    "R10",
+    "R23"
+  ]
+}

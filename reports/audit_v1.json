@@ -1,0 +1,167 @@
+{
+  "archive_sha256": "1b9c8c8cb15748a1a635c22d4e348a88211ffbd86dfc3dcd520879003fddacc2",
+  "wheel_sources": 21,
+  "models": {
+    "G02": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 2.0215569820672114e-13,
+      "entries": 24,
+      "archive_endpoint": 4.163336342344337e-17,
+      "duration": 0.08
+    },
+    "G03": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 3.023617408916712e-11,
+      "entries": 24,
+      "archive_endpoint": 3.552713678800501e-15,
+      "duration": 0.08
+    },
+    "G04": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 3.023617408916712e-11,
+      "entries": 36,
+      "archive_endpoint": 8.881784197001252e-15,
+      "duration": 0.08
+    },
+    "K01": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 3.023617408916712e-11,
+      "entries": 24,
+      "archive_endpoint": 5.329070518200751e-15,
+      "duration": 0.08
+    },
+    "K02": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 3.023617408916712e-11,
+      "entries": 24,
+      "archive_endpoint": 5.329070518200751e-15,
+      "duration": 0.08
+    },
+    "K03": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 3.023617408916712e-11,
+      "entries": 35,
+      "archive_endpoint": 4.426459199180499e-13,
+      "duration": 0.08
+    },
+    "K04": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 5.813978806758331e-11,
+      "entries": 48,
+      "archive_endpoint": 3.3728575488112256e-12,
+      "duration": 0.08
+    },
+    "K06": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 3.023617408916712e-11,
+      "entries": 54,
+      "archive_endpoint": 4.4075854077618715e-14,
+      "duration": 0.08
+    },
+    "A01": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 3.023617408916712e-11,
+      "entries": 48,
+      "archive_endpoint": 4.4075854077618715e-13,
+      "duration": 0.08
+    },
+    "B04": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 1.5309975509578564e-13,
+      "entries": 15,
+      "archive_endpoint": 5.551115123125783e-17,
+      "duration": 0.08
+    },
+    "L01": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 3.5574997072839336e-11,
+      "entries": 10,
+      "archive_endpoint": 1.7763568394002505e-15,
+      "duration": 0.08
+    },
+    "L02": {
+      "dt": 0.0005,
+      "scaled_jacobian_error": 1.5718950131984685e-10,
+      "entries": 6,
+      "archive_endpoint": 1.1026521917756327e-07,
+      "duration": 0.004
+    },
+    "D01": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 3.6271547660420563e-13,
+      "entries": 8,
+      "archive_endpoint": 3.744235504976601e-09,
+      "duration": 0.08
+    },
+    "D02": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 2.0305715169602375e-13,
+      "entries": 28,
+      "archive_endpoint": 3.770191048246829e-09,
+      "duration": 0.08
+    },
+    "D03": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 4.1162463962962546e-11,
+      "entries": 54,
+      "archive_endpoint": 3.769201228909225e-09,
+      "duration": 0.08
+    },
+    "D04": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 5.92226415011506e-11,
+      "entries": 54,
+      "archive_endpoint": 5.112120310402091e-10,
+      "duration": 0.08
+    },
+    "D05": {
+      "dt": 0.0005,
+      "scaled_jacobian_error": 2.625742011854234e-10,
+      "entries": 88,
+      "archive_endpoint": 1.2443066310652284e-07,
+      "duration": 0.004
+    },
+    "W01": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 5.919408515626658e-11,
+      "entries": 84,
+      "archive_endpoint": 8.564377651509858e-09,
+      "duration": 0.08
+    },
+    "W02": {
+      "dt": 0.0005,
+      "scaled_jacobian_error": 3.5489333537235553e-10,
+      "entries": 180,
+      "archive_endpoint": 2.764115976106041e-07,
+      "duration": 0.004
+    },
+    "V01": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 1.4682041974569975e-12,
+      "entries": 24,
+      "archive_endpoint": 4.700284217395989e-09,
+      "duration": 0.012
+    },
+    "V02": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 8.59200903122197e-12,
+      "entries": 80,
+      "archive_endpoint": 9.934705014202905e-08,
+      "duration": 0.012
+    },
+    "V03": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 7.341091462170952e-12,
+      "entries": 80,
+      "archive_endpoint": 8.77589227954445e-08,
+      "duration": 0.012
+    },
+    "V04": {
+      "dt": 0.005,
+      "scaled_jacobian_error": 1.8875601674534535e-11,
+      "entries": 252,
+      "archive_endpoint": 9.262708733359659e-08,
+      "duration": 0.012
+    }
+  }
+}

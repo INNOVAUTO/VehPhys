@@ -1,0 +1,135 @@
+{
+  "train": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "selection": 5,
+  "grid": [
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "validation": [
+    0.014365296010537347,
+    0.01203490770489012,
+    0.011428623220282106,
+    0.011452591068676722,
+    0.011691570020338991,
+    0.012286732867617872,
+    0.015867588513486967
+  ],
+  "stiffness": 1.0,
+  "gain_offset": [
+    [
+      0.06644892079258809,
+      -0.012572243847456819
+    ],
+    [
+      0.06326466095383435,
+      -0.012034271391375794
+    ],
+    [
+      0.0615660392767857,
+      -0.011747638330574878
+    ],
+    [
+      0.060508145606110446,
+      -0.011568380157578105
+    ],
+    [
+      0.05978593753598351,
+      -0.011445334775279427
+    ],
+    [
+      0.05886366781533869,
+      -0.01128698413122198
+    ],
+    [
+      0.05599645274592123,
+      -0.010783741615193099
+    ]
+  ],
+  "gate": [
+    4.406091083007426,
+    1.2635541947446438
+  ],
+  "tests": [
+    {
+      "file": 6,
+      "windows": 528,
+      "rmse": {
+        "kinematic": 0.005426761520603242,
+        "nominal": 0.00404920140000441,
+        "selected": 0.00404920140000441,
+        "blend": 0.004084490651242062
+      },
+      "comparisons": [
+        {
+          "comparison": "blend vs kinematic",
+          "unit": "rad/s",
+          "baseline_rmse": 0.005426761520603242,
+          "candidate_rmse": 0.004084490651242062,
+          "reduction_percent": 24.734288843633806,
+          "passed": true
+        },
+        {
+          "comparison": "blend vs nominal",
+          "unit": "rad/s",
+          "baseline_rmse": 0.00404920140000441,
+          "candidate_rmse": 0.004084490651242062,
+          "reduction_percent": -0.871511385865212,
+          "passed": false
+        },
+        {
+          "comparison": "blend vs selected",
+          "unit": "rad/s",
+          "baseline_rmse": 0.00404920140000441,
+          "candidate_rmse": 0.004084490651242062,
+          "reduction_percent": -0.871511385865212,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "file": 7,
+      "windows": 117,
+      "rmse": {
+        "kinematic": 0.0266873558921521,
+        "nominal": 0.018351641341840086,
+        "selected": 0.018351641341840086,
+        "blend": 0.018363985549012574
+      },
+      "comparisons": [
+        {
+          "comparison": "blend vs kinematic",
+          "unit": "rad/s",
+          "baseline_rmse": 0.0266873558921521,
+          "candidate_rmse": 0.018363985549012574,
+          "reduction_percent": 31.188441360678837,
+          "passed": true
+        },
+        {
+          "comparison": "blend vs nominal",
+          "unit": "rad/s",
+          "baseline_rmse": 0.018351641341840086,
+          "candidate_rmse": 0.018363985549012574,
+          "reduction_percent": -0.06726486717209497,
+          "passed": false
+        },
+        {
+          "comparison": "blend vs selected",
+          "unit": "rad/s",
+          "baseline_rmse": 0.018351641341840086,
+          "candidate_rmse": 0.018363985549012574,
+          "reduction_percent": -0.06726486717209497,
+          "passed": false
+        }
+      ]
+    }
+  ]
+}

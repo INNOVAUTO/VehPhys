@@ -1,0 +1,182 @@
+[
+  {
+    "held_out": 6,
+    "omitted": null,
+    "gain": [
+      0.0615680339624123,
+      -0.011747985808653836
+    ],
+    "brake_gain": 152.07324981755283,
+    "yaw": {
+      "windows": 528,
+      "fraction_improved": 0.9924242424242424,
+      "median_paired_mae_difference": -0.021639625312110375,
+      "rmse": 0.0040516251051615475
+    }
+  },
+  {
+    "held_out": 6,
+    "omitted": 1,
+    "gain": [
+      0.06181663482300647,
+      -0.011778149137064023
+    ],
+    "brake_gain": 152.56427482206303,
+    "yaw": {
+      "windows": 528,
+      "fraction_improved": 0.9943181818181818,
+      "median_paired_mae_difference": -0.021637931382693043,
+      "rmse": 0.003990920957182623
+    }
+  },
+  {
+    "held_out": 6,
+    "omitted": 2,
+    "gain": [
+      0.06115387727852654,
+      -0.01164326188782806
+    ],
+    "brake_gain": 164.0607758491109,
+    "yaw": {
+      "windows": 528,
+      "fraction_improved": 0.990530303030303,
+      "median_paired_mae_difference": -0.021585393710094186,
+      "rmse": 0.004171779852183903
+    }
+  },
+  {
+    "held_out": 6,
+    "omitted": 3,
+    "gain": [
+      0.06175201997858422,
+      -0.011850194553189551
+    ],
+    "brake_gain": 158.45539218101544,
+    "yaw": {
+      "windows": 528,
+      "fraction_improved": 0.9943181818181818,
+      "median_paired_mae_difference": -0.021670417209774903,
+      "rmse": 0.003990756911594337
+    }
+  },
+  {
+    "held_out": 6,
+    "omitted": 4,
+    "gain": [
+      0.06146641231770475,
+      -0.011710358183367055
+    ],
+    "brake_gain": 135.56010661614349,
+    "yaw": {
+      "windows": 528,
+      "fraction_improved": 0.9924242424242424,
+      "median_paired_mae_difference": -0.02161123841634784,
+      "rmse": 0.0040831013020786785
+    }
+  },
+  {
+    "held_out": 7,
+    "omitted": null,
+    "gain": [
+      0.0615680339624123,
+      -0.011747985808653836
+    ],
+    "brake_gain": 152.07324981755283,
+    "yaw": {
+      "windows": 117,
+      "fraction_improved": 0.9743589743589743,
+      "median_paired_mae_difference": -0.033269416267494654,
+      "rmse": 0.018367734170144905
+    },
+    "brake": {
+      "windows": 102,
+      "fraction_improved": 0.47058823529411764,
+      "median_paired_mae_difference": 0.07867173881633338,
+      "rmse": 0.6816854159300936
+    }
+  },
+  {
+    "held_out": 7,
+    "omitted": 1,
+    "gain": [
+      0.06181663482300647,
+      -0.011778149137064023
+    ],
+    "brake_gain": 152.56427482206303,
+    "yaw": {
+      "windows": 117,
+      "fraction_improved": 0.9658119658119658,
+      "median_paired_mae_difference": -0.03331492011018403,
+      "rmse": 0.018697931397070433
+    },
+    "brake": {
+      "windows": 102,
+      "fraction_improved": 0.47058823529411764,
+      "median_paired_mae_difference": 0.07892576070095281,
+      "rmse": 0.681672547193864
+    }
+  },
+  {
+    "held_out": 7,
+    "omitted": 2,
+    "gain": [
+      0.06115387727852654,
+      -0.01164326188782806
+    ],
+    "brake_gain": 164.0607758491109,
+    "yaw": {
+      "windows": 117,
+      "fraction_improved": 0.9743589743589743,
+      "median_paired_mae_difference": -0.03316792004013486,
+      "rmse": 0.017852960896746716
+    },
+    "brake": {
+      "windows": 102,
+      "fraction_improved": 0.47058823529411764,
+      "median_paired_mae_difference": 0.08487324540695873,
+      "rmse": 0.6836052222448419
+    }
+  },
+  {
+    "held_out": 7,
+    "omitted": 3,
+    "gain": [
+      0.06175201997858422,
+      -0.011850194553189551
+    ],
+    "brake_gain": 158.45539218101544,
+    "yaw": {
+      "windows": 117,
+      "fraction_improved": 0.9658119658119658,
+      "median_paired_mae_difference": -0.03327965111548247,
+      "rmse": 0.018596787427625744
+    },
+    "brake": {
+      "windows": 102,
+      "fraction_improved": 0.47058823529411764,
+      "median_paired_mae_difference": 0.08197341194360597,
+      "rmse": 0.6821282077822058
+    }
+  },
+  {
+    "held_out": 7,
+    "omitted": 4,
+    "gain": [
+      0.06146641231770475,
+      -0.011710358183367055
+    ],
+    "brake_gain": 135.56010661614349,
+    "yaw": {
+      "windows": 117,
+      "fraction_improved": 0.9743589743589743,
+      "median_paired_mae_difference": -0.033082359364297126,
+      "rmse": 0.018241213044417347
+    },
+    "brake": {
+      "windows": 102,
+      "fraction_improved": 0.47058823529411764,
+      "median_paired_mae_difference": 0.07012900068170591,
+      "rmse": 0.6866570989124393
+    }
+  }
+]

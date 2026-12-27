@@ -1,0 +1,18 @@
+{
+  "python": "3.10.19",
+  "modules": {
+    "fastsim": false,
+    "carla": false,
+    "traci": false,
+    "mujoco": false,
+    "fmpy": false,
+    "rclpy": false,
+    "libsumo": false
+  },
+  "executables": {
+    "sumo": false,
+    "ros2": false,
+    "CarlaUE4": false
+  },
+  "scope": "discovery only, no imports, server calls or engine steps"
+}

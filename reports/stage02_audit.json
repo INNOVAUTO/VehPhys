@@ -1,0 +1,9 @@
+{
+  "frames": 201,
+  "maxLateralDifferenceMM": 0.15220699118723147,
+  "modalResiduals": [
+    7.557526729894026e-16,
+    3.637594469426351e-14
+  ],
+  "verifiedSteadyCases": 3
+}

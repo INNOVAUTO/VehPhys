@@ -1,0 +1,36 @@
+{
+  "gain_offset": [
+    0.0559964527459213,
+    -0.010783741615193089
+  ],
+  "train": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "results": [
+    {
+      "comparison": "D01 vs fitted small-angle kinematics, file 6",
+      "unit": "rad/s",
+      "baseline_rmse": 0.005426761520603217,
+      "candidate_rmse": 0.004051625105161536,
+      "reduction_percent": 25.33990871389584,
+      "passed": true,
+      "file": 6,
+      "windows": 528,
+      "wins": 335
+    },
+    {
+      "comparison": "D01 vs fitted small-angle kinematics, file 7",
+      "unit": "rad/s",
+      "baseline_rmse": 0.02668735589215223,
+      "candidate_rmse": 0.018367734170144957,
+      "reduction_percent": 31.174394929299712,
+      "passed": true,
+      "file": 7,
+      "windows": 117,
+      "wins": 87
+    }
+  ]
+}

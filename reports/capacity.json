@@ -1,0 +1,111 @@
+{
+  "coefficients": [
+    45500.0,
+    -195.00000000000009
+  ],
+  "active_samples": 952,
+  "active_temperature": [
+    385.5138858219817,
+    539.8167887348607
+  ],
+  "gradient": -26.44805839760909,
+  "central_difference": -26.448058378036876,
+  "comparisons": [
+    {
+      "comparison": "path, onset shift 0 C",
+      "unit": "m/s",
+      "baseline_rmse": 0.6034943888917167,
+      "candidate_rmse": 3.199001040480323e-14,
+      "reduction_percent": 99.9999999999947,
+      "passed": true
+    },
+    {
+      "comparison": "path, onset shift 0 C",
+      "unit": "degC",
+      "baseline_rmse": 0.9078880083011404,
+      "candidate_rmse": 2.6576040314380487e-12,
+      "reduction_percent": 99.99999999970727,
+      "passed": true
+    },
+    {
+      "comparison": "intervention, onset shift 0 C",
+      "unit": "m/s",
+      "baseline_rmse": 1.1038264827653992,
+      "candidate_rmse": 1.3851502439501059e-13,
+      "reduction_percent": 99.99999999998745,
+      "passed": true
+    },
+    {
+      "comparison": "intervention, onset shift 0 C",
+      "unit": "degC",
+      "baseline_rmse": 1.973615650578657,
+      "candidate_rmse": 5.516057561487604e-13,
+      "reduction_percent": 99.99999999997205,
+      "passed": true
+    },
+    {
+      "comparison": "path, onset shift -20 C",
+      "unit": "m/s",
+      "baseline_rmse": 0.5383112386858627,
+      "candidate_rmse": 0.23380682528200394,
+      "reduction_percent": 56.56660896533048,
+      "passed": true
+    },
+    {
+      "comparison": "path, onset shift -20 C",
+      "unit": "degC",
+      "baseline_rmse": 1.0266547118298102,
+      "candidate_rmse": 0.36656844683429035,
+      "reduction_percent": 64.29486539043354,
+      "passed": true
+    },
+    {
+      "comparison": "intervention, onset shift -20 C",
+      "unit": "m/s",
+      "baseline_rmse": 1.031859408060118,
+      "candidate_rmse": 0.8666431872194233,
+      "reduction_percent": 16.011505012228266,
+      "passed": true
+    },
+    {
+      "comparison": "intervention, onset shift -20 C",
+      "unit": "degC",
+      "baseline_rmse": 2.368604903814231,
+      "candidate_rmse": 1.0425972749198622,
+      "reduction_percent": 55.982643063816234,
+      "passed": true
+    },
+    {
+      "comparison": "path, onset shift 20 C",
+      "unit": "m/s",
+      "baseline_rmse": 0.6695056856006514,
+      "candidate_rmse": 0.14964237495299307,
+      "reduction_percent": 77.64882686265159,
+      "passed": true
+    },
+    {
+      "comparison": "path, onset shift 20 C",
+      "unit": "degC",
+      "baseline_rmse": 0.8596895653551102,
+      "candidate_rmse": 0.2764154171737845,
+      "reduction_percent": 67.84706616049176,
+      "passed": true
+    },
+    {
+      "comparison": "intervention, onset shift 20 C",
+      "unit": "m/s",
+      "baseline_rmse": 1.412895498356818,
+      "candidate_rmse": 0.6087392984942576,
+      "reduction_percent": 56.91547611254939,
+      "passed": true
+    },
+    {
+      "comparison": "intervention, onset shift 20 C",
+      "unit": "degC",
+      "baseline_rmse": 1.7812949398905373,
+      "candidate_rmse": 0.8600687501306715,
+      "reduction_percent": 51.71665674952607,
+      "passed": true
+    }
+  ]
+}

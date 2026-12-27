@@ -1,0 +1,38 @@
+{
+  "bicycleparameters-1.5.2.tar.gz": {
+    "sha256": "2e7de9faa67a6ee3c7c5afe599a442d512552bcfefe6e497689004eaa3200736",
+    "url": "https://pypi.org/project/bicycleparameters/1.5.2/",
+    "bundled": false,
+    "license": "BSD (see text)"
+  },
+  "commonroad_control-0.0.1-py3-none-any.whl": {
+    "sha256": "080ec21d74767d3578b04e3bd29c80753dbd6941da230485ac5716b50d9ec706",
+    "url": "https://pypi.org/project/commonroad-control/0.0.1/",
+    "bundled": false,
+    "license": "BSD (see text)"
+  },
+  "commonroad_vehicle_models-3.0.2-py3-none-any.whl": {
+    "sha256": "c8a675ddfdbba0c14521a4479cd820cfb42d03eb549723b00bd9384a434ddd6e",
+    "url": "https://pypi.org/project/commonroad-vehicle-models/3.0.2/",
+    "bundled": true,
+    "license": "BSD (see text)"
+  },
+  "dynamicisttoolkit-0.7.0.tar.gz": {
+    "sha256": "a832ce7a5928a014fcca1c2a3126128eaaafca696f8efd2b3fa1e2a2eef72941",
+    "url": "https://pypi.org/project/dynamicisttoolkit/0.7.0/",
+    "bundled": false,
+    "license": "Unlicense"
+  },
+  "highway_env-1.12.2-py3-none-any.whl": {
+    "sha256": "d26c6d13a0397e0d5906f5730ba1696e4327cff177f2c2e57b446cfba5671651",
+    "url": "https://pypi.org/project/highway-env/1.12.2/",
+    "bundled": false,
+    "license": "MIT"
+  },
+  "vehicle_dynamics_sim-0.1.2-py3-none-any.whl": {
+    "sha256": "a46a6db6bbf010a4e4f7c8bc7a09e9b98240299b240586f5c51a9ba45a3016d2",
+    "url": "https://pypi.org/project/vehicle-dynamics-sim/0.1.2/",
+    "bundled": false,
+    "license": "unconfirmed"
+  }
+}

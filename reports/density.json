@@ -1,0 +1,326 @@
+[
+  {
+    "comparison": "Method 5_sn93_test1",
+    "unit": "kPa",
+    "baseline_rmse": 14.104913608745068,
+    "candidate_rmse": 11.862184447960075,
+    "reduction_percent": 15.900339576659992,
+    "passed": true,
+    "density": 1538.0,
+    "training_density": [
+      1511.0,
+      null,
+      1390.0
+    ],
+    "training_ids": [
+      "Method 4_sn93_test2",
+      "Method 2_sn93_test3",
+      "Method 3_sn93_test4"
+    ],
+    "bandwidth": 0.05,
+    "weights": [
+      0.9391902279580886,
+      0.0,
+      0.12906449681096613
+    ],
+    "strength_kPa": 43.460157325265016,
+    "length_mm": 5.9375534672349035
+  },
+  {
+    "comparison": "Method 5_sn93_test1",
+    "unit": "kPa",
+    "baseline_rmse": 14.104913608745068,
+    "candidate_rmse": 11.350624969280833,
+    "reduction_percent": 19.52715710188095,
+    "passed": true,
+    "density": 1538.0,
+    "training_density": [
+      1511.0,
+      null,
+      1390.0
+    ],
+    "training_ids": [
+      "Method 4_sn93_test2",
+      "Method 2_sn93_test3",
+      "Method 3_sn93_test4"
+    ],
+    "bandwidth": 0.025,
+    "weights": [
+      0.7780620996194592,
+      0.0,
+      0.0002774771148602497
+    ],
+    "strength_kPa": 43.61246980403322,
+    "length_mm": 5.642963516157931
+  },
+  {
+    "comparison": "Method 5_sn93_test1",
+    "unit": "kPa",
+    "baseline_rmse": 14.104913608745068,
+    "candidate_rmse": 12.97890409822021,
+    "reduction_percent": 7.98310107923476,
+    "passed": true,
+    "density": 1538.0,
+    "training_density": [
+      1511.0,
+      null,
+      1390.0
+    ],
+    "training_ids": [
+      "Method 4_sn93_test2",
+      "Method 2_sn93_test3",
+      "Method 3_sn93_test4"
+    ],
+    "bandwidth": 0.1,
+    "weights": [
+      0.9844380495806033,
+      0.0,
+      0.5993792419552281
+    ],
+    "strength_kPa": 43.25404027953186,
+    "length_mm": 6.675848517433466
+  },
+  {
+    "comparison": "Method 4_sn93_test2",
+    "unit": "kPa",
+    "baseline_rmse": 1.382233250864199,
+    "candidate_rmse": 8.078191377030128,
+    "reduction_percent": -484.43040434597316,
+    "passed": false,
+    "density": 1511.0,
+    "training_density": [
+      1538.0,
+      null,
+      1390.0
+    ],
+    "training_ids": [
+      "Method 5_sn93_test1",
+      "Method 2_sn93_test3",
+      "Method 3_sn93_test4"
+    ],
+    "bandwidth": 0.05,
+    "weights": [
+      0.939190227958089,
+      0.0,
+      0.24823503174472267
+    ],
+    "strength_kPa": 48.679348662527,
+    "length_mm": 3.0043438919258487
+  },
+  {
+    "comparison": "Method 4_sn93_test2",
+    "unit": "kPa",
+    "baseline_rmse": 1.382233250864199,
+    "candidate_rmse": 10.976272416490865,
+    "reduction_percent": -694.0969738376853,
+    "passed": false,
+    "density": 1511.0,
+    "training_density": [
+      1538.0,
+      null,
+      1390.0
+    ],
+    "training_ids": [
+      "Method 5_sn93_test1",
+      "Method 2_sn93_test3",
+      "Method 3_sn93_test4"
+    ],
+    "bandwidth": 0.025,
+    "weights": [
+      0.7780620996194607,
+      0.0,
+      0.0037971021630269428
+    ],
+    "strength_kPa": 51.181326376055985,
+    "length_mm": 2.5676162018327098
+  },
+  {
+    "comparison": "Method 4_sn93_test2",
+    "unit": "kPa",
+    "baseline_rmse": 1.382233250864199,
+    "candidate_rmse": 5.010500121859763,
+    "reduction_percent": -262.4930972198145,
+    "passed": false,
+    "density": 1511.0,
+    "training_density": [
+      1538.0,
+      null,
+      1390.0
+    ],
+    "training_ids": [
+      "Method 5_sn93_test1",
+      "Method 2_sn93_test3",
+      "Method 3_sn93_test4"
+    ],
+    "bandwidth": 0.1,
+    "weights": [
+      0.9844380495806034,
+      0.0,
+      0.7058554424149954
+    ],
+    "strength_kPa": 46.39290010795916,
+    "length_mm": 3.735218587381771
+  },
+  {
+    "comparison": "Method 2_sn93_test3",
+    "unit": "kPa",
+    "baseline_rmse": 6.458064057800932,
+    "candidate_rmse": 6.458064057800932,
+    "reduction_percent": 0.0,
+    "passed": false,
+    "density": null,
+    "training_density": [
+      1538.0,
+      1511.0,
+      1390.0
+    ],
+    "training_ids": [
+      "Method 5_sn93_test1",
+      "Method 4_sn93_test2",
+      "Method 3_sn93_test4"
+    ],
+    "bandwidth": 0.05,
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "strength_kPa": 44.90751058217865,
+    "length_mm": 4.611175788511441
+  },
+  {
+    "comparison": "Method 2_sn93_test3",
+    "unit": "kPa",
+    "baseline_rmse": 6.458064057800932,
+    "candidate_rmse": 6.458064057800932,
+    "reduction_percent": 0.0,
+    "passed": false,
+    "density": null,
+    "training_density": [
+      1538.0,
+      1511.0,
+      1390.0
+    ],
+    "training_ids": [
+      "Method 5_sn93_test1",
+      "Method 4_sn93_test2",
+      "Method 3_sn93_test4"
+    ],
+    "bandwidth": 0.025,
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "strength_kPa": 44.90751058217865,
+    "length_mm": 4.611175788511441
+  },
+  {
+    "comparison": "Method 2_sn93_test3",
+    "unit": "kPa",
+    "baseline_rmse": 6.458064057800932,
+    "candidate_rmse": 6.458064057800932,
+    "reduction_percent": 0.0,
+    "passed": false,
+    "density": null,
+    "training_density": [
+      1538.0,
+      1511.0,
+      1390.0
+    ],
+    "training_ids": [
+      "Method 5_sn93_test1",
+      "Method 4_sn93_test2",
+      "Method 3_sn93_test4"
+    ],
+    "bandwidth": 0.1,
+    "weights": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "strength_kPa": 44.90751058217865,
+    "length_mm": 4.611175788511441
+  },
+  {
+    "comparison": "Method 3_sn93_test4",
+    "unit": "kPa",
+    "baseline_rmse": 7.012434477135917,
+    "candidate_rmse": 8.24954346509971,
+    "reduction_percent": -17.641647733000486,
+    "passed": false,
+    "density": 1390.0,
+    "training_density": [
+      1538.0,
+      1511.0,
+      null
+    ],
+    "training_ids": [
+      "Method 5_sn93_test1",
+      "Method 4_sn93_test2",
+      "Method 2_sn93_test3"
+    ],
+    "bandwidth": 0.05,
+    "weights": [
+      0.12906449681096588,
+      0.2482350317447224,
+      0.0
+    ],
+    "strength_kPa": 45.72207168868848,
+    "length_mm": 4.081846318169587
+  },
+  {
+    "comparison": "Method 3_sn93_test4",
+    "unit": "kPa",
+    "baseline_rmse": 7.012434477135917,
+    "candidate_rmse": 5.33002514483223,
+    "reduction_percent": 23.991801104013053,
+    "passed": true,
+    "density": 1390.0,
+    "training_density": [
+      1538.0,
+      1511.0,
+      null
+    ],
+    "training_ids": [
+      "Method 5_sn93_test1",
+      "Method 4_sn93_test2",
+      "Method 2_sn93_test3"
+    ],
+    "bandwidth": 0.025,
+    "weights": [
+      0.0002774771148602477,
+      0.003797102163026926,
+      0.0
+    ],
+    "strength_kPa": 43.974750280145116,
+    "length_mm": 5.275250842955423
+  },
+  {
+    "comparison": "Method 3_sn93_test4",
+    "unit": "kPa",
+    "baseline_rmse": 7.012434477135917,
+    "candidate_rmse": 9.49395172029463,
+    "reduction_percent": -35.3873858108723,
+    "passed": false,
+    "density": 1390.0,
+    "training_density": [
+      1538.0,
+      1511.0,
+      null
+    ],
+    "training_ids": [
+      "Method 5_sn93_test1",
+      "Method 4_sn93_test2",
+      "Method 2_sn93_test3"
+    ],
+    "bandwidth": 0.1,
+    "weights": [
+      0.5993792419552278,
+      0.7058554424149952,
+      0.0
+    ],
+    "strength_kPa": 46.59170617620287,
+    "length_mm": 3.693699858990246
+  }
+]

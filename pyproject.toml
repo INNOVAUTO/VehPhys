@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+authors = [{name="Haoxuan Dong", email="donghaox@foxmail.com"}]
+license = {file="LICENSE"}
+name = "vehphys-prototype"
+version = "1.3.0"
+description = "A Vehicle Dynamics Library for Physics-Based Design and Simulation"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.1"]
+
+[project.optional-dependencies]
+validation = ["pytest", "numpy", "scipy", "matplotlib", "pyyaml", "pandas", "gymnasium"]
+gym = ["gymnasium"]
+cross = ["jax==0.4.35", "casadi==3.7.2"]
+
+[tool.setuptools]
+packages = ["vehphys"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

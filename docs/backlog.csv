@@ -1,0 +1,28 @@
+priority,area,scope,status,evidence_or_gap,acceptance
+P0,Common API,34 IDs,Implemented,23 legacy plus 11 additional IDs,Single and batched steps plus derivatives and rollback checks
+P0,Force feasibility,G05,Implemented,Isotropic constant grip,Analytic saturated acceleration and displacement
+P0,Lateral roll,D08,Implemented,Linear prescribed-speed model,Descriptor matrix exponential and integration order
+P0,Spatial assembly,W04,Implemented,Ten mechanical degrees of freedom with massless supports,Equilibrium and power and gradient and step halving
+P0,Axle configurations,A05,Implemented,Configurable wheel groups under common step API,Port and mine and farm and rover configurations
+P0,Actuation,W05,Partial,Sampled servos and brake temperatures plus separate aligned-wheel allocation,Add joint force and yaw allocation under tire and motor limits
+P0,Vertical and planar coupling,W03 V05,Partial,Split ride solver or massless W04 supports,Unsprung dynamics and contact complementarity in one verified solve
+P0,Wheel lock and recontact,L02 W04,Open,Strong braking is rejected at domain exit,Verified transition through zero speed and impact impulses
+P0,Tire models,T09,Component,Scalar LuGre exact held-slip update,Measured two-dimensional transient contact loops
+P0,Tire data,T06 T07 T10 T11,Open,No complete calibrated tire library,Licensed parameter import and held-out tire rig sweeps
+P0,Heavy vehicle rollover,A03 A04 A05,Partial,Static or quasi-static load transfer,Measure articulated response and validate dynamic wheel unload
+P0,Two-wheel dynamics,B02 B03,Partial,Whipple reference and equilibrium lean,Dynamic rider steering and independent measurements
+P0,Driveline,L03 W05,Partial,Constant efficiencies and thermal storage,Motor maps and gear losses and brake pressure calibration
+P0,Complex roads,P03 P04 P06 P07 V06,Partial,Local normals and height fields with separate wind model,Validate drainage and hydroplaning and crest unloading
+P0,Polar transport,I02 I03 I04 I05,Open,No snow plowing or sled or ice structure model,Measured snow resistance and ice mechanics evidence
+P0,Soil and tracks,F01 F02 B06 V10,Partial,Laboratory constitutive fits plus separate tracked dynamics,Independent drawbar and multipass and layering trials
+P0,Extraterrestrial mobility,X01 X02 X03 X04 X05,Partial,Constant gravity and smooth terrain approximations,Vacuum and regolith and joint dynamics and ballistic contact
+P0,Gradients,All dynamic families,Partial,Local smooth-branch derivatives only,Event sensitivities and finite-difference parameter coverage
+P0,Measurements,Vehicle and terrain validation,Partial,Passenger yaw and limited braking plus one terrestrial sand,Independent vehicles and sites with synchronized controls and loads
+P0,State representations,D04 D07 V06,Partial,Polar and frame transforms with restricted domains,Round trips and chart transitions through low speed
+P1,Visualization,Chassis and layouts,Implemented,Five W04 maneuvers and 34 state layouts,Offline wide and narrow viewport checks
+P1,Interoperability,Python and solver adapters,Partial,PyTorch package and offline comparisons,Terrain and tire import and reproducible external co-simulation
+P1,Performance,Accelerators,Partial,Historical subset of GPU checks,New cross-device and float32 stress tests with benchmark hardware
+P1,Paths,G01,Open,No shortest-path solver,Independent pose and path-length checks
+P1,Distribution,Open-source licensing,MIT selected,Third-party materials retain upstream terms,Check provenance for each release
+P2,Learning and automation,N01 through N07,Examples,Keep examples outside the model registry,Examples consume public APIs without requiring training dependencies
+P2,Perception,I06,External,Visibility and sensor degradation outside main mechanics,External adapter and reproducible sensor inputs

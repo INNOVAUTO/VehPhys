@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VehPhys: A Vehicle Dynamics Library for Physics-Based Design and Simulation</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1160px;color:#16363c;background:#edf2ef;font:16px/1.6 system-ui}h1,h2,p{margin:.45em 0}h1{font-size:clamp(24px,4vw,39px)}h2{font-size:20px}small{letter-spacing:.12em}section,article{background:white;border-radius:16px;padding:clamp(12px,2vw,25px);margin:16px 0}button,select,a{font:inherit;border:1px solid #bccdc7;border-radius:8px;padding:6px 10px;background:white;color:#154850;max-width:100%;cursor:pointer}button:hover,button.active{background:#115e60;color:white}nav,.bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center}nav{margin:20px 0}canvas{width:100%;display:block;border-radius:10px;background:#f4f8f6}input{flex:1;min-width:100px;accent-color:#066661}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 monospace}output{display:block;margin:8px 0;font-variant-numeric:tabular-nums}a{text-decoration:none}#note{color:#456265}#legend{font-weight:600}table{width:100%;border-collapse:collapse;font-size:clamp(11px,1.6vw,15px)}td,th{text-align:left;border-bottom:1px solid #ddd;padding:5px 2px}body{overflow-wrap:anywhere}
+</style><div class="vpbrand" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:9px 14px;margin:0 0 20px;background:#fafdfe;color:#102e41;border-radius:16px;border:1px solid #d4e5e7;font:13px system-ui"><img width="169" height="45" alt="VehPhys" src="viewer/vehphys.svg"></div>
+<small>VEHICLE REPLAY   /   1.3.0</small>
+<h1>VehPhys</h1><nav id="tabs"></nav>
+<section><div class="bar"><h2 id="title"></h2><select id="mode" aria-label="Configuration"></select><button id="save">Export JSON</button></div>
+<p id="legend"></p><canvas width="1000" height="415" id="scene" aria-label="Test results"></canvas>
+<output id="value"></output><div class="bar" id="control"><button id="play">Play</button><input id="time" type="range" min="0" max="200" value="0" aria-label="Time step"></div>
+<p id="note"></p><div id="detail"></div></section>
+<article><h2>Models and parameters</h2><select id="model" aria-label="Model card"></select><pre id="info"></pre><details><summary>Default simulation parameters · SI</summary><pre id="params"></pre></details></article>
+<article><h2>Supporting evidence</h2><div class="bar" id="links"></div><p>Local research use. Model cards indicate implementation scope, see the audit for evidence. </p></article>
+<script>
+const D=__ARCHIVE__, $=s=>document.getElementById(s), C=$('scene'),g=C.getContext('2d'),pal=['#08766b','#bb4c21','#3859b4','#843e91'];
+const names=['11 Vehicle replay','07 Measured errors','08 Gradients','Example · Controllers','Example · Brake fade','12 Verification'];
+let tab=0,clock=null,raw;
+function line(points,color,w=3,fill=false){
+ g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=color;g.lineWidth=w;if(fill){g.closePath();g.fillStyle=color;g.fill()}else g.stroke();
+}
+function txt(t,x,y,c='#153d44'){g.fillStyle=c;g.fillText(t,x,y)}
+function plot(series,labels){
+ const all=series.flat(),lo=Math.min(...all,0),hi=Math.max(...all,1e-8),n=Math.max(...series.map(a=>a.length));
+ const X=i=>125+i*815/Math.max(1,n-1),Y=y=>350-(y-lo)*300/(hi-lo);
+ for(let j=0;j<=4;j++){let v=lo+(hi-lo)*j/4;line([[120,Y(v)],[951,Y(v)]],'#ccdcd7',1);txt(Number(v.toPrecision(3)),8,Y(v)+7)}
+ series.forEach((a,k)=>{let pts=[];a.forEach((v,i)=>{if(v==null)return;pts.push([X(i),Y(v)]);g.fillStyle=pal[k];g.beginPath();g.arc(X(i),Y(v),n<15?6:1,0,7);g.fill()});line(pts,pal[k],3)});
+ labels.forEach(([i,s])=>txt(s,X(i)-15,394))
+}
+// Body geometry in the local frame. Contact coordinates and forces come from W01.
+function drawCar(a,world,project,mode,psi){
+ const panel=(v,color)=>line(v.map(p=>world(...p)),color,1,true);
+ const strip=(x1,x2,w1,w2,z1,z2,color)=>panel([[x1,w1,z1],[x2,w2,z2],[x2,-w2,z2],[x1,-w1,z1]],color);
+ const blend=(a,b,c)=>{let f=g.createLinearGradient(398,88,505,308);f.addColorStop(0,a);f.addColorStop(.54,b);f.addColorStop(1,c);return f};
+ const paint=blend('#f1fffa','#58e0c1','#08867e'),glass=blend('#88aabc','#183e54','#081d30');
+ const rim='#132d3c',ice='#eaffff';
+ g.save();g.lineJoin='round';g.lineCap='round';
+ const outline=[[2.02,.54],[1.82,.81],[1.25,.88],[-1.65,.88],[-2.2,.79],[-2.34,.52],[-2.34,-.52],[-2.2,-.79],[-1.65,-.88],[1.25,-.88],[1.82,-.81],[2.02,-.54]];
+ g.shadowColor='#102f4480';g.shadowBlur=19;g.shadowOffsetY=12;
+ panel(outline.map(([u,v])=>[u,v,.11]),rim);g.shadowColor='transparent';
+ function tire(j){
+   const [X,Y]=a.sites[j],t=psi+(j<2?a.angle:0),h=a.height[j];
+   const point=(u,v,z)=>project(X+u*Math.cos(t)-v*Math.sin(t),Y+u*Math.sin(t)+v*Math.cos(t),h+z);
+   if(!mode){
+     line([[-.31,-.135],[.31,-.135],[.31,.135],[-.31,.135]].map(([u,v])=>point(u,v,0)),rim,4,true);
+     for(const k of [-1,1])line([point(-.18,k*.08,0),point(.18,k*.08,0)],'#6a8791',2);
+   }else{
+     for(const [r,col] of [[.31,'#0b2132'],[.204,'#cee0e4'],[.156,'#355262'],[.062,'#85eee1']]){
+       line(Array.from({length:33},(_,i)=>point(r*Math.cos(i*Math.PI/16),-.15,.31+r*Math.sin(i*Math.PI/16))),col,1,true)
+     }
+   }
+ }
+ if(mode){tire(0);tire(2)}
+ const edge=outline.map(([u,v])=>[u,v,.63]);
+ if(mode)for(let j=5;j<12;j++){
+   const p=edge[j],q=edge[(j+1)%12];
+   panel([p,q,[q[0],q[1],.21],[p[0],p[1],.21]],j<10?'#08756f':'#0c9b8b')
+ }
+ panel(edge,paint);
+ if(mode){tire(1);tire(3)}else for(let i=0;i<4;i++)tire(i);
+ for(const side of [1,-1]){
+   const path=(v,col,w)=>line(v.map(([u,b,z])=>world(u,side*b,z)),col,w);
+   path([[1.75,.74,.66],[1.93,.56,.66],[1.95,.25,.66]],ice,mode?4:7);
+   path([[-2.23,.69,.67],[-2.28,.48,.67],[-2.28,.1,.67]],'#fa5434',mode?4:7);
+   path([[1.78,.54,.68],[.94,.62,.69]],'#188e82',1.6);
+   path([[.48,.75,.74],[.42,.99,.74]],rim,6);
+   path([[-1.94,.7,.69],[-1.32,.62,1.08],[.16,.62,1.09],[.87,.69,.69]],rim,3);
+   panel([[-1.97,side*.74,.67],[-1.32,side*.61,1.08],[.16,side*.61,1.09],[.86,side*.74,.67]],glass);
+   path([[-.67,.71,.69],[-.67,.62,1.08]],rim,4)
+ }
+ strip(-2,-1.29,.71,.59,.68,1.09,glass);
+ strip(.13,.9,.6,.71,1.09,.68,glass);
+ strip(-1.32,.14,.59,.59,1.1,1.1,paint);
+ strip(-1.17,-.015,.49,.49,1.115,1.115,glass);
+ strip(-.67,-.62,.49,.49,1.12,1.12,rim);
+ if(mode)strip(2.03,2.03,.47,.4,.45,.29,rim);
+ a.sites.forEach(([X,Y],j)=>{
+   const p=project(X,Y,a.height[j]),q=project(X-Math.sin(psi)*a.fy[j]/800,Y+Math.cos(psi)*a.fy[j]/800,a.height[j]);
+   line([p,q],'#ff6c28',5);
+ });
+ g.restore()
+}
+
+function replay(i,mode){
+ const a=D.replay11[i], [x,y,psi,v,vy,r]=a.x, project=(X,Y,Z)=>mode===1?[480+(X-x)*44-(Y-y)*36,265-(X-x)*14-(Y-y)*30-(Z-.025*x)*89]:[460+(X-x)*88,202-(Y-y)*88];
+ const world=(u,w,z)=>project(x+u*Math.cos(psi)-w*Math.sin(psi),y+u*Math.sin(psi)+w*Math.cos(psi),.025*x+z);
+ if(mode<2){
+ for(let j=-5;j<=5;j++){let pts=[];for(let k=-40;k<=40;k++){let X=x+k*.2;pts.push(project(X,y+j,.025*X+.04*Math.sin(1.3*X)))}line(pts,'#bfd4cf',1)}
+ for(let k=-7;k<=7;k++){let X=x+k;line([-5,5].map(j=>project(X,y+j,.025*X+.04*Math.sin(1.3*X))),'#bfd4cf',1)}
+ line(D.replay11.slice(0,i+1).map(o=>project(o.x[0],o.x[1],.025*o.x[0])),'#c67329',5);
+ drawCar(a,world,project,mode,psi);
+ }else if(mode===2){let [s,u]=a.ride;line([[150,335-800*a.zr],[850,335-800*a.zr]],pal[0],10);line([[250,80-800*s],[750,80-800*s]],'#183f48',50);line([[410,230-800*u],[590,230-800*u]],pal[2],40);
+ line(Array.from({length:13},(_,j)=>[500+25*(j%2?1:-1),80-800*s+j*(150-800*(u-s))/12]),pal[1],5);txt('Sprung mass',270,40);txt('Wheel',620,230);txt('Ground',170,390)
+ }else{let arr=D.replay11.map(b=>[b.x[4],b.x[5]]),min=Math.min(...arr.map(b=>b[0])),max=Math.max(...arr.map(b=>b[0])),P=([v,r])=>[95+810*(v-min)/(max-min),210-r*1100];line(arr.map(P),'#b9ceca');line(arr.slice(0,i+1).map(P),pal[0],5);let p=P(arr[i]);g.fillStyle=pal[1];g.fillRect(p[0]-7,p[1]-7,14,14);txt('vy '+min.toFixed(2)+' → '+max.toFixed(2)+' m/s',325,390);txt('r (rad/s)',10,35)}
+ $('value').textContent=a.t.toFixed(2)+' s  Speed '+v.toFixed(3)+' m/s  Yaw rate '+r.toFixed(4)+' rad/s  Tire Fy (N) '+a.fy.map(b=>b.toFixed(1)).join(' / ')+'  Suspension travel '+((a.ride[0]-a.ride[1])*1000).toFixed(2)+' mm';
+}
+function render(){
+ g.clearRect(0,0,1000,415);if(tab===0){const sky=g.createLinearGradient(0,0,0,415);sky.addColorStop(0,'#e3eff3');sky.addColorStop(1,'#f7faf9');g.fillStyle=sky;g.fillRect(0,0,1000,415)}g.font='23px system-ui';
+ const m=$('mode').selectedIndex, t=+$('time').value;
+ let legend='',note='',value='';$('detail').innerHTML='';$('control').style.display=tab===0?'flex':'none';
+ if(tab===0){raw=D.replay11;replay(t,m);legend='W01 double-track model with V01 front-left quarter-car response';note='Grade 2.5%, sinusoidal surface. The body is illustrative. Orange indicates the path and lateral tire force vectors. Oblique projection, vertical scale exaggerated. V01 uses the detrended wheel path, without feedback to the chassis. '}
+ if(tab===1){raw=D.real07.trials;let a=raw[m],keys=Object.keys(a.bins);legend='Yaw rate RMSE · rad/s  speed bins (m/s) and braking subset';plot([keys.map(k=>a.bins[k].rmse)],keys.map((k,i)=>[i,k==='brake_signal'?'Brake':k]));value=a.split+'  '+a.windows+' windows  RMSE '+a.rmse.toFixed(5)+'  fixed steering ratio '+a.nominal.toFixed(5);note='ReV-StED · CC BY 4.0. The braking subset overlaps speed bins, no raw vehicle trajectories or coordinates are shown. '}
+ if(tab===2){raw=D.grad08;let a=Object.entries(raw.hardware)[m];legend='D01 · State updates per second (thousands) / batch size';plot([a[1].times.map(b=>b.states_per_s/1000)],a[1].times.map((b,i)=>[i,b.n]));value='256 steps, final value / gradient / central difference  '+a[1].gradient.map(v=>v.toPrecision(7)).join(' / ');note='Largest absolute discrepancy  '+Math.max(...raw.cross.errors.flat()).toExponential(3)+' (including finite differences). Single machine, no real-time guarantee. '}
+ if(tab===3){raw=D.driving09.runs;let a=Object.values(raw)[m];legend='Four initial states · lateral error m / step';plot([0,1,2,3].map(j=>a.trace.map(o=>o[j][0])),[[0,1],[39,40],[79,80]]);value='Mean return '+a.reward.toFixed(3)+'  Departures '+a.exits+' / 4';note='States freeze at departure. Green, orange, blue, purple indicate initial offsets 1, −1, 1.95, 0.5 m. Step size 50 ms. ';$('detail').textContent='First departure step  '+[0,1,2,3].map(j=>a.trace.findIndex(o=>o[j][3])+1||'none').join(' / ')}
+ if(tab===4){raw=D.world10;legend='Retarder share 0% / 40% / 80%  ·  '+(m?'Speed m/s':'Temperature °C')+' / Time s';plot(Object.values(raw).map(b=>b.trace.map(z=>z[m?1:2])),[[0,0],[100,50],[300,150],[600,300]]);value='First 50 s shared. The green trace reaches the speed limit at 187.5 s.';note='60 t synthetic haul truck, approximately 10% downhill grade. Branches share the same disturbances. Temperature and stop thresholds are for software testing only. '}
+ if(tab===5){raw=D.gate;legend='Verification summary';C.style.display='none';$('detail').innerHTML='<table><tr><th>Stage</th><th>Evidence</th><th>Scope</th></tr>'+raw.map((a,i)=>'<tr><td>'+(i+1)+'</td><td>'+a[0]+'</td><td>'+a[1]+'</td></tr>').join('')+'</table>'}
+ if(tab!==5)C.style.display='block';
+ if(tab!==0)$('value').textContent=value;
+ $('legend').textContent=legend;$('note').textContent=note
+}
+function stop(){clearInterval(clock);clock=null;$('play').textContent='Play'}
+function choose(j){stop();tab=j;[...$('tabs').children].forEach((b,i)=>b.className=j===i?'active':'');$('title').textContent=names[j];$('mode').innerHTML='';
+ let opts=[['Top view','3D terrain','Suspension','Phase portrait'],D.real07.trials.map(r=>'Recording '+r.id),Object.keys(D.grad08.hardware),Object.keys(D.driving09.runs),['Temperature','Speed'],['Local release']][j];
+ opts.forEach(k=>$('mode').add(new Option(k)));if(j===1)$('mode').selectedIndex=5;render()}
+names.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>choose(i);$('tabs').append(b)});
+$('play').onclick=()=>{if(clock)return stop();if(+$('time').value>=200)$('time').value=0;$('play').textContent='Pause';clock=setInterval(()=>{$('time').value=+$('time').value+1;render();if(+$('time').value===200)stop()},20)};
+$('time').oninput=render;$('mode').onchange=render;
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(raw)],{type:'application/json'}));a.download='vehphys-'+tab+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+Object.entries(D.cards).forEach(([id,c])=>$('model').add(new Option(id+' · '+c.name,id)));
+$('model').onchange=()=>{const k=$('model').value,c=D.cards[k];$('info').textContent=[c.dof,c.boundary,c.grad,'State / input  '+(D.layouts[k]||[c.states,c.inputs]).join(' / '),D.layouts[k]?'Available through get_model':'No common stepping interface'].join('\n')};
+$('model').value='W01';$('model').onchange();$('params').textContent=JSON.stringify(D.params,null,2);
+['explorer','stage02','stage03','stage04','stage05','stage06'].forEach((s,i)=>{let a=document.createElement('a');a.href=s+'.html';a.textContent='0'+(i+1);$('links').append(a)});choose(0)
+</script></html>

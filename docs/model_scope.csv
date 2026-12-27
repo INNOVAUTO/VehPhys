@@ -1,0 +1,69 @@
+id;model;v1;release;implementation;scope_and_limit
+G01;Dubins and Reeds–Shepp paths;Study;Study;—;No shortest path solver
+G02;Cartesian point mass;Step;Step;equations;Free acceleration inputs without tire or orientation constraints
+G03;Unicycle;Step;Step;equations;Kinematic yaw command and scalar speed
+G04;Constant turn rate and acceleration;Step;Step;prediction;Includes straight and constant velocity limits
+G05;Friction-limited point mass;Study;Step;chassis.limited_mass;Isotropic acceleration limit on level ground. No speed-dependent engine envelope.
+K01;Rear axle kinematic bicycle;Step;Step;equations;No lateral slip
+K02;Center of mass kinematic bicycle;Step;Step;equations;Speed at center of mass
+K03;Steering rate bicycle;Step;Step;equations;Commanded rate without servo dynamics
+K04;Curvature and jerk bicycle;Step;Step;equations;No force feasibility test
+K05;Ackermann steering;Component;Component;parking.ackermann;Original wheel geometry helper extended with differentiable front wheel mapping
+K06;Four-wheel steering bicycle;Step;Step;equations;Axle steer rates with pure rolling
+K07;Steering lag and delay;Partial;Step;parking.delayed_bicycle;Original independent servo extended to a bicycle with an explicit queue
+L01;Longitudinal road load;Step;Step;equations;Additional measured braking comparison on one eligible holdout
+L02;Single wheel traction;Step;Step;equations;Positive speed only and no ABS controller
+L03;Powertrain and energy;Component;Component;actuators;Constant efficiency and lumped thermal model
+D01;Linear bicycle;Step;Step;calibration.revsted_command;Conditional measured yaw replay with external speed
+D02;Linear path tracking;Step;Step;driving;Small errors and externally supplied speed
+D03;Nonlinear bicycle;Step;Step;equations;Additional steering-only measured comparison with speed drift
+D04;Speed and sideslip bicycle;Step;Step;equations;Positive speed polar formulation
+D05;Bicycle with wheel rotation;Step;Step;equations;Two equivalent axle speeds and explicit stability check
+D06;Low-speed dynamic bicycle;Study;Step;parking.implicit_lateral;Coupled backward Euler for two lateral states with a prescribed forward speed
+D07;Kinematic and dynamic blending;Study;Study;—;Offline yaw prediction experiments do not define a state transition policy.
+D08;Bicycle with roll;Study;Step;chassis.roll_bicycle;Small-angle lateral, yaw and roll dynamics at prescribed forward speed. No load-sensitive tire law.
+W01;Independent wheel forces;Step;Step;terrain;Planar double track with prescribed force requests
+W02;Four rotating wheels;Step;Step;terrain;Planar double track with static axle distribution in the standard solver
+W03;Double track with roll;Partial;Partial;coupled;Split coupling in coupled.advance. See W04 for spatial supports without unsprung inertia.
+W04;Six-degree-of-freedom body and wheel rotation;Partial;Step;chassis.spatial_car;Spatial body with four wheel speeds and compliant road contacts. Massless supports, no impact or wheel lock.
+W05;Independent drive and steering;Partial;Partial;drive.allocate and drive.drive_step;Aligned-wheel longitudinal allocation and sampled actuator coupling. No simultaneous yaw allocation.
+V01;Quarter car;Step;Step;equations;Linear two-mass ride model
+V02;Pitch half car;Step;Step;equations;Small-angle pitch
+V03;Roll half car;Step;Step;equations;Small-angle roll
+V04;Full car vertical dynamics;Step;Step;equations;Seven vertical degrees of freedom
+V05;Coupled ride and handling;Reduced;Reduced;coupled.advance;Split update with clipped contact loads and no impact reset
+V06;Nonplanar road constraints;Partial;Partial;surface;Surface transforms and slope sampling without a constrained chassis
+V07;Spatial rigid body;Component;Component;spatial.body_rhs;Free body with applied wrenches. W04 supplies a separate four-contact assembly.
+V08;Low-fidelity dynamics family;External;External;validation/lf_native;Selected LFDM functions and reduced force replay only
+V09;Constrained and flexible multibody systems;External;External;validation/chrono06;External HMMWV runs cover rigid multibody dynamics only
+V10;Flexible tire and deformable terrain;Study;Study;—;The SCM runs use rigid wheels
+A01;Single trailer;Step;Step;equations;On-axle hitch without tire slip
+A02;Multiple trailers;Reduced;Reduced;articulated.chain;Off-axle passive chain without independently steered trailers
+A03;Tractor and semitrailer;Partial;Step;heavy.articulated;Two rigid bodies with planar hinge reactions and static normal loads
+A04;Heavy vehicle train with roll;Study;Study;—;No coupled roll or rollover dynamics
+A05;Multi-axle rigid vehicle;Partial;Step;heavy.multi_axle and wheels.rolling;Configurable axles with quasi-static load transfer. Force or wheel torque commands, no suspension inertia.
+A06;Articulated frame steering;Study;Step;heavy.loader;No-slip two-frame loader with prescribed joint rate
+B01;Three-wheeled vehicle;Study;Step;parking.tricycle;No-slip front steering and rear differential speeds without rollover
+B02;Whipple bicycle;Component;Component;components.whipple;Linearized benchmark using supplied matrices
+B03;Motorcycle and rider;Partial;Partial;special.lean;Equilibrium lean only
+B04;Differential drive;Step;Step;equations;Ideal left and right rolling speeds
+B05;Skid steering;Partial;Step;parking.skid;Prescribed instantaneous centers without online identification
+B06;Tracked vehicle on yielding soil;Partial;Step;terrain_ext.tracked;Forward belt speeds and distributed shear. Optional rut history requires separate rut_step.
+T01;Linear lateral stiffness;Component;Component;equations.tire_force;Small slip angle
+T02;Friction circle;Component;Component;equations.project;Circular projection only
+T03;Brush and Fiala models;Component;Component;contact.brush;Simplified pure and combined slip laws
+T04;Dugoff model;Component;Component;components.dugoff;Standalone combined force mapping
+T05;Simplified Magic Formula;Component;Component;equations.tire_force;Synthetic pure lateral curve
+T06;Full Magic Formula and PAC;Study;Study;—;No full parameter set or standard file reader
+T07;TMeasy and TMsimple;External;External;validation/lf_native;Selected upstream tire function only
+T08;Relaxation length;Component;Component;contact.transient;First-order force memory
+T09;LuGre or dynamic brush;Study;Component;drive.lugre;Scalar LuGre contact with a held slip velocity. No calibrated two-dimensional tire brush.
+T10;Rigid ring and enveloping;Study;Study;—;No ring or enveloping dynamics
+T11;Geometric and finite element tire contact;External;External;validation/rig06;Rigid contact only without finite element tires
+N01;Parameter identification;Component;Example;validation/real07;Conditional steering calibration and offline constitutive fitting.
+N02;Gaussian process residual;Study;Study;—;No uncertainty-calibrated GP
+N03;Neural tire or neural ODE;Partial;Example;validation/driving09;Synthetic D01 residual only. No neural tire data.
+N04;Discrete residual learning;Reduced;Example;validation/driving09;Linear synthetic transition and correction
+N05;Koopman or lifted LPV;Study;Study;—;No learned lifting
+N06;Sequence or ensemble prediction;Study;Study;—;No probabilistic sequence benchmark
+N07;Action-conditioned world model;Partial;Example;world;Downstream braking example only. No general driving environment.

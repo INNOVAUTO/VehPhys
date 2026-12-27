@@ -1,0 +1,157 @@
+{
+  "td/LICENSE.md": {
+    "blob_sha": "a844f94be106c1bf58464a85d869f10e929209b6",
+    "url": "https://github.com/inverted-ai/torchdrivesim/blob/master/LICENSE.md",
+    "final_lf": false
+  },
+  "td/torchdrivesim/kinematic.py": {
+    "blob_sha": "048176c81fdc8daacaf55d640cd1a2aaac33bb0f",
+    "url": "https://github.com/inverted-ai/torchdrivesim/blob/master/torchdrivesim/kinematic.py",
+    "final_lf": true
+  },
+  "td/torchdrivesim/utils.py": {
+    "blob_sha": "1800fec3b463c6c770fe85df0faac198ae009959",
+    "url": "https://github.com/inverted-ai/torchdrivesim/blob/master/torchdrivesim/utils.py",
+    "final_lf": true
+  },
+  "apex/LICENSE": {
+    "blob_sha": "3e0d2989cddba5bb8753a80386352bfe7d41c470",
+    "url": "https://github.com/pzimbrod/apexsim/blob/main/LICENSE",
+    "final_lf": true
+  },
+  "apex/src/apexsim/tire/pacejka.py": {
+    "blob_sha": "658dabb72537d4e49f753e4297d024dc305ee08b",
+    "url": "https://github.com/pzimbrod/apexsim/blob/main/src/apexsim/tire/pacejka.py",
+    "final_lf": true
+  },
+  "apex/src/apexsim/tire/models.py": {
+    "blob_sha": "f059650d3f516e726e981cd08e9ba1ea98530b04",
+    "url": "https://github.com/pzimbrod/apexsim/blob/main/src/apexsim/tire/models.py",
+    "final_lf": true
+  },
+  "apex/src/apexsim/utils/exceptions.py": {
+    "blob_sha": "e01193638a229806021842acb0328075ac1ae81e",
+    "url": "https://github.com/pzimbrod/apexsim/blob/main/src/apexsim/utils/exceptions.py",
+    "final_lf": true
+  },
+  "apex/src/apexsim/utils/constants.py": {
+    "blob_sha": "6e06c421f744a075aec7ee00a43ff7b28baa4c5a",
+    "url": "https://github.com/pzimbrod/apexsim/blob/main/src/apexsim/utils/constants.py",
+    "final_lf": true
+  },
+  "apex/src/apexsim/vehicle/params.py": {
+    "blob_sha": "8fdfd20c7c85f5321a6d5c8392a4841185fd1658",
+    "url": "https://github.com/pzimbrod/apexsim/blob/main/src/apexsim/vehicle/params.py",
+    "final_lf": true
+  },
+  "apex/src/apexsim/vehicle/single_track/dynamics.py": {
+    "blob_sha": "722ba0625527fb930c4e72bf5f8cbf70932d31d8",
+    "url": "https://github.com/pzimbrod/apexsim/blob/main/src/apexsim/vehicle/single_track/dynamics.py",
+    "final_lf": true
+  },
+  "apex/src/apexsim/vehicle/single_track/load_transfer.py": {
+    "blob_sha": "fa1ea3f4c3bbf31a70c8549696535f8be3eb2bf2",
+    "url": "https://github.com/pzimbrod/apexsim/blob/main/src/apexsim/vehicle/single_track/load_transfer.py",
+    "final_lf": true
+  },
+  "apex/src/apexsim/vehicle/point_mass_model.py": {
+    "blob_sha": "6401765d9bc7066f00d6a175b6a220aaa9d1e140",
+    "url": "https://github.com/pzimbrod/apexsim/blob/main/src/apexsim/vehicle/point_mass_model.py",
+    "final_lf": true
+  },
+  "dart/LICENSE": {
+    "blob_sha": "20946ff3bfb1d589b7666479ef9dfd5e791a3d37",
+    "url": "https://github.com/Lorenzo-Lyons/DART/blob/main/LICENSE",
+    "final_lf": true
+  },
+  "dart/DART_dynamic_models/DART_dynamic_models/dart_dynamic_models.py": {
+    "blob_sha": "9402d244f4cda60141aef327457cd83bb7167db9",
+    "url": "https://github.com/Lorenzo-Lyons/DART/blob/main/DART_dynamic_models/DART_dynamic_models/dart_dynamic_models.py",
+    "final_lf": true
+  },
+  "lf/LICENSE": {
+    "blob_sha": "ca0f1ddfc0109a9f324967acef42aba3c0d7c5d7",
+    "url": "https://github.com/uwsbel/low-fidelity-dynamic-models/blob/main/LICENSE",
+    "final_lf": true
+  },
+  "lf/wheeled_vehicle_models/11dof/dof11.h": {
+    "blob_sha": "724b2e66334cb755e0b5506819264f23cb4d1eb5",
+    "url": "https://github.com/uwsbel/low-fidelity-dynamic-models/blob/main/wheeled_vehicle_models/11dof/dof11.h",
+    "final_lf": true
+  },
+  "lf/wheeled_vehicle_models/11dof/dof11.cpp": {
+    "blob_sha": "03ab61a67474fd47ea9db25d766307a225ce25d5",
+    "url": "https://github.com/uwsbel/low-fidelity-dynamic-models/blob/main/wheeled_vehicle_models/11dof/dof11.cpp",
+    "final_lf": true
+  },
+  "lf/wheeled_vehicle_models/18dof/dof18.h": {
+    "blob_sha": "223930c333c2dd2653ab30c5eda3bad3f0c0a7a3",
+    "url": "https://github.com/uwsbel/low-fidelity-dynamic-models/blob/main/wheeled_vehicle_models/18dof/dof18.h",
+    "final_lf": true
+  },
+  "lf/wheeled_vehicle_models/18dof/dof18.cpp": {
+    "blob_sha": "02f8157b6dc23e5c25df3d330c14b34b1056330f",
+    "url": "https://github.com/uwsbel/low-fidelity-dynamic-models/blob/main/wheeled_vehicle_models/18dof/dof18.cpp",
+    "final_lf": true
+  },
+  "lf/wheeled_vehicle_models/24dof/dof24.h": {
+    "blob_sha": "fe885b65a8a30c295b123698793d3fdf17998608",
+    "url": "https://github.com/uwsbel/low-fidelity-dynamic-models/blob/main/wheeled_vehicle_models/24dof/dof24.h",
+    "final_lf": true
+  },
+  "lf/wheeled_vehicle_models/24dof/dof24.cpp": {
+    "blob_sha": "fe01f3dd5fb04d3c15aa20a8fe75605223b6b317",
+    "url": "https://github.com/uwsbel/low-fidelity-dynamic-models/blob/main/wheeled_vehicle_models/24dof/dof24.cpp",
+    "final_lf": false
+  },
+  "road/LICENSE": {
+    "blob_sha": "dcc80570e738f604bc05f0a797f7b775f22e66f4",
+    "url": "https://github.com/thomasfork/Nonplanar-Vehicle-Control/blob/main/LICENSE",
+    "final_lf": true
+  },
+  "road/src/vehicle_3d/models/dynamics_model.py": {
+    "blob_sha": "829209473b5d1733c53854d9cba075ccb9c43dc2",
+    "url": "https://github.com/thomasfork/Nonplanar-Vehicle-Control/blob/main/src/vehicle_3d/models/dynamics_model.py",
+    "final_lf": true
+  },
+  "road/src/vehicle_3d/models/point_model.py": {
+    "blob_sha": "9e3772035336168ae08e95680c8cdbe899194580",
+    "url": "https://github.com/thomasfork/Nonplanar-Vehicle-Control/blob/main/src/vehicle_3d/models/point_model.py",
+    "final_lf": true
+  },
+  "road/src/vehicle_3d/models/tire_model.py": {
+    "blob_sha": "4caf5275fa1426200bdcb29b39cc3b152128500c",
+    "url": "https://github.com/thomasfork/Nonplanar-Vehicle-Control/blob/main/src/vehicle_3d/models/tire_model.py",
+    "final_lf": true
+  },
+  "chrono/LICENSE": {
+    "blob_sha": "735638c80f2a3c7fc92284461f905000871046bf",
+    "url": "https://github.com/projectchrono/chrono/blob/main/LICENSE",
+    "final_lf": false
+  },
+  "chrono/src/chrono_vehicle/wheeled_vehicle/tire/ChFialaTire.cpp": {
+    "blob_sha": "4896d0578fea3c54278dfc6999d4b579939e975d",
+    "url": "https://github.com/projectchrono/chrono/blob/main/src/chrono_vehicle/wheeled_vehicle/tire/ChFialaTire.cpp",
+    "final_lf": true
+  },
+  "chrono/src/chrono_vehicle/wheeled_vehicle/tire/ChTMeasyTire.cpp": {
+    "blob_sha": "bdd11706ef60cd20bf19036d36da0b80c08875b9",
+    "url": "https://github.com/projectchrono/chrono/blob/main/src/chrono_vehicle/wheeled_vehicle/tire/ChTMeasyTire.cpp",
+    "final_lf": true
+  },
+  "chrono/src/chrono_vehicle/wheeled_vehicle/tire/ChPac02Tire.cpp": {
+    "blob_sha": "d293a44b98ff58f9cf3784513cfaae1588f61eb6",
+    "url": "https://github.com/projectchrono/chrono/blob/main/src/chrono_vehicle/wheeled_vehicle/tire/ChPac02Tire.cpp",
+    "final_lf": true
+  },
+  "lf/wheeled_vehicle_models/utils/utils.h": {
+    "blob_sha": "964ea065ff4b3427f0cef4b0a4147df5b6ef7ff3",
+    "url": "https://github.com/uwsbel/low-fidelity-dynamic-models/blob/main/wheeled_vehicle_models/utils/utils.h",
+    "final_lf": false
+  },
+  "lf/wheeled_vehicle_models/utils/utils.cpp": {
+    "blob_sha": "909796b752dc26c5b4fd03b492003f2255f68018",
+    "url": "https://github.com/uwsbel/low-fidelity-dynamic-models/blob/main/wheeled_vehicle_models/utils/utils.cpp",
+    "final_lf": true
+  }
+}

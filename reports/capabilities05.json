@@ -1,0 +1,562 @@
+{
+  "features": {
+    "flat": {
+      "status": "module",
+      "source": "vehphys/equations.py",
+      "api": "rhs",
+      "test": "tests/test_road.py::test_flat_wheel_speed",
+      "limitation": ""
+    },
+    "force_limit": {
+      "status": "module",
+      "source": "vehphys/equations.py",
+      "api": "project",
+      "test": "tests/test_models.py::test_braking_limit_and_guarded_failure",
+      "limitation": ""
+    },
+    "per_wheel": {
+      "status": "module",
+      "source": "vehphys/terrain.py",
+      "api": "road_rhs",
+      "test": "tests/test_road.py::test_resample_and_reject",
+      "limitation": ""
+    },
+    "spin": {
+      "status": "module",
+      "source": "vehphys/equations.py",
+      "api": "rhs",
+      "test": "tests/test_road.py::test_flat_wheel_speed",
+      "limitation": ""
+    },
+    "water_film": {
+      "status": "missing"
+    },
+    "road_3d": {
+      "status": "partial",
+      "source": "vehphys/surface.py",
+      "api": "road_frame",
+      "test": "tests/test_stage02.py::test_surface",
+      "limitation": "局部标架，缺完整曲面动力"
+    },
+    "normal_load": {
+      "status": "module",
+      "source": "vehphys/coupled.py",
+      "api": "advance",
+      "test": "tests/test_coupled.py::test_static_and_hole",
+      "limitation": ""
+    },
+    "profile": {
+      "status": "module",
+      "source": "vehphys/terrain.py",
+      "api": "Road",
+      "test": "tests/test_road.py::test_plane_gravity",
+      "limitation": ""
+    },
+    "suspension": {
+      "status": "module",
+      "source": "vehphys/coupled.py",
+      "api": "advance",
+      "test": "tests/test_coupled.py::test_gradient",
+      "limitation": ""
+    },
+    "body_wind": {
+      "status": "missing"
+    },
+    "roll": {
+      "status": "module",
+      "source": "vehphys/coupled.py",
+      "api": "advance",
+      "test": "tests/test_coupled.py::test_left_right_and_pitch",
+      "limitation": ""
+    },
+    "wet_law": {
+      "status": "partial",
+      "source": "vehphys/terrain.py",
+      "api": "Road",
+      "test": "tests/test_road.py::test_resample_and_reject",
+      "limitation": "仅插值，未标定速度与纹理"
+    },
+    "pose": {
+      "status": "module",
+      "source": "vehphys/equations.py",
+      "api": "rhs",
+      "test": "tests/test_models.py::test_kinematic_symmetries",
+      "limitation": ""
+    },
+    "reverse": {
+      "status": "module",
+      "source": "vehphys/equations.py",
+      "api": "rhs",
+      "test": "tests/test_stage02.py::test_reverse",
+      "limitation": ""
+    },
+    "payload": {
+      "status": "partial",
+      "source": "vehphys/loading.py",
+      "api": "static_loads",
+      "test": "tests/test_loading.py::test_tandem_payload",
+      "limitation": "仅静载，缺惯量更新"
+    },
+    "pavement_history": {
+      "status": "missing"
+    },
+    "articulation": {
+      "status": "module",
+      "source": "vehphys/articulated.py",
+      "api": "chain",
+      "test": "tests/test_chain.py::test_chain_reduction_and_no_slip",
+      "limitation": ""
+    },
+    "multi_steer": {
+      "status": "partial",
+      "source": "vehphys/special.py",
+      "api": "wheel_commands",
+      "test": "tests/test_special.py::test_no_slip",
+      "limitation": "未接执行器"
+    },
+    "sensor_mask": {
+      "status": "missing"
+    },
+    "grade": {
+      "status": "module",
+      "source": "vehphys/terrain.py",
+      "api": "road_rhs",
+      "test": "tests/test_road.py::test_plane_gravity",
+      "limitation": ""
+    },
+    "brake_heat": {
+      "status": "module",
+      "source": "vehphys/actuators.py",
+      "api": "update",
+      "test": "tests/test_actuators.py::test_heat_balance_fade",
+      "limitation": ""
+    },
+    "rolling_map": {
+      "status": "missing"
+    },
+    "soil": {
+      "status": "partial",
+      "source": "vehphys/soil.py",
+      "api": "deform",
+      "test": "tests/test_soil.py::test_pressure_inverse_and_shear",
+      "limitation": "给定压力，未联算牵引"
+    },
+    "history": {
+      "status": "module",
+      "source": "vehphys/soil.py",
+      "api": "deform",
+      "test": "tests/test_soil.py::test_reload_isolation_and_rollback",
+      "limitation": ""
+    },
+    "ice_law": {
+      "status": "partial",
+      "source": "vehphys/soil.py",
+      "api": "climate",
+      "test": "tests/test_soil.py::test_climate",
+      "limitation": "温度滑速代理，未标定"
+    },
+    "snow": {
+      "status": "partial",
+      "source": "vehphys/soil.py",
+      "api": "climate",
+      "test": "tests/test_soil.py::test_climate",
+      "limitation": "仅摩擦混合，缺推雪与雪层压实"
+    },
+    "tow": {
+      "status": "missing"
+    },
+    "cold_power": {
+      "status": "missing"
+    },
+    "seasonal_ground": {
+      "status": "partial",
+      "source": "vehphys/soil.py",
+      "api": "climate",
+      "test": "tests/test_soil.py::test_climate",
+      "limitation": "给定温度沉降，缺热传导"
+    },
+    "ice_structure": {
+      "status": "missing"
+    },
+    "lighting": {
+      "status": "missing"
+    },
+    "layers": {
+      "status": "missing"
+    },
+    "mesh": {
+      "status": "missing"
+    },
+    "contact_events": {
+      "status": "partial",
+      "source": "vehphys/coupled.py",
+      "api": "advance",
+      "test": "tests/test_coupled.py::test_static_and_hole",
+      "limitation": "离地裁剪，缺冲击重置"
+    },
+    "variable_g": {
+      "status": "partial",
+      "source": "vehphys/soil.py",
+      "api": "deform",
+      "test": "tests/test_soil.py::test_mirror_gravity_and_gradient",
+      "limitation": "分开检查车身与压力，缺材料随重力变化"
+    },
+    "thermal": {
+      "status": "missing"
+    },
+    "rocker_bogie": {
+      "status": "partial",
+      "source": "vehphys/special.py",
+      "api": "rocker_side",
+      "test": "tests/test_special.py::test_terrain_surrogates",
+      "limitation": "单侧平面闭合"
+    },
+    "gravity_field": {
+      "status": "missing"
+    },
+    "flight": {
+      "status": "missing"
+    }
+  },
+  "scenarios": {
+    "P01": {
+      "requires": [
+        "flat",
+        "force_limit"
+      ],
+      "gaps": [],
+      "field_validated": false
+    },
+    "P02": {
+      "requires": [
+        "flat",
+        "force_limit",
+        "per_wheel",
+        "spin"
+      ],
+      "gaps": [],
+      "field_validated": false
+    },
+    "P03": {
+      "requires": [
+        "per_wheel",
+        "water_film"
+      ],
+      "gaps": [
+        "water_film"
+      ],
+      "field_validated": false
+    },
+    "P04": {
+      "requires": [
+        "road_3d",
+        "normal_load"
+      ],
+      "gaps": [
+        "road_3d"
+      ],
+      "field_validated": false
+    },
+    "P05": {
+      "requires": [
+        "profile",
+        "suspension"
+      ],
+      "gaps": [],
+      "field_validated": false
+    },
+    "P06": {
+      "requires": [
+        "body_wind",
+        "roll"
+      ],
+      "gaps": [
+        "body_wind"
+      ],
+      "field_validated": false
+    },
+    "P07": {
+      "requires": [
+        "wet_law",
+        "per_wheel"
+      ],
+      "gaps": [
+        "wet_law"
+      ],
+      "field_validated": false
+    },
+    "H01": {
+      "requires": [
+        "pose",
+        "reverse"
+      ],
+      "gaps": [],
+      "field_validated": false
+    },
+    "H02": {
+      "requires": [
+        "payload",
+        "roll",
+        "normal_load",
+        "per_wheel"
+      ],
+      "gaps": [
+        "payload"
+      ],
+      "field_validated": false
+    },
+    "H03": {
+      "requires": [
+        "pavement_history",
+        "profile",
+        "suspension"
+      ],
+      "gaps": [
+        "pavement_history"
+      ],
+      "field_validated": false
+    },
+    "H04": {
+      "requires": [
+        "articulation",
+        "reverse",
+        "pose"
+      ],
+      "gaps": [],
+      "field_validated": false
+    },
+    "H05": {
+      "requires": [
+        "multi_steer",
+        "sensor_mask",
+        "pose"
+      ],
+      "gaps": [
+        "multi_steer",
+        "sensor_mask"
+      ],
+      "field_validated": false
+    },
+    "M01": {
+      "requires": [
+        "grade",
+        "payload",
+        "brake_heat"
+      ],
+      "gaps": [
+        "payload"
+      ],
+      "field_validated": false
+    },
+    "M02": {
+      "requires": [
+        "profile",
+        "suspension",
+        "rolling_map"
+      ],
+      "gaps": [
+        "rolling_map"
+      ],
+      "field_validated": false
+    },
+    "M03": {
+      "requires": [
+        "soil",
+        "history"
+      ],
+      "gaps": [
+        "soil"
+      ],
+      "field_validated": false
+    },
+    "M04": {
+      "requires": [
+        "articulation",
+        "sensor_mask"
+      ],
+      "gaps": [
+        "sensor_mask"
+      ],
+      "field_validated": false
+    },
+    "M05": {
+      "requires": [
+        "road_3d",
+        "roll",
+        "payload",
+        "normal_load"
+      ],
+      "gaps": [
+        "road_3d",
+        "payload"
+      ],
+      "field_validated": false
+    },
+    "I01": {
+      "requires": [
+        "ice_law",
+        "per_wheel"
+      ],
+      "gaps": [
+        "ice_law"
+      ],
+      "field_validated": false
+    },
+    "I02": {
+      "requires": [
+        "snow",
+        "history"
+      ],
+      "gaps": [
+        "snow"
+      ],
+      "field_validated": false
+    },
+    "I03": {
+      "requires": [
+        "snow",
+        "tow",
+        "cold_power"
+      ],
+      "gaps": [
+        "snow",
+        "tow",
+        "cold_power"
+      ],
+      "field_validated": false
+    },
+    "I04": {
+      "requires": [
+        "profile",
+        "seasonal_ground"
+      ],
+      "gaps": [
+        "seasonal_ground"
+      ],
+      "field_validated": false
+    },
+    "I05": {
+      "requires": [
+        "ice_structure"
+      ],
+      "gaps": [
+        "ice_structure"
+      ],
+      "field_validated": false
+    },
+    "I06": {
+      "requires": [
+        "lighting",
+        "sensor_mask"
+      ],
+      "gaps": [
+        "lighting",
+        "sensor_mask"
+      ],
+      "field_validated": false
+    },
+    "F01": {
+      "requires": [
+        "soil",
+        "grade",
+        "history"
+      ],
+      "gaps": [
+        "soil"
+      ],
+      "field_validated": false
+    },
+    "F02": {
+      "requires": [
+        "soil",
+        "layers",
+        "history"
+      ],
+      "gaps": [
+        "soil",
+        "layers"
+      ],
+      "field_validated": false
+    },
+    "F03": {
+      "requires": [
+        "mesh",
+        "contact_events"
+      ],
+      "gaps": [
+        "mesh",
+        "contact_events"
+      ],
+      "field_validated": false
+    },
+    "X01": {
+      "requires": [
+        "variable_g",
+        "soil",
+        "history"
+      ],
+      "gaps": [
+        "variable_g",
+        "soil"
+      ],
+      "field_validated": false
+    },
+    "X02": {
+      "requires": [
+        "variable_g",
+        "lighting",
+        "sensor_mask",
+        "thermal"
+      ],
+      "gaps": [
+        "variable_g",
+        "lighting",
+        "sensor_mask",
+        "thermal"
+      ],
+      "field_validated": false
+    },
+    "X03": {
+      "requires": [
+        "variable_g",
+        "soil",
+        "layers",
+        "history"
+      ],
+      "gaps": [
+        "variable_g",
+        "soil",
+        "layers"
+      ],
+      "field_validated": false
+    },
+    "X04": {
+      "requires": [
+        "variable_g",
+        "rocker_bogie",
+        "mesh",
+        "contact_events"
+      ],
+      "gaps": [
+        "variable_g",
+        "rocker_bogie",
+        "mesh",
+        "contact_events"
+      ],
+      "field_validated": false
+    },
+    "X05": {
+      "requires": [
+        "gravity_field",
+        "flight",
+        "contact_events"
+      ],
+      "gaps": [
+        "gravity_field",
+        "flight",
+        "contact_events"
+      ],
+      "field_validated": false
+    }
+  }
+}

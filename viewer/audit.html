@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VehPhys · Model coverage and verification</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1220px;padding:3vw;color:#122f42;background:#f4f5f2;font:16px/1.55 system-ui}h1,h2{line-height:1.15;letter-spacing:-.035em}h1{font-size:clamp(28px,5vw,54px);margin:16px 0}h2{margin:5px 0 14px;font-size:clamp(22px,3vw,30px)}section,.metric{border:1px solid #d8deda;border-radius:14px;background:white;padding:clamp(12px,2vw,26px)}section{margin-top:18px}small{color:#23675f;letter-spacing:.1em;font-weight:700}a{color:#17605e}p{max-width:90ch;color:#43596a;margin:10px 0}nav,.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}nav{margin:18px 0}nav a{padding:5px 10px;background:#e0ebe6;border-radius:6px;text-decoration:none}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px}strong{display:block;font-size:32px;letter-spacing:-.04em}.metric{font-size:14px}input,select{font:inherit;max-width:100%;padding:7px;border:1px solid #9daeb4;border-radius:6px;background:#fcfefd;color:inherit}input[type=range]{accent-color:#17605e;width:100%}svg{width:100%;max-height:380px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:10px 6px;border-bottom:1px solid #e1e7e5;vertical-align:top;font-variant-numeric:tabular-nums}th{color:#526472;position:sticky;top:0;background:#f6f9f8}td:first-child{font-weight:600}.list{max-height:560px;overflow:auto;margin-top:14px}output{font-variant-numeric:tabular-nums}#warning{color:#963b17;font-weight:600}#series{font-weight:600}#run{font-weight:650}.num{color:#1b6c62}summary{cursor:pointer}code{overflow-wrap:anywhere}
+@media(max-width:670px){.grid{grid-template-columns:repeat(2,1fr)}.metric{font-size:13px}strong{font-size:25px}.list table,.list tbody,.list tr,.list td{display:block}.list th{display:none}.list td{padding:2px;border:0;overflow-wrap:anywhere}.list tr{border-top:1px solid #d8e3e4;padding:12px 0}.list td:before{content:attr(data-field)' · ';color:#607888;font-size:12px}td,th{font-size:12px;padding:6px 3px}.wide{overflow:auto}}
+</style><div class="vpbrand" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:9px 14px;margin:0 0 20px;background:#fafdfe;color:#102e41;border-radius:16px;border:1px solid #d4e5e7;font:13px system-ui"><img width="169" height="45" alt="VehPhys" src="viewer/vehphys.svg"></div>
+<small>VEHPHYS　 /　 TOOLKIT 1.3</small>
+<h1>What has been validated?</h1>
+<p><a href="lab.html">Vehicle replay</a> · <a href="stage04.html">Special vehicles</a> · <a href="reports/yaw_baseline.json">Matched yaw benchmark</a></p>
+<p>Against a separately fitted small-angle kinematic model, D01 reduced yaw-rate RMSE by 25.34% and 31.17% on recordings 6 and 7. Both models use measured speed. These results do not establish special vehicle performance.</p>
+<p>The 34 stepping interfaces include 23 legacy layouts. Components, reference tools, studies and learning examples are listed separately. See the <a href="chassis.html">chassis tests and state layouts</a>.</p>
+<nav><a href="#runs">Simulations</a><a href="#inventory">Inventory</a><a href="#real">Measurements</a><a href="#grad">Derivatives</a><a href="AUDIT.md">Audit notes</a></nav>
+<div class="grid"><div class="metric"><strong>34</strong>Stepping interfaces</div><div class="metric"><strong>31</strong>Scenario requirements</div><div class="metric"><strong>16</strong>Synthetic runs</div><div class="metric"><strong>2</strong>Yaw holdout files</div></div>
+<section id="runs"><small>01 / SYNTHETIC TESTS</small><h2>Special vehicles and terrain</h2>
+<div class="filters"><select id="run" aria-label="Simulation"></select><select id="feature" aria-label="Output"></select></div>
+<p id="series"></p><svg id="chart" viewBox="0 0 840 315" role="img" aria-label="Time history of selected output"></svg>
+<input id="cursor" aria-label="Time index" type="range" min="0" value="0"><output id="readout"></output><p id="warning"></p>
+<p id="method"></p></section>
+<section id="inventory"><small>02 / IMPLEMENTATION STATUS</small><h2>Models and environments</h2>
+<div class="filters"><select id="view" aria-label="Inventory"><option>Models</option><option>Scenarios</option></select><select id="level" aria-label="Implementation class"><option>All</option><option>Step</option><option>Reduced</option><option>Component</option><option>Partial</option><option>External</option><option>Study</option><option>Example</option></select><input id="search" placeholder="Search by name or ID" aria-label="Search"><output id="count"></output></div>
+<p>Step = registered equation. Reduced = separate executable approximation. Component = isolated law. Partial = only part of the requested model. External = upstream experiment. Study = reviewed only. No class implies field accuracy.</p>
+<div class="list" id="catalog"></div></section>
+<section id="real"><small>03 / MEASURED DATA</small><h2>Held-out recordings</h2>
+<p>Yaw-rate RMSE in rad/s. D01 receives measured speed at every step. D03 receives initial speed and steering only. Speed RMSE in m/s measures the cost of omitting propulsion and braking.</p>
+<div class="wide" id="yaw"></div><p>Braking endpoint RMSE in m/s over 0.5 s. A dash means no eligible windows.</p><div class="wide" id="brake"></div>
+<p>Despite lower overall RMSE, L01 beat coasting on absolute error in only 48 of 102 windows. File 6 had no eligible braking segments.</p>
+<p><a href="reports/benchmarks.json">Relative RMSE reductions and acceptance decisions</a> · Each primary comparison must exceed 5%. Missing benchmarks remain unassessed. The laboratory and road results cover selected conditions only.</p>
+<p><a href="https://doi.org/10.5281/zenodo.15270060">ReV-StED</a> by Kalyanasundaram et al., CC BY 4.0. Aggregated errors from filtered, disjoint windows. These recordings are not field tests of the special vehicles.</p>
+<h2>Plate sinkage and shear stress</h2>
+<select id="sample" aria-label="Held-out soil test"></select>
+<p><b style="color:#006a64">Measured</b> · <b style="color:#c14b1f">Predicted</b> · <span id="units"></span></p>
+<svg id="soilplot" viewBox="0 0 840 315" role="img" aria-label="Measured and predicted soil response"></svg>
+<output id="soilstat"></output>
+<p>One-millimeter bins of full-resolution measurements. Pressure fits use separate preparation groups. Shear curves use leave-one-test-out evaluation at a single nominal normal stress. These tests do not measure wheel thrust. <a href="https://doi.org/10.5281/zenodo.17584463">Cullinan sand, Kruger et al., CC BY 4.0</a>.</p></section>
+<section id="grad"><small>04 / DIFFERENTIABILITY</small><h2>Automatic differentiation vs. central differences</h2><div class="wide" id="gradient"></div>
+<p>Maximum |AD − FD| / (1 + |FD|) over the tested perturbations. Eight steps and eight samples per batch. These are smooth interior checks. Wheel lift, reversal, terrain cell boundaries and friction saturation require separate treatment.</p>
+<details><summary>Original state and input Jacobians</summary><div class="wide" id="jac"></div></details></section>
+<script>
+const D=__RESULTS__,el=id=>document.getElementById(id),runs=D.field_runs.cases;
+const labels=['Port transporter · wet joint','Loaded haul truck · descent','Farm tractor · split friction','Earth · rigid deck','Earth · equalizer','Moon · rigid deck','Moon · equalizer','Mars · rigid deck','Mars · equalizer','Farm tractor · settlement','Farm tractor · roughness and wind','Loader · articulated steering','Tractor–semitrailer · turn','Earth · tracks','Moon · tracks','Mars · tracks'];
+Object.keys(runs).forEach((k,i)=>el('run').add(new Option(labels[i],k)));
+el('run').value='moon_rock';
+function table(id,headers,rows){const t=document.createElement('table'),h=t.createTHead().insertRow(),b=t.createTBody();headers.forEach(s=>{let a=document.createElement('th');a.textContent=s;h.append(a)});rows.forEach(vals=>{let r=b.insertRow();vals.forEach((v,i)=>{let a=r.insertCell();a.textContent=v;a.dataset.field=headers[i]})});el(id).replaceChildren(t)}
+let traces=[];
+function change(){
+ const k=el('run').value,z=runs[k].trace[0],f=el('feature');f.innerHTML='';
+ if(z.fz)f.add(new Option('Minimum support force (N)','fz'));
+ if(z.thrust)f.add(new Option('Total thrust (N)','thrust'));
+ if(z.sinkage)f.add(new Option('Sinkage (mm)','sinkage'));
+ f.add(new Option('Lateral position (m)','y'));f.add(new Option('Longitudinal position (m)','x'));
+ if(k==='loader'||k==='semitrailer')f.add(new Option('Joint angle (rad)','joint'));
+ el('cursor').value=0;draw()
+}
+function draw(){
+ const k=el('run').value,m=el('feature').value;
+ let keys=[k];
+ if(/_(rock|equalizer)$/.test(k))keys=[k.split('_')[0]+'_rock',k.split('_')[0]+'_equalizer'];
+ if(k.endsWith('_tracks'))keys=['earth_tracks','moon_tracks','mars_tracks'];
+ const color=['#006a64','#c14b1f','#4456aa'];
+ const get=a=>m==='fz'?Math.min(...a.fz):m==='y'?a.state[1]:m==='x'?a.state[0]:m==='joint'?(a.angle??a.state[3]):m==='sinkage'?1000*a.sinkage:a.thrust[0]+a.thrust[1];
+ traces=keys.map(key=>runs[key].trace.map(get));
+ const all=traces.flat(),lo=Math.min(0,...all),hi=Math.max(.00001,...all);
+ const X=i=>116+684*i/60,Y=v=>267-234*(v-lo)/(hi-lo);
+ let html='';
+ for(let j=0;j<=4;j++){let v=lo+(hi-lo)*j/4;html+='<path stroke="#dce5e5" d="M116 '+Y(v)+'H800"/><text x="108" y="'+(Y(v)+6)+'" text-anchor="end">'+Number(v.toPrecision(4))+'</text>'}
+ for(let j=0;j<=6;j++)html+='<text x="'+X(j*10)+'" y="300" text-anchor="middle">'+(j/4).toFixed(2)+'s</text>';
+ traces.forEach((a,j)=>{html+='<polyline stroke="'+color[j]+'" stroke-width="4" fill="none" points="'+a.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>'});
+ el('cursor').max=Math.max(...traces.map(a=>a.length))-1;
+ const p=+el('cursor').value;
+ el('chart').innerHTML=html+'<path stroke="#60707f" stroke-dasharray="5 4" d="M'+X(p)+' 25V267"/>';
+ el('series').innerHTML=keys.map((key,i)=>'<span style="color:'+color[i]+'">'+labels[Object.keys(runs).indexOf(key)]+'</span>').join('　');
+ el('readout').textContent=(p*.025).toFixed(3)+' s　'+traces.map(a=>a[p]===undefined?'rejected':a[p].toPrecision(5)).join(' / ');
+ el('warning').textContent=keys.includes('moon_rock')?'Rigid deck: last accepted state at 0.75 s. The next interval failed the support check. The equalizer uses a different suspension model.':'';
+ el('method').textContent='Synthetic inputs. Selected run: '+runs[k].substeps+' RK4 substeps per 25 ms interval. No extrapolation past rejection.'
+}
+function catalog(){
+ const b=el('view').selectedIndex,level=el('level').value,q=el('search').value.toLowerCase();
+ el('level').hidden=!!b;
+ const rows=(b?D.scenario_scope:D.model_scope).filter(a=>(b||level==='All'||a.release===level)&&Object.values(a).join(' ').toLowerCase().includes(q));
+ el('count').textContent=rows.length+' entries';
+ table('catalog',b?['ID','Scenario','1.0','Current evidence','Gap']:['ID','Model','1.0','1.3','Code','Scope and limitations'],rows.map(a=>Object.values(a)))
+}
+el('run').onchange=change;el('feature').onchange=draw;el('cursor').oninput=draw;el('view').onchange=el('level').onchange=el('search').oninput=catalog;
+change();catalog();
+const held=D.measured.records.filter(a=>a.split==='test'),fmt=o=>o?o.rmse.toFixed(5):'—';
+table('yaw',['File','Windows','D01','D03','D03 speed'],held.map(a=>[a.id,a.yaw.windows,fmt(a.yaw.D01),fmt(a.yaw.D03),fmt(a.yaw.D03_speed)]));
+table('brake',['File','Windows','L01','Coast','Hold speed'],held.map(a=>[a.id,a.brake_windows,fmt(a.braking),fmt(a.coast),fmt(a.persistence)]));
+table('gradient',['Device',...Object.keys(Object.values(D.extension_grad)[0])],Object.entries(D.extension_grad).map(([k,v])=>[k.replace('_torch.',' '),...Object.values(v).map(a=>a.error.toExponential(2))]));
+table('jac',['ID','Step (s)','Entries','Scaled error'],Object.entries(D.audit_v1.models).map(([k,a])=>[k,a.dt,a.entries,a.scaled_jacobian_error.toExponential(3)]))
+const soilCases=D.sand.plate.concat(D.sand.shear);
+soilCases.forEach((r,i)=>el('sample').add(new Option((i<2?'Plate · ':'Shear · ')+r.test.replace('method_','').replaceAll('_',' '))));
+function soilPlot(){
+ const r=soilCases[el('sample').selectedIndex],fit=r.fit||r,xx=r.depth_mm||r.displacement_mm,lines=[r.measured_kPa,fit.prediction_kPa],top=Math.max(...lines.flat())*1.05,limit=r.fit?80:40;
+ let h='';
+ for(let j=0;j<=4;j++)h+='<path stroke="#dce5e5" d="M105 '+(265-j*58)+'H795"/><text x="95" text-anchor="end" y="'+(270-j*58)+'">'+(top*j/4).toFixed(1)+'</text><text x="'+(105+172.5*j)+'" y="297" text-anchor="middle">'+(limit*j/4)+'</text>';
+ lines.forEach((series,i)=>h+='<polyline stroke="'+(i?'#c14b1f':'#006a64')+'" fill="none" stroke-width="4" points="'+series.map((y,j)=>(105+690*xx[j]/limit)+','+(265-232*y/top)).join(' ')+'"/>');
+ el('soilplot').innerHTML=h;
+ el('units').textContent=r.fit?'Pressure (kPa) vs. depth (mm)':'Shear stress (kPa) vs. displacement (mm)';
+ el('soilstat').textContent='Test RMSE '+fit.rmse_kPa.toFixed(2)+' kPa'+(r.fit?' · Default '+r.default.rmse_kPa.toFixed(2)+' kPa · Inverse depth RMSE '+fit.inverse_rmse_mm.toFixed(2)+' mm':' · Shear length '+(1000*r.K_m).toFixed(2)+' mm');
+}
+el('sample').onchange=soilPlot;soilPlot()
+</script></html>

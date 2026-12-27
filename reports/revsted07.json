@@ -1,0 +1,147 @@
+{
+ "doi": "10.5281/zenodo.15270060",
+ "metadata": {
+  "title": "Real-world Vehicle State Estimation Dataset (ReV-StED)",
+  "doi": "10.5281/zenodo.15270060",
+  "publication_date": "2025-04-24",
+  "description": "<p>Please refer to the&nbsp;<a href=\"https://github.com/MB-Team-THI/UAHL-RevStED\">Github link</a> for a detailed description of the dataset quantities.</p>\n<p>Please refer to the <a href=\"https://ieeexplore.ieee.org/abstract/document/11097574\">IEEE IV 2025</a>&nbsp;for details about the research paper - Uncertainty-aware hybrid machine learning in virtual sensors for vehicle sideslip angle estimation.</p>\n<p>&nbsp;</p>",
+  "access_right": "open",
+  "creators": [
+   {
+    "name": "Kalyanasundaram, Abinav",
+    "affiliation": "Technische Hochschule Ingolstadt"
+   },
+   {
+    "name": "Chandra Sekaran, Karthikeyan",
+    "affiliation": null
+   },
+   {
+    "name": "Lange, Michael",
+    "affiliation": null
+   },
+   {
+    "name": "St\u00e4uber, Philipp",
+    "affiliation": null
+   },
+   {
+    "name": "Utschick, Wolfgang",
+    "affiliation": null
+   },
+   {
+    "name": "Botsch, Michael",
+    "affiliation": null
+   }
+  ],
+  "keywords": [
+   "vehicle dynamics",
+   "localization",
+   "state estimation",
+   "Inertial measurement units"
+  ],
+  "version": "v1",
+  "references": [
+   "@misc{kalyanasundaram2025uncertaintyawarehybridmachinelearning,       title={Uncertainty-Aware Hybrid Machine Learning in Virtual Sensors for Vehicle Sideslip Angle Estimation},        author={Abinav Kalyanasundaram and Karthikeyan Chandra Sekaran and Philipp Stauber and Michael Lange and Wolfgang Utschick and Michael Botsch},       year={2025},       eprint={2504.06105},       archivePrefix={arXiv},       primaryClass={cs.RO},       url={https://arxiv.org/abs/2504.06105},  }"
+  ],
+  "language": "eng",
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  },
+  "meeting": {
+   "title": "IEEE INTELLIGENT VEHICLES SYMPOSIUM",
+   "acronym": "IV",
+   "dates": "June 2025",
+   "place": "Romania",
+   "url": "https://ieee-iv.org/2025/"
+  },
+  "license": {
+   "id": "cc-by-4.0"
+  },
+  "grants": [
+   {
+    "code": "13FH7I13IA",
+    "internal_id": "04pz7b180::13FH7I13IA",
+    "funder": {
+     "name": "Federal Ministry of Education and Research"
+    }
+   }
+  ],
+  "relations": {
+   "version": [
+    {
+     "index": 0,
+     "is_last": true,
+     "parent": {
+      "pid_type": "recid",
+      "pid_value": "15270059"
+     }
+    }
+   ]
+  }
+ },
+ "files": [
+  {
+   "id": "54209325-7abc-46ad-9af1-3bea208aaa43",
+   "key": "Recording_7_ReVSTED.csv",
+   "size": 23284187,
+   "checksum": "md5:fdb54a7af1e360e4bede4e2d3a3a1532",
+   "links": {
+    "self": "https://zenodo.org/api/records/15270060/files/Recording_7_ReVSTED.csv/content"
+   }
+  },
+  {
+   "id": "6e484623-5565-4ea6-8e8d-679b6d16a18c",
+   "key": "Recording_6_ReVSTED.csv",
+   "size": 109237483,
+   "checksum": "md5:e06356279a610f5ddd7be1632db978f4",
+   "links": {
+    "self": "https://zenodo.org/api/records/15270060/files/Recording_6_ReVSTED.csv/content"
+   }
+  },
+  {
+   "id": "e412eed7-a3eb-4d56-90c8-566f3508f524",
+   "key": "Recording_3_ReVSTED.csv",
+   "size": 64692162,
+   "checksum": "md5:fb0678ce885c9468a4be04577ef831fb",
+   "links": {
+    "self": "https://zenodo.org/api/records/15270060/files/Recording_3_ReVSTED.csv/content"
+   }
+  },
+  {
+   "id": "bdff1da3-7893-4654-a986-00c9e6377022",
+   "key": "Recording_1_ReVSTED.csv",
+   "size": 28040535,
+   "checksum": "md5:8edca591e38b362d022418fc3fe75aa4",
+   "links": {
+    "self": "https://zenodo.org/api/records/15270060/files/Recording_1_ReVSTED.csv/content"
+   }
+  },
+  {
+   "id": "581cb72d-f18a-4c08-a303-75076850f4a9",
+   "key": "Recording_4_ReVSTED.csv",
+   "size": 152830145,
+   "checksum": "md5:d1a5021116bc6c17e3ca50234573fcf7",
+   "links": {
+    "self": "https://zenodo.org/api/records/15270060/files/Recording_4_ReVSTED.csv/content"
+   }
+  },
+  {
+   "id": "52b61612-22a9-4df0-807f-887d749d7cd6",
+   "key": "Recording_5_ReVSTED.csv",
+   "size": 103277732,
+   "checksum": "md5:e1110ef2171356d73c18e7a925e2a193",
+   "links": {
+    "self": "https://zenodo.org/api/records/15270060/files/Recording_5_ReVSTED.csv/content"
+   }
+  },
+  {
+   "id": "d2bbc489-bdef-4cba-b83f-da7ce21f71ee",
+   "key": "Recording_2_ReVSTED.csv",
+   "size": 50118075,
+   "checksum": "md5:dd71e8cf9fecd551c5b7db9bb5b39e74",
+   "links": {
+    "self": "https://zenodo.org/api/records/15270060/files/Recording_2_ReVSTED.csv/content"
+   }
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "comparison": "Method 5_sn93_test1",
+    "unit": "kPa",
+    "baseline_rmse": 14.104923587897803,
+    "candidate_rmse": 14.10491339324043,
+    "reduction_percent": 7.227729600568089e-05,
+    "passed": false,
+    "train": [
+      "Method 4_sn93_test2",
+      "Method 2_sn93_test3",
+      "Method 3_sn93_test4"
+    ],
+    "params_SI": [
+      43183.661045168854,
+      0.00753855390112647,
+      0.021259319106489042
+    ],
+    "force_N": 8133.786843954049,
+    "force_error_N": 0.006701094595882751,
+    "gradient": 82010.75427517868,
+    "analytic_fd": 82010.51402875237
+  },
+  {
+    "comparison": "Method 4_sn93_test2",
+    "unit": "kPa",
+    "baseline_rmse": 1.3822211375714197,
+    "candidate_rmse": 1.3822343580985657,
+    "reduction_percent": -0.0009564697562959163,
+    "passed": false,
+    "train": [
+      "Method 5_sn93_test1",
+      "Method 2_sn93_test3",
+      "Method 3_sn93_test4"
+    ],
+    "params_SI": [
+      44352.26762832182,
+      0.005195564223567328,
+      0.18730398559635214
+    ],
+    "force_N": 9173.77250532963,
+    "force_error_N": 0.010144842324734782,
+    "gradient": 62662.285155758764,
+    "analytic_fd": 62661.94097042899
+  },
+  {
+    "comparison": "Method 2_sn93_test3",
+    "unit": "kPa",
+    "baseline_rmse": 6.458046832463031,
+    "candidate_rmse": 6.458065128723732,
+    "reduction_percent": -0.0002833095078999605,
+    "passed": false,
+    "train": [
+      "Method 5_sn93_test1",
+      "Method 4_sn93_test2",
+      "Method 3_sn93_test4"
+    ],
+    "params_SI": [
+      44907.508975365046,
+      0.0046112462686639126,
+      0.2583590603307893
+    ],
+    "force_N": 9503.831666387428,
+    "force_error_N": 0.011592201928579016,
+    "gradient": 56876.327654293134,
+    "analytic_fd": 56875.93754464615
+  },
+  {
+    "comparison": "Method 3_sn93_test4",
+    "unit": "kPa",
+    "baseline_rmse": 7.012424106564393,
+    "candidate_rmse": 7.012434531626314,
+    "reduction_percent": -0.00014866559356044946,
+    "passed": false,
+    "train": [
+      "Method 5_sn93_test1",
+      "Method 4_sn93_test2",
+      "Method 2_sn93_test3"
+    ],
+    "params_SI": [
+      44947.286288878764,
+      0.004543398401113851,
+      0.11932992310817415
+    ],
+    "force_N": 9537.375072698858,
+    "force_error_N": 0.011777262969189906,
+    "gradient": 56141.00875776248,
+    "analytic_fd": 56140.61272081017
+  }
+]

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Cite the software version and relevant upstream datasets separately."
+title: "VehPhys: A Vehicle Dynamics Library for Physics-Based Design and Simulation"
+version: "1.3.0"
+type: software
+license: MIT
+authors:
+  - family-names: "Dong"
+    given-names: "Haoxuan"
+    email: "donghaox@foxmail.com"
+    affiliation: "Department of the Built Environment, National University of Singapore"

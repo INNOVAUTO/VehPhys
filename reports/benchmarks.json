@@ -1,0 +1,107 @@
+{
+  "rule": "Relative RMSE reduction strictly greater than 5% for each comparison",
+  "scope": "Retrospective, individual metrics only. No cross-vehicle acceptance.",
+  "comparisons": [
+    {
+      "comparison": "D01 file 6 vs fixed 1:16 steering ratio",
+      "unit": "rad/s",
+      "baseline_rmse": 0.0246944784054815,
+      "candidate_rmse": 0.004051625105161536,
+      "reduction_percent": 83.59299176668503,
+      "passed": true
+    },
+    {
+      "comparison": "D01 file 7 vs fixed 1:16 steering ratio",
+      "unit": "rad/s",
+      "baseline_rmse": 0.05061507174833877,
+      "candidate_rmse": 0.01836773417014496,
+      "reduction_percent": 63.71093918137574,
+      "passed": true
+    },
+    {
+      "comparison": "L01 file 7 vs coast",
+      "unit": "m/s",
+      "baseline_rmse": 0.9916799091272263,
+      "candidate_rmse": 0.6816854159300936,
+      "reduction_percent": 31.259531462118424,
+      "passed": true
+    },
+    {
+      "comparison": "L01 file 7 vs persistence",
+      "unit": "m/s",
+      "baseline_rmse": 1.0199654037665964,
+      "candidate_rmse": 0.6816854159300936,
+      "reduction_percent": 33.16582960434539,
+      "passed": true
+    },
+    {
+      "comparison": "method_Method 1_test_6 vs default parameters",
+      "unit": "kPa",
+      "baseline_rmse": 6.143284613576632,
+      "candidate_rmse": 5.304852658611825,
+      "reduction_percent": 13.64794255359545,
+      "passed": true
+    },
+    {
+      "comparison": "method_Method 1_test_6 inverse vs default parameters",
+      "unit": "mm",
+      "baseline_rmse": 10.345857257038192,
+      "candidate_rmse": 8.618224093274394,
+      "reduction_percent": 16.698791804695595,
+      "passed": true
+    },
+    {
+      "comparison": "method_Method 2_test_4 vs default parameters",
+      "unit": "kPa",
+      "baseline_rmse": 196.9543715394246,
+      "candidate_rmse": 12.834815678538643,
+      "reduction_percent": 93.48335577513724,
+      "passed": true
+    },
+    {
+      "comparison": "method_Method 2_test_4 inverse vs default parameters",
+      "unit": "mm",
+      "baseline_rmse": 296.3683627446999,
+      "candidate_rmse": 2.651626735287844,
+      "reduction_percent": 99.10529359114757,
+      "passed": true
+    },
+    {
+      "comparison": "Method 5_sn93_test1 vs default parameters",
+      "unit": "kPa",
+      "baseline_rmse": 28.822645146560674,
+      "candidate_rmse": 14.104923587897801,
+      "reduction_percent": 51.06304950092028,
+      "passed": true
+    },
+    {
+      "comparison": "Method 4_sn93_test2 vs default parameters",
+      "unit": "kPa",
+      "baseline_rmse": 17.805479818337137,
+      "candidate_rmse": 1.3822211375714206,
+      "reduction_percent": 92.23710255677622,
+      "passed": true
+    },
+    {
+      "comparison": "Method 2_sn93_test3 vs default parameters",
+      "unit": "kPa",
+      "baseline_rmse": 14.233890358080124,
+      "candidate_rmse": 6.458046832463032,
+      "reduction_percent": 54.62908122797921,
+      "passed": true
+    },
+    {
+      "comparison": "Method 3_sn93_test4 vs default parameters",
+      "unit": "kPa",
+      "baseline_rmse": 13.865118965125124,
+      "candidate_rmse": 7.012424106564392,
+      "reduction_percent": 49.423988901914846,
+      "passed": true
+    }
+  ],
+  "unassessed": [
+    "File 6 braking: no windows",
+    "D03: different speed inputs from D01",
+    "Special vehicles: no matched field benchmark"
+  ]
+}

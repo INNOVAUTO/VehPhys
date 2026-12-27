@@ -1,0 +1,198 @@
+[
+  {
+    "name": "win-64/pychrono-8.0.0-py39_0.tar.bz2",
+    "version": "8.0.0",
+    "labels": [
+      "release"
+    ],
+    "depends": [
+      "eigen 3.4.0",
+      "glew >=2.1.0,<2.2.0a0",
+      "glfw",
+      "irrlicht >=1.8.5,<1.9.0a0",
+      "mkl 2020.0.0",
+      "numpy >=1.24.0",
+      "numpy >=1.24.1,<2.0a0",
+      "python >=3.9,<3.10.0a0",
+      "python_abi 3.9.* *_cp39",
+      "pythonocc-core 7.4.0"
+    ],
+    "size": 310225220,
+    "sha256": "54ac79a6959e5b1bf2a33bff4862be2c3f2c4fe9997d1f6d796bfa8274dc8fdf"
+  },
+  {
+    "name": "win-64/pychrono-8.0.0-py38_0.tar.bz2",
+    "version": "8.0.0",
+    "labels": [
+      "release"
+    ],
+    "depends": [
+      "eigen 3.4.0",
+      "glew >=2.1.0,<2.2.0a0",
+      "glfw",
+      "irrlicht >=1.8.5,<1.9.0a0",
+      "mkl 2020.0.0",
+      "numpy >=1.24.0",
+      "numpy >=1.24.1,<2.0a0",
+      "python >=3.8,<3.9.0a0",
+      "python_abi 3.8.* *_cp38",
+      "pythonocc-core 7.4.0"
+    ],
+    "size": 310471748,
+    "sha256": "3e5f9302fcf9428ff5f7273ffa7c36e86d02d6f17e6ea8d7c11b50984e248d05"
+  },
+  {
+    "name": "win-64/pychrono-8.0.0-py310_0.tar.bz2",
+    "version": "8.0.0",
+    "labels": [
+      "release"
+    ],
+    "depends": [
+      "eigen 3.4.0",
+      "glew >=2.1.0,<2.2.0a0",
+      "glfw",
+      "irrlicht >=1.8.5,<1.9.0a0",
+      "mkl 2020.0.0",
+      "numpy >=1.24.0",
+      "numpy >=1.24.1,<2.0a0",
+      "python >=3.10,<3.11.0a0",
+      "python_abi 3.10.* *_cp310"
+    ],
+    "size": 310538023,
+    "sha256": "e1c5ab604d09a592a18c66998660c7b813b7f28f772f48037687826c3ec35cd5"
+  },
+  {
+    "name": "win-64/pychrono-9.0.0-py38_4852.tar.bz2",
+    "version": "9.0.0",
+    "labels": [
+      "release"
+    ],
+    "depends": [
+      "eigen 3.4.0",
+      "glew >=2.1.0,<2.2.0a0",
+      "glfw >=3.4,<4.0a0",
+      "irrlicht >=1.8.5,<1.9.0a0",
+      "mkl 2020.0.0",
+      "numpy >=1.24.0",
+      "numpy >=1.24.4,<2.0a0",
+      "python >=3.8,<3.9.0a0",
+      "python_abi 3.8.* *_cp38",
+      "pythonocc-core 7.4.0"
+    ],
+    "size": 489938847,
+    "sha256": "8276a7fc5549eabf590b12128af771907517fc4d3789f7d1cc24f1b6173fd253"
+  },
+  {
+    "name": "win-64/pychrono-9.0.0-py39_4852.tar.bz2",
+    "version": "9.0.0",
+    "labels": [
+      "release"
+    ],
+    "depends": [
+      "eigen 3.4.0",
+      "glew >=2.1.0,<2.2.0a0",
+      "glfw >=3.4,<4.0a0",
+      "irrlicht >=1.8.5,<1.9.0a0",
+      "mkl 2020.0.0",
+      "numpy >=1.24.0",
+      "numpy >=1.26.4,<2.0a0",
+      "python >=3.9,<3.10.0a0",
+      "python_abi 3.9.* *_cp39",
+      "pythonocc-core 7.4.0"
+    ],
+    "size": 489761536,
+    "sha256": "d1bc47f5fe05a6e63f6000b4e72188d3cbd9ad7f1c6f04f91c8da3447dfc87e5"
+  },
+  {
+    "name": "win-64/pychrono-9.0.0-py310_4852.tar.bz2",
+    "version": "9.0.0",
+    "labels": [
+      "release"
+    ],
+    "depends": [
+      "eigen 3.4.0",
+      "glew >=2.1.0,<2.2.0a0",
+      "glfw >=3.4,<4.0a0",
+      "irrlicht >=1.8.5,<1.9.0a0",
+      "mkl 2020.0.0",
+      "numpy >=1.24.0",
+      "numpy >=1.26.4,<2.0a0",
+      "python >=3.10,<3.11.0a0",
+      "python_abi 3.10.* *_cp310"
+    ],
+    "size": 490056331,
+    "sha256": "45364ca979a53072914445b8cabdfa085757e6ca82dbb79ed9875ffed2d5a375"
+  },
+  {
+    "name": "win-64/pychrono-10.0.0-py312h418371c_0.conda",
+    "version": "10.0.0",
+    "labels": [
+      "release"
+    ],
+    "depends": [
+      "cuda-nvrtc >=12.8.93,<13.0a0",
+      "cuda-runtime",
+      "cuda-version 12.8",
+      "cuda-version >=12.8,<13",
+      "eigen 3.4.0",
+      "glew >=2.3.0,<2.4.0a0",
+      "glfw >=3.4,<4.0a0",
+      "irrlicht >=1.8.5,<1.9.0a0",
+      "libcublas >=12.8.4.1,<13.0a0",
+      "libcurand >=10.3.9.90,<11.0a0",
+      "libcusparse >=12.5.8.93,<13.0a0",
+      "libnpp >=12.3.3.100,<13.0a0",
+      "mkl 2025.2.0",
+      "mkl >=2025.2.0,<2026.0a0",
+      "numpy >=1.23,<3",
+      "openmpi",
+      "python >=3.12,<3.13.0a0",
+      "python_abi 3.12.* *_cp312",
+      "tinyxml2",
+      "ucrt >=10.0.20348.0",
+      "urdfdom >=5.1.0,<5.2.0a0",
+      "urdfdom_headers >=2.1.0,<3.0a0",
+      "vc >=14.3,<15",
+      "vc14_runtime >=14.44.35208",
+      "yaml >=0.2.5,<0.3.0a0"
+    ],
+    "size": 527155156,
+    "sha256": "8429923678c714c8b49f0a04c92990b1002457396c0765cfc250ac46fa34d92e"
+  },
+  {
+    "name": "win-64/pychrono-10.0.0-py313h418371c_0.conda",
+    "version": "10.0.0",
+    "labels": [
+      "release"
+    ],
+    "depends": [
+      "cuda-nvrtc >=12.8.93,<13.0a0",
+      "cuda-runtime",
+      "cuda-version 12.8",
+      "cuda-version >=12.8,<13",
+      "eigen 3.4.0",
+      "glew >=2.3.0,<2.4.0a0",
+      "glfw >=3.4,<4.0a0",
+      "irrlicht >=1.8.5,<1.9.0a0",
+      "libcublas >=12.8.4.1,<13.0a0",
+      "libcurand >=10.3.9.90,<11.0a0",
+      "libcusparse >=12.5.8.93,<13.0a0",
+      "libnpp >=12.3.3.100,<13.0a0",
+      "mkl 2025.2.0",
+      "mkl >=2025.2.0,<2026.0a0",
+      "numpy >=1.23,<3",
+      "openmpi",
+      "python >=3.13,<3.14.0a0",
+      "python_abi 3.13.* *_cp313",
+      "tinyxml2",
+      "ucrt >=10.0.20348.0",
+      "urdfdom >=5.1.0,<5.2.0a0",
+      "urdfdom_headers >=2.1.0,<3.0a0",
+      "vc >=14.3,<15",
+      "vc14_runtime >=14.44.35208",
+      "yaml >=0.2.5,<0.3.0a0"
+    ],
+    "size": 527598546,
+    "sha256": "3f1c10d3a6ab162a099ed7a96fad8ddf2c97a7cd295093848406db5caa51669b"
+  }
+]

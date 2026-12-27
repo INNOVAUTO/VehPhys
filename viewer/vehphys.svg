@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" role="img" aria-label="VehPhys">
+<title>VehPhys</title><desc>A curved test track forms a V with a split lane and a vermilion reference point.</desc>
+<rect width="96" height="96" rx="24" fill="#0a2435"/>
+<path fill="#46e4c2" d="M11 25h17l16 37q4 10 9 0l9-20q5-11 17-11h7L66 70Q60 81 48 81T30 70Z"/>
+<path fill="#f7fbfa" d="M35 25h11l5 12 7-15h11L51 57Z"/>
+<circle cx="79" cy="19" r="6.5" fill="#ff8856"/>
+<text x="114" y="67" fill="#102e41" font-family="Segoe UI,Arial,sans-serif" font-weight="750" letter-spacing="-2.6" font-size="59">Veh<tspan fill="#087c73">Phys</tspan></text></svg>

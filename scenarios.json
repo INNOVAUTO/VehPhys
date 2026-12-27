@@ -1,0 +1,978 @@
+{
+  "schema_version": "0.1-draft",
+  "status": "design_requirements_only",
+  "model_catalog": "catalog.json",
+  "notes": "实验需求下界，candidate_components 为候选部件或模型，通常还要组合扩展。能力匹配仅供选型，不能证明物理精度、已实现或可通行。",
+  "capabilities": {
+    "flat": "平路前滚",
+    "force_limit": "附着合力边界",
+    "per_wheel": "逐轮接触采样",
+    "spin": "轮速动力学",
+    "water_film": "水膜承载与失接触",
+    "road_3d": "三维路面切向及法向",
+    "normal_load": "动态轮荷",
+    "profile": "空间路面高程",
+    "suspension": "簧上与簧下响应",
+    "body_wind": "车体相对风载与力矩",
+    "roll": "车身侧倾",
+    "wet_law": "湿路随速和纹理标定",
+    "pose": "平面位姿与轨迹",
+    "reverse": "有符号倒车",
+    "payload": "载重、惯量和质心变化",
+    "pavement_history": "累计载荷与铺面演变",
+    "articulation": "铰接几何或关节",
+    "multi_steer": "多轮转向与执行器",
+    "sensor_mask": "传感失效与时间戳",
+    "grade": "纵坡重力分量",
+    "brake_heat": "制动功率与热状态",
+    "rolling_map": "分路面滚阻",
+    "soil": "轮土或履带土壤接触",
+    "history": "地形状态可写与复驶",
+    "ice_law": "冰雪界面温度及滑速模型",
+    "snow": "雪层压实与推雪阻力",
+    "tow": "拖曳与雪橇阻力",
+    "cold_power": "低温功率与能量边界",
+    "seasonal_ground": "冻融地基与季节几何",
+    "ice_structure": "独立冰盖结构与水体评估",
+    "lighting": "光照与阴影",
+    "layers": "分层材料与穿透",
+    "mesh": "三维障碍与底盘几何",
+    "contact_events": "接触建立、丢失与重置",
+    "variable_g": "重力驱动车体和介质",
+    "thermal": "热环境与热状态",
+    "rocker_bogie": "摇臂转向架约束",
+    "gravity_field": "空间变化的引力与自转",
+    "flight": "弹道与冲击动力学"
+  },
+  "design_targets": {
+    "K03": [
+      "pose",
+      "reverse"
+    ],
+    "D01": [],
+    "D03": [
+      "flat",
+      "force_limit",
+      "pose"
+    ],
+    "W02": [
+      "flat",
+      "force_limit",
+      "per_wheel",
+      "spin",
+      "pose"
+    ]
+  },
+  "profiles": [
+    {
+      "id": "P01",
+      "group": "铺装道路",
+      "name": "干燥平直沥青或水泥混凝土",
+      "objective": "前滚转向与均匀附着饱和",
+      "features": [
+        "车速",
+        "路面纹理",
+        "轮胎温压",
+        "实测等效附着"
+      ],
+      "requires": [
+        "flat",
+        "force_limit"
+      ],
+      "candidate_components": [
+        "D03",
+        "W02"
+      ],
+      "test": "固定轮胎换路面，比较横摆与轴力利用率",
+      "checks": [
+        "E01"
+      ],
+      "refs": [
+        "R85",
+        "R80"
+      ]
+    },
+    {
+      "id": "P02",
+      "group": "铺装道路",
+      "name": "湿路、标线、井盖与修补带",
+      "objective": "左右轮跨低附着带制动",
+      "features": [
+        "轮迹",
+        "补丁边界",
+        "逐轮附着",
+        "轮速"
+      ],
+      "requires": [
+        "flat",
+        "force_limit",
+        "per_wheel",
+        "spin"
+      ],
+      "candidate_components": [
+        "W02"
+      ],
+      "test": "相同轮端扭矩左右镜像，偏航增量反号",
+      "checks": [
+        "E02"
+      ],
+      "refs": [
+        "R85",
+        "R86"
+      ]
+    },
+    {
+      "id": "P03",
+      "group": "铺装道路",
+      "name": "暴雨、车辙积水与排水不良",
+      "objective": "水滑导致接触力衰减",
+      "features": [
+        "水膜深度",
+        "胎纹",
+        "胎压",
+        "轮速",
+        "排水条件"
+      ],
+      "requires": [
+        "per_wheel",
+        "water_film"
+      ],
+      "candidate_components": [
+        "W02",
+        "V05"
+      ],
+      "test": "扫水深与速度，对照实测接地力和失效区",
+      "checks": [
+        "E03"
+      ],
+      "refs": [
+        "R86"
+      ]
+    },
+    {
+      "id": "P04",
+      "group": "铺装道路",
+      "name": "山路、匝道与高速坡顶",
+      "objective": "曲率和横坡耦合",
+      "features": [
+        "道路法向",
+        "坡度",
+        "超高",
+        "曲率",
+        "速度"
+      ],
+      "requires": [
+        "road_3d",
+        "normal_load"
+      ],
+      "candidate_components": [
+        "V06",
+        "V05"
+      ],
+      "test": "同半径反向横坡比较法向力和侧向需求",
+      "checks": [
+        "E04"
+      ],
+      "refs": [
+        "R08",
+        "R72"
+      ]
+    },
+    {
+      "id": "P05",
+      "group": "铺装道路",
+      "name": "桥接缝、坑洼、石块铺面和减速带",
+      "objective": "跨障与轮跳",
+      "features": [
+        "双轮迹高程",
+        "相干性",
+        "接触包络",
+        "悬架参数"
+      ],
+      "requires": [
+        "profile",
+        "suspension"
+      ],
+      "candidate_components": [
+        "V04",
+        "V05"
+      ],
+      "test": "固定空间波长改变速度，比较轮荷与车身频谱",
+      "checks": [
+        "E05"
+      ],
+      "refs": [
+        "R73",
+        "R87",
+        "R11"
+      ]
+    },
+    {
+      "id": "P06",
+      "group": "铺装道路",
+      "name": "桥面横风或隧道出口",
+      "objective": "阵风对高侧面积车的影响",
+      "features": [
+        "风矢量",
+        "车速",
+        "气动中心",
+        "遮挡边界"
+      ],
+      "requires": [
+        "body_wind",
+        "roll"
+      ],
+      "candidate_components": [
+        "W03",
+        "V05"
+      ],
+      "test": "反转侧风，比较横摆与侧倾增量",
+      "checks": [
+        "E06"
+      ],
+      "refs": [
+        "R36",
+        "R12"
+      ]
+    },
+    {
+      "id": "P07",
+      "group": "铺装道路",
+      "name": "透水沥青、刻槽混凝土与抛光车辙",
+      "objective": "纹理和排水对湿路力曲线的影响",
+      "features": [
+        "纹理指标",
+        "渗排水",
+        "磨耗",
+        "轮迹与胎纹"
+      ],
+      "requires": [
+        "wet_law",
+        "per_wheel"
+      ],
+      "candidate_components": [
+        "W02"
+      ],
+      "test": "分车速与磨耗测湿干差，不自动推断水滑",
+      "checks": [
+        "E03"
+      ],
+      "refs": [
+        "R85",
+        "R86"
+      ]
+    },
+    {
+      "id": "H01",
+      "group": "港口与重载场站",
+      "name": "平整堆场牵引车单车低速对位",
+      "objective": "前后切换的几何可达性",
+      "features": [
+        "后轴轨迹",
+        "等效轮角",
+        "车体外廓",
+        "目标位姿"
+      ],
+      "requires": [
+        "pose",
+        "reverse"
+      ],
+      "candidate_components": [
+        "K03"
+      ],
+      "test": "仅评估无挂车单车的末端位姿和扫掠路径",
+      "checks": [
+        "E07"
+      ],
+      "refs": [
+        "R89",
+        "R06"
+      ]
+    },
+    {
+      "id": "H02",
+      "group": "港口与重载场站",
+      "name": "集装箱码头重载转弯和制动",
+      "objective": "装卸后转向稳定与轮荷",
+      "features": [
+        "箱重与偏置",
+        "轮距",
+        "双胎",
+        "转向模式",
+        "铺面接缝"
+      ],
+      "requires": [
+        "payload",
+        "roll",
+        "normal_load",
+        "per_wheel"
+      ],
+      "candidate_components": [
+        "V05",
+        "A05",
+        "W03"
+      ],
+      "test": "同轨迹空载与偏载对照，比较轮荷下界和侧倾",
+      "checks": [
+        "E08"
+      ],
+      "refs": [
+        "R88",
+        "R13"
+      ]
+    },
+    {
+      "id": "H03",
+      "group": "港口与重载场站",
+      "name": "固定轮迹、联锁块铺面与轨槽",
+      "objective": "反复通行后路面变化",
+      "features": [
+        "累计轴载",
+        "接缝高差",
+        "结构挠度",
+        "轮迹重叠"
+      ],
+      "requires": [
+        "pavement_history",
+        "profile",
+        "suspension"
+      ],
+      "candidate_components": [
+        "V05",
+        "V09"
+      ],
+      "test": "养护前后同测线对照冲击和永久变形",
+      "checks": [
+        "E05",
+        "E08"
+      ],
+      "refs": [
+        "R88",
+        "R87"
+      ]
+    },
+    {
+      "id": "H04",
+      "group": "港口与重载场站",
+      "name": "港区牵引车带半挂倒靠",
+      "objective": "挂车扫掠和折叠风险",
+      "features": [
+        "铰点偏置",
+        "挂车轴距",
+        "轮角延迟",
+        "箱体外廓"
+      ],
+      "requires": [
+        "articulation",
+        "reverse",
+        "pose"
+      ],
+      "candidate_components": [
+        "A01",
+        "A02"
+      ],
+      "test": "对位误差、最大铰角和尾部扫掠包络",
+      "checks": [
+        "E07"
+      ],
+      "refs": [
+        "R15",
+        "R16",
+        "R89"
+      ]
+    },
+    {
+      "id": "H05",
+      "group": "港口与重载场站",
+      "name": "自动化码头多轮转向运输车",
+      "objective": "低速横移、对位及装卸区交互",
+      "features": [
+        "转向拓扑",
+        "轮角同步",
+        "定位盲区",
+        "停靠窗口"
+      ],
+      "requires": [
+        "multi_steer",
+        "sensor_mask",
+        "pose"
+      ],
+      "candidate_components": [
+        "K06",
+        "W05",
+        "A05"
+      ],
+      "test": "单轮角滞后对蟹行误差与轮胎擦滑的影响",
+      "checks": [
+        "E07",
+        "E11"
+      ],
+      "refs": [
+        "R13",
+        "R89"
+      ]
+    },
+    {
+      "id": "M01",
+      "group": "矿山",
+      "name": "露天矿重载持续下坡",
+      "objective": "缓速器、再生和机械制动分配",
+      "features": [
+        "坡度序列",
+        "载重",
+        "挡位",
+        "热容量",
+        "制动功率图"
+      ],
+      "requires": [
+        "grade",
+        "payload",
+        "brake_heat"
+      ],
+      "candidate_components": [
+        "L01",
+        "L03",
+        "A05"
+      ],
+      "test": "对照空重载的势能差、制动能量与温升",
+      "checks": [
+        "E09"
+      ],
+      "refs": [
+        "R90",
+        "R30"
+      ]
+    },
+    {
+      "id": "M02",
+      "group": "矿山",
+      "name": "露天矿碎石搓板路与车辙",
+      "objective": "滚阻和悬架冲击",
+      "features": [
+        "不平度",
+        "压实度",
+        "挠度",
+        "载荷与车速"
+      ],
+      "requires": [
+        "profile",
+        "suspension",
+        "rolling_map"
+      ],
+      "candidate_components": [
+        "V05",
+        "A05"
+      ],
+      "test": "分离坡阻和滚阻，比较能耗及轮荷波动",
+      "checks": [
+        "E05",
+        "E09"
+      ],
+      "refs": [
+        "R91",
+        "R87"
+      ]
+    },
+    {
+      "id": "M03",
+      "group": "矿山",
+      "name": "洒水或雨后矿区便道",
+      "objective": "松软表层反复碾压",
+      "features": [
+        "含水率",
+        "层厚",
+        "剪切位移",
+        "土基强度与车辙"
+      ],
+      "requires": [
+        "soil",
+        "history"
+      ],
+      "candidate_components": [
+        "V10",
+        "B06"
+      ],
+      "test": "复驶与新土并列，测沉陷、滑转、净牵引",
+      "checks": [
+        "E10"
+      ],
+      "refs": [
+        "R28",
+        "R91",
+        "R99"
+      ]
+    },
+    {
+      "id": "M04",
+      "group": "矿山",
+      "name": "地下矿巷与铰接装载机",
+      "objective": "无卫星定位下的弯道通过",
+      "features": [
+        "巷道几何",
+        "障碍",
+        "铰角",
+        "里程计漂移",
+        "定位延迟"
+      ],
+      "requires": [
+        "articulation",
+        "sensor_mask"
+      ],
+      "candidate_components": [
+        "A06"
+      ],
+      "test": "同开环动作关闭定位，分查真值与估计误差",
+      "checks": [
+        "E11"
+      ],
+      "refs": [
+        "R92",
+        "R108"
+      ]
+    },
+    {
+      "id": "M05",
+      "group": "矿山",
+      "name": "露天矿回头弯与卸载台边缘",
+      "objective": "高质心车辆的横坡转向",
+      "features": [
+        "横坡",
+        "纵坡",
+        "折线坡顶",
+        "边界",
+        "质心与载荷偏移"
+      ],
+      "requires": [
+        "road_3d",
+        "roll",
+        "payload",
+        "normal_load"
+      ],
+      "candidate_components": [
+        "V05",
+        "A05"
+      ],
+      "test": "同弯道空重载对照内侧轮荷与侧倾，独立标记边缘",
+      "checks": [
+        "E04",
+        "E08"
+      ],
+      "refs": [
+        "R90",
+        "R12"
+      ]
+    },
+    {
+      "id": "I01",
+      "group": "极地与冻融",
+      "name": "黑冰、无水膜冰面与压实雪路",
+      "objective": "冰雪界面附着变化",
+      "features": [
+        "表面温度",
+        "液态水",
+        "粗糙度",
+        "滑速",
+        "胎面"
+      ],
+      "requires": [
+        "ice_law",
+        "per_wheel"
+      ],
+      "candidate_components": [
+        "W02",
+        "V05"
+      ],
+      "test": "温度和滑速分组留出，比较滑移力曲线",
+      "checks": [
+        "E12"
+      ],
+      "refs": [
+        "R93",
+        "R94"
+      ]
+    },
+    {
+      "id": "I02",
+      "group": "极地与冻融",
+      "name": "深雪、风积雪和雪地履带",
+      "objective": "压雪、推雪与托底",
+      "features": [
+        "雪层厚度",
+        "密度",
+        "硬度",
+        "底层与离地间隙"
+      ],
+      "requires": [
+        "snow",
+        "history"
+      ],
+      "candidate_components": [
+        "B06",
+        "V10"
+      ],
+      "test": "新雪与复驶比较雪槽、牵引及托底事件",
+      "checks": [
+        "E10",
+        "E12"
+      ],
+      "refs": [
+        "R94"
+      ]
+    },
+    {
+      "id": "I03",
+      "group": "极地与冻融",
+      "name": "南极牵引车与雪橇列车",
+      "objective": "寒区牵引需求和续航",
+      "features": [
+        "雪温",
+        "雪强度",
+        "橇重",
+        "牵引点",
+        "动力限值"
+      ],
+      "requires": [
+        "snow",
+        "tow",
+        "cold_power"
+      ],
+      "candidate_components": [
+        "B06",
+        "L03"
+      ],
+      "test": "同路线改橇载，对照牵引力与单位里程能耗",
+      "checks": [
+        "E12"
+      ],
+      "refs": [
+        "R95",
+        "R98"
+      ]
+    },
+    {
+      "id": "I04",
+      "group": "极地与冻融",
+      "name": "冻土路基与融沉带",
+      "objective": "季节几何改变和基层软化",
+      "features": [
+        "冻融阶段",
+        "沉降图",
+        "含水率",
+        "承载测试"
+      ],
+      "requires": [
+        "profile",
+        "seasonal_ground"
+      ],
+      "candidate_components": [
+        "V05",
+        "V10"
+      ],
+      "test": "固定里程定位比较季节高程与轮荷",
+      "checks": [
+        "E05",
+        "E10"
+      ],
+      "refs": [
+        "R97"
+      ]
+    },
+    {
+      "id": "I05",
+      "group": "极地与冻融",
+      "name": "湖河或海面浮冰冰路",
+      "objective": "冰盖承载与移动荷载的耦合边界",
+      "features": [
+        "冰况勘测",
+        "裂隙",
+        "边界",
+        "外部冰盖评估结果"
+      ],
+      "requires": [
+        "ice_structure"
+      ],
+      "candidate_components": [
+        "V09"
+      ],
+      "test": "无专业评估仅报未知，禁止给出放行结论",
+      "checks": [
+        "E13"
+      ],
+      "refs": [
+        "R96"
+      ]
+    },
+    {
+      "id": "I06",
+      "group": "极地与冻融",
+      "name": "吹雪、白化与极夜作业",
+      "objective": "低对比度下的定位和控制退化",
+      "features": [
+        "照明",
+        "能见度",
+        "风速",
+        "积雪漂移",
+        "观测延迟"
+      ],
+      "requires": [
+        "lighting",
+        "sensor_mask"
+      ],
+      "candidate_components": [
+        "K03",
+        "W02"
+      ],
+      "test": "同一雪地真值轨迹回放，对照估计漂移与失效时刻",
+      "checks": [
+        "E11"
+      ],
+      "refs": [
+        "R94",
+        "R109"
+      ]
+    },
+    {
+      "id": "F01",
+      "group": "其他自然地面",
+      "name": "沙丘、松砂与砾石过渡",
+      "objective": "爬坡牵引与沉陷",
+      "features": [
+        "粒径",
+        "密度",
+        "坡角",
+        "轮齿",
+        "接地压强"
+      ],
+      "requires": [
+        "soil",
+        "grade",
+        "history"
+      ],
+      "candidate_components": [
+        "V10",
+        "B06"
+      ],
+      "test": "相同坡度改变初始密度，比较牵引和车辙",
+      "checks": [
+        "E10"
+      ],
+      "refs": [
+        "R28",
+        "R99"
+      ]
+    },
+    {
+      "id": "F02",
+      "group": "其他自然地面",
+      "name": "林地、农田、草皮和泥泞双层土",
+      "objective": "湿软表层剪切与硬底接触",
+      "features": [
+        "分层强度",
+        "含水率",
+        "根系或覆盖层",
+        "车辙深度"
+      ],
+      "requires": [
+        "soil",
+        "layers",
+        "history"
+      ],
+      "candidate_components": [
+        "V10",
+        "B06"
+      ],
+      "test": "按地块和天气留出，测重复通行差异",
+      "checks": [
+        "E10"
+      ],
+      "refs": [
+        "R28",
+        "R110"
+      ]
+    },
+    {
+      "id": "F03",
+      "group": "其他自然地面",
+      "name": "裸岩、台阶与块石路",
+      "objective": "多点接触、托底和离地",
+      "features": [
+        "三维网格",
+        "轮廓",
+        "轮径",
+        "悬架行程",
+        "底盘间隙"
+      ],
+      "requires": [
+        "mesh",
+        "contact_events"
+      ],
+      "candidate_components": [
+        "V09",
+        "V10"
+      ],
+      "test": "正反越障比较接触序列与最小离地间隙",
+      "checks": [
+        "E14"
+      ],
+      "refs": [
+        "R23",
+        "R29"
+      ]
+    },
+    {
+      "id": "X01",
+      "group": "地外表面",
+      "name": "月面松散月壤与坡地",
+      "objective": "低重力轮土牵引",
+      "features": [
+        "局部重力",
+        "轮齿",
+        "土壤密度",
+        "剪切和压沉参数"
+      ],
+      "requires": [
+        "variable_g",
+        "soil",
+        "history"
+      ],
+      "candidate_components": [
+        "V10"
+      ],
+      "test": "同轮载不同重力试验分组，检查牵引与沉陷",
+      "checks": [
+        "E10",
+        "E15"
+      ],
+      "refs": [
+        "R99",
+        "R100",
+        "R101",
+        "R102"
+      ]
+    },
+    {
+      "id": "X02",
+      "group": "地外表面",
+      "name": "月球南极长阴影与温差",
+      "objective": "光照、热状态和自主导航",
+      "features": [
+        "地形遮挡",
+        "太阳方向",
+        "表面温度",
+        "能源和观测质量"
+      ],
+      "requires": [
+        "variable_g",
+        "lighting",
+        "sensor_mask",
+        "thermal"
+      ],
+      "candidate_components": [
+        "V09",
+        "L03"
+      ],
+      "test": "固定力学状态改变光照，先测观测再测闭环能耗",
+      "checks": [
+        "E11",
+        "E15"
+      ],
+      "refs": [
+        "R101",
+        "R103"
+      ]
+    },
+    {
+      "id": "X03",
+      "group": "地外表面",
+      "name": "火星沙地、薄壳与陷车",
+      "objective": "分层轮土作用和滑移估计",
+      "features": [
+        "重力",
+        "颗粒层",
+        "壳厚",
+        "轮速",
+        "地速",
+        "尘埃"
+      ],
+      "requires": [
+        "variable_g",
+        "soil",
+        "layers",
+        "history"
+      ],
+      "candidate_components": [
+        "V10"
+      ],
+      "test": "地面模拟物与低重力试验隔离，查滑移与牵引",
+      "checks": [
+        "E10",
+        "E15"
+      ],
+      "refs": [
+        "R100",
+        "R104",
+        "R105",
+        "R111"
+      ]
+    },
+    {
+      "id": "X04",
+      "group": "地外表面",
+      "name": "火星岩块与沟坎",
+      "objective": "六轮摇臂转向架过障",
+      "features": [
+        "障碍网格",
+        "摇臂几何",
+        "差动约束",
+        "独立轮矩"
+      ],
+      "requires": [
+        "variable_g",
+        "rocker_bogie",
+        "mesh",
+        "contact_events"
+      ],
+      "candidate_components": [
+        "V09"
+      ],
+      "test": "比较轮荷分配、姿态、刮底及接触重建",
+      "checks": [
+        "E14",
+        "E15"
+      ],
+      "refs": [
+        "R105",
+        "R106"
+      ]
+    },
+    {
+      "id": "X05",
+      "group": "地外表面",
+      "name": "小天体弱重力表面",
+      "objective": "弹跳、短时飞行与再接触",
+      "features": [
+        "局部引力场",
+        "自转",
+        "冲量",
+        "形状与恢复参数"
+      ],
+      "requires": [
+        "gravity_field",
+        "flight",
+        "contact_events"
+      ],
+      "candidate_components": [
+        "V07",
+        "V09"
+      ],
+      "test": "离地时零接触力，核对飞行与再接触事件",
+      "checks": [
+        "E16"
+      ],
+      "refs": [
+        "R107",
+        "R60"
+      ]
+    }
+  ]
+}

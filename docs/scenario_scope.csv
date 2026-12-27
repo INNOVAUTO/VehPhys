@@ -1,0 +1,32 @@
+id;scenario;v1;current_evidence;remaining_gap
+P01;Dry pavement;Planar tire forces;Planar wheel models plus W04 straight and steering cases;Matched tire and chassis measurements
+P02;Wet markings and patches;Wetness interpolation;Bilinear local grip and W04 split braking;Wet friction versus speed, water depth and texture
+P03;Standing water;No water dynamics;Wet coefficient only;Drainage, hydrodynamic lift and hydroplaning
+P04;Climbs, ramps and crests;Local plane approximation;Plane balance and changing slope inputs;Curvature-dependent normal acceleration
+P05;Joints and bumps;Prescribed heights;W04 single-side bump and four support loads;Tire enveloping, impact and unsprung dynamics
+P06;Crosswind;No wind-side loading;Planar wind wrench. W04 roll dynamics tested separately;Height-dependent wind moment and measured aerodynamics
+P07;Porous or polished pavement;Material coefficients;Synthetic spectral profiles;Texture and drainage law
+H01;Yard positioning;Low-speed geometry;Delay, Ackermann and forward low-speed lateral limit;Pose sensor errors
+H02;Loaded port vehicle;Static axle loads;Configurable six-axle force and wheel-torque variants;Hydraulic suspension, load motion and measured CG
+H03;Paver grooves;Static grid;Prescribed groove and split friction;Pavement deterioration
+H04;Trailer docking;Kinematic reverse;A01 reverse and separate forward articulated dynamics;Reverse force model and jackknife recovery
+H05;Multi-steer transporter;Ideal wheel geometry;Twelve steering modules with force limits;Steer allocation, delays and sensor occlusion
+M01;Mine descent;Thermal proxy;Thermal branches and separate loaded truck descent;Axle-resolved heat and measured fade
+M02;Washboard and ruts;Height grids;Loaded torque-driven truck on corrugations with quasi-static loads;Dynamic suspension and rolling losses in the same model
+M03;Watered haul road;Wetness proxy;Spatial grip and separate plastic rut passes;Moisture-dependent soil properties
+M04;Underground loader;No articulated steering;A06 signed-speed steering;Hydraulics, tire slip and visibility
+M05;Switchback and dump edge;Deck support;Load transfer and negative load rejection;Post-lift motion and bank failure
+I01;Ice patches;Temperature interpolation;Split surface tests and tractor wheel rotation on synthetic ice;Measured ice friction and meltwater
+I02;Deep snow;Snow coefficient;Yielding-soil track analogy only;Snow compaction and plowing
+I03;Polar tractor and sled;No sled model;Trailer and tracked models separate;Towline, sled resistance and cold power
+I04;Thaw settlement;Prescribed subsidence;Depression crossing;Seasonal heat and bearing capacity
+I05;Floating ice;None;None;Plate bending, cracks and water coupling
+I06;Blowing snow and darkness;None;None;Visibility and sensor degradation
+F01;Sand and gravel;Pressure-driven soil;Distributed shear and separate calibration of one laboratory sand;Independent drawbar and repeated-pass measurements
+F02;Layered agricultural soil;Single material;Single-layer pressure and shear only;Roots, depth interfaces and mud
+F03;Steps and rocks;Wheel height samples;Smooth obstacle and support failure;Mesh contact and impact
+X01;Lunar regolith;Gravity and pressure separate;Reduced gravity with track and rolling rover simulations;Local regolith identification and vacuum effects
+X02;Lunar polar shadows;Gravity only;Gravity only;Illumination and thermal cycling
+X03;Martian crust and sand;Gravity only;Mars gravity with homogeneous soil;Crust fracture and layered sinkage
+X04;Martian rock field;Single planar linkage;Two-sided equalization and driven wheels over a smooth obstacle;Joint inertia, mesh contact and impact
+X05;Small-body surface;No orbital model;None;Gravity field, rotation, ballistic motion and recontact
