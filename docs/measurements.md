@@ -32,7 +32,7 @@ No special vehicle, real road profile, soil, snow, floating ice or planetary val
 
 ## Laboratory measurements on sand
 
-The [Cullinan sand dataset](https://doi.org/10.5281/zenodo.17584463) by Ray Kruger and coauthors is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [authors' repository](https://github.com/RayKruger/cullinan-sand-dataset) and [experimental study](https://doi.org/10.1016/j.jterra.2023.06.002). The derived curves in reports/sand.json and audit.html use 1 mm bins and median values. The model predictions and error calculations are additions made for VehPhys. Raw records are excluded.
+The [Cullinan sand dataset](https://doi.org/10.5281/zenodo.17584463) by Ray Kruger (2025) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [authors' repository](https://github.com/RayKruger/cullinan-sand-dataset) and [experimental study](https://doi.org/10.1016/j.jterra.2023.06.002). The derived curves in reports/sand.json and audit.html use 1 mm bins and median values. The model predictions and error calculations are additions made for VehPhys. Raw records are excluded.
 
 Run `python -m validation.sand_data` and `python -m validation.sand` from the source root with access to the upstream records. The importer checks file digests, row counts and published downsampled values. The two input files contain 13 plate curves and four shear curves. These are a subset of the dataset.
 
