@@ -29,9 +29,9 @@ For the independent VDSim comparison, the separately obtained wheel must match t
 
 ### CPU verification
 
-`python -B -m validation.cpu_check` defaults to one intra-op thread on Windows and runs one and four threads on other platforms. Use `--threads 1 4` to request both explicitly. The check fails if PyTorch reports a different thread count or the process emits a native access-violation diagnostic, even when the process exits with status zero.
+`python -B -m validation.cpu_check` defaults to one intra-op thread on Windows and runs one and four threads on other platforms. Use `--threads 1 4` to request both explicitly. Before the first tensor operation, the launcher compares the initial PyTorch thread count with the requested count. If the two differ, it calls `torch.set_num_threads` and checks the effective count again. The probe and pytest share that interpreter. A remaining mismatch or a native access-violation diagnostic fails the check, even if the child exits successfully.
 
-A [GitHub Actions run on Ubuntu with Python 3.10](https://github.com/INNOVAUTO/VehPhys/actions/runs/52112894237/job/161139764957) passed the single-thread suite, then reported two PyTorch threads when four were requested. The assertion stopped the four-thread run before its model tests. Inspect the reported thread count before interpreting a failed run as a numerical discrepancy.
+A [GitHub Actions run on Ubuntu with Python 3.10](https://github.com/INNOVAUTO/VehPhys/actions/runs/52112894237/job/161139764957) passed the single-thread suite, then reported two PyTorch threads when four were requested. The previous launcher stopped at that initial mismatch. Current logs show initial, requested and configured intra-op thread counts. They describe the PyTorch thread pool, not the number of physical cores.
 
 ### Windows and Intel OpenMP
 

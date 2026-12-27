@@ -8,25 +8,39 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def configure_threads(torch, requested):
+    """Set and verify the intra-op pool before any tensor operations."""
+    initial = torch.get_num_threads()
+    if initial != requested:
+        torch.set_num_threads(requested)
+    actual = torch.get_num_threads()
+    print(f"PyTorch {torch.__version__} CPU threads: initial={initial}, "
+          f"requested={requested}, configured={actual}", flush=True)
+    if actual != requested:
+        raise RuntimeError(f"Requested {requested} CPU threads, but PyTorch configured {actual}")
+
+
+def run_suite(threads):
+    """Run the probe and pytest in the same freshly configured interpreter."""
+    import torch
+    configure_threads(torch, threads)
+    x = torch.full((129, 257), 0.85, dtype=torch.float64)
+    assert (x == 0.85).all()
+    from vehphys.terrain_ext import test_road
+    road = test_road(x, "plane", slope=0.08, bank=-0.04)
+    assert torch.isfinite(road.height).all()
+    import pytest
+    return pytest.main(["-q", "-rs", "-s", "-p", "no:cacheprovider"])
+
+
 def run(threads, conda_openmp=False):
     env = dict(os.environ, OMP_NUM_THREADS=str(threads), MKL_NUM_THREADS=str(threads),
                PYTHONDONTWRITEBYTECODE="1", PYTHONFAULTHANDLER="1")
     # Enable diagnostics before importing torch. Keep pytest capture disabled.
-    commands = [
-        ["-c", """import torch, sys
-n = int(sys.argv[1])
-print('PyTorch', torch.__version__, 'CPU threads', torch.get_num_threads(), flush=True)
-assert torch.get_num_threads() == n
-x = torch.full((129, 257), 0.85, dtype=torch.float64)
-assert (x == 0.85).all()
-from vehphys.terrain_ext import test_road
-road = test_road(x, 'plane', slope=0.08, bank=-0.04)
-assert torch.isfinite(road.height).all()
-""", str(threads)],
-        ["-m", "pytest", "-q", "-rs", "-s", "-p", "no:cacheprovider"],
-    ]
+    commands = [["-c", "import sys; from validation.cpu_check import run_suite; "
+                 "sys.exit(run_suite(int(sys.argv[1])))", str(threads)]]
     if threads == 1:
-        commands.insert(1, ['-m', 'validation.parallel_cpu'])
+        commands.insert(0, ['-m', 'validation.parallel_cpu'])
     if conda_openmp:
         commands = [['-m', 'validation.windows_openmp', '--threads', str(threads)]]
     for args in commands:
